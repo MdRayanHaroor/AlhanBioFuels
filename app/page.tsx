@@ -216,7 +216,7 @@ export default function HomePage() {
                 Phone: +91 94459 93338
               </a>
               <a href="mailto:alhanbiofuels@gmail.com" className="text-gray-300 hover:text-green-400 block mb-2">
-                Email: info@alhanbiofuels@gmail.com
+                Email: alhanbiofuels@gmail.com
               </a>
               <a
                 href="https://wa.me/919445993338"
