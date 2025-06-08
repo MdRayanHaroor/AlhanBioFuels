@@ -45,7 +45,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               <span>Back to Products</span>
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-green-800">EcoBio Fuels</h1>
+              <h1 className="text-2xl font-bold text-green-800">Alhan Bio Fuels</h1>
             </div>
           </div>
         </div>
