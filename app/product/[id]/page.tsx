@@ -1,0 +1,180 @@
+"use client"
+
+import { notFound } from "next/navigation"
+import Image from "next/image"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
+import { Download, ArrowLeft, Leaf, Zap, Shield, Truck } from "lucide-react"
+import Link from "next/link"
+import { products } from "@/lib/products-data"
+import { EnquiryForm } from "@/components/enquiry-form"
+
+export default function ProductPage({ params }: { params: { id: string } }) {
+  const product = products.find((p) => p.id === params.id)
+
+  if (!product) {
+    notFound()
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
+      {/* Header */}
+      <header className="bg-white shadow-sm border-b">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-2 text-green-600 hover:text-green-700">
+              <ArrowLeft className="h-5 w-5" />
+              <span>Back to Products</span>
+            </Link>
+            <div>
+              <h1 className="text-2xl font-bold text-green-800">EcoBio Fuels</h1>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="container mx-auto px-4 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Product Images */}
+          <div className="space-y-4">
+            <div className="relative h-96 w-full rounded-lg overflow-hidden">
+              <Image src={product.image || "/placeholder.svg"} alt={product.name} fill className="object-cover" />
+              <Badge className="absolute top-4 right-4 bg-green-600">{product.category}</Badge>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="relative h-24 rounded-lg overflow-hidden">
+                  <Image
+                    src={product.image || "/placeholder.svg"}
+                    alt={`${product.name} view ${i}`}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Product Info */}
+          <div className="space-y-6">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-800 mb-2">{product.name}</h1>
+              <p className="text-lg text-gray-600">{product.shortDescription}</p>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <Badge variant="outline" className="text-green-600 border-green-600">
+                Min Order: {product.minOrder}
+              </Badge>
+              <Badge variant="outline">Unit: {product.unit}</Badge>
+            </div>
+
+            <Separator />
+
+            {/* Key Features */}
+            <div>
+              <h3 className="text-xl font-semibold mb-4">Key Features</h3>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="flex items-center gap-2">
+                  <Leaf className="h-5 w-5 text-green-600" />
+                  <span className="text-sm">100% Renewable</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Zap className="h-5 w-5 text-green-600" />
+                  <span className="text-sm">High Efficiency</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Shield className="h-5 w-5 text-green-600" />
+                  <span className="text-sm">Quality Certified</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Truck className="h-5 w-5 text-green-600" />
+                  <span className="text-sm">Fast Delivery</span>
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Download Brochure */}
+            <div>
+              <Button
+                variant="outline"
+                className="w-full border-green-600 text-green-600 hover:bg-green-50"
+                onClick={() => {
+                  // Create a mock PDF download
+                  const link = document.createElement("a")
+                  link.href = `/brochures/${product.id}-brochure.pdf`
+                  link.download = `${product.name}-Brochure.pdf`
+                  link.click()
+                }}
+              >
+                <Download className="h-4 w-4 mr-2" />
+                Download Product Brochure (PDF)
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Detailed Description */}
+        <div className="mt-12">
+          <Card>
+            <CardHeader>
+              <CardTitle>Product Description</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="prose max-w-none">
+                <p className="text-gray-700 leading-relaxed mb-4">{product.detailedDescription}</p>
+
+                <h4 className="text-lg font-semibold mb-3">Specifications:</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                  {product.specifications.map((spec, index) => (
+                    <div key={index} className="flex justify-between border-b pb-2">
+                      <span className="font-medium">{spec.name}:</span>
+                      <span className="text-gray-600">{spec.value}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <h4 className="text-lg font-semibold mb-3">Applications:</h4>
+                <ul className="list-disc list-inside space-y-1 mb-6">
+                  {product.applications.map((app, index) => (
+                    <li key={index} className="text-gray-700">
+                      {app}
+                    </li>
+                  ))}
+                </ul>
+
+                <h4 className="text-lg font-semibold mb-3">Benefits:</h4>
+                <ul className="list-disc list-inside space-y-1">
+                  {product.benefits.map((benefit, index) => (
+                    <li key={index} className="text-gray-700">
+                      {benefit}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Enquiry Form */}
+        <div className="mt-12">
+          <Card>
+            <CardHeader>
+              <CardTitle>Send Enquiry</CardTitle>
+              <p className="text-gray-600">
+                Interested in {product.name}? Fill out the form below and we'll get back to you shortly.
+              </p>
+            </CardHeader>
+            <CardContent>
+              <EnquiryForm product={product} />
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  )
+}
