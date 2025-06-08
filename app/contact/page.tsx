@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Navbar } from "@/components/navbar"
 import { Phone, Mail, MapPin, Clock, MessageSquare, Send, Factory, Truck, Globe, Users, Building } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
+import { sendContactMessage } from "@/lib/actions"
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -21,17 +22,35 @@ export default function ContactPage() {
     e.preventDefault()
     setIsSubmitting(true)
 
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      const formData = new FormData(e.currentTarget)
+      const result = await sendContactMessage(formData)
+
+      if (result.success) {
+        toast({
+          title: "Message Sent Successfully!",
+          description: "We'll get back to you within 24 hours.",
+        })
+        // Reset form
+        const form = e.target as HTMLFormElement
+        form.reset()
+      } else {
+        toast({
+          title: "Error Sending Message",
+          description: result.error || "Please try again later.",
+          variant: "destructive",
+        })
+      }
+    } catch (error) {
+      console.error("Form submission error:", error)
       toast({
-        title: "Message Sent Successfully!",
-        description: "We'll get back to you within 24 hours.",
+        title: "Error Sending Message",
+        description: "An unexpected error occurred. Please try again later.",
+        variant: "destructive",
       })
+    } finally {
       setIsSubmitting(false)
-      // Reset form
-      const form = e.target as HTMLFormElement
-      form.reset()
-    }, 2000)
+    }
   }
 
   return (

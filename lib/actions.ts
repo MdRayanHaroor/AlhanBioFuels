@@ -1,7 +1,5 @@
 "use server"
 
-import nodemailer from "nodemailer"
-
 export async function sendEnquiry(formData: FormData) {
   try {
     const data = {
@@ -18,22 +16,11 @@ export async function sendEnquiry(formData: FormData) {
       message: formData.get("message") as string,
     }
 
-    // Create transporter (configure with your SMTP settings)
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || "smtp.gmail.com",
-      port: Number.parseInt(process.env.SMTP_PORT || "587"),
-      secure: false,
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    })
-
     // Email content
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="color: #16a34a; border-bottom: 2px solid #16a34a; padding-bottom: 10px;">
-          New Product Enquiry - EcoBio Fuels
+          New Product Enquiry - Alhan Bio Fuels
         </h2>
         
         <div style="background-color: #f0fdf4; padding: 15px; border-radius: 8px; margin: 20px 0;">
@@ -70,19 +57,35 @@ export async function sendEnquiry(formData: FormData) {
         }
 
         <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px;">
-          <p>This enquiry was submitted through the EcoBio Fuels website on ${new Date().toLocaleString()}.</p>
+          <p>This enquiry was submitted through the Alhan Bio Fuels website on ${new Date().toLocaleString()}.</p>
         </div>
       </div>
     `
 
-    // Update the email sending configuration
-    await transporter.sendMail({
-      from: process.env.SMTP_FROM || "noreply@alhanbiofuels.com",
-      to: process.env.ENQUIRY_EMAIL || "enquiries@alhanbiofuels.com",
-      subject: `New Enquiry: ${data.productName} - ${data.name}`,
-      html: htmlContent,
-      replyTo: data.email,
+    // Send email using Resend API
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Alhan Bio Fuels <onboarding@resend.dev>",
+        to: "mohammedrayan977@gmail.com",
+        subject: `New Enquiry: ${data.productName} - ${data.name}`,
+        html: htmlContent,
+        reply_to: data.email,
+      }),
     })
+
+    if (!response.ok) {
+      const errorData = await response.text()
+      console.error("Resend API error:", response.status, errorData)
+      throw new Error(`Email API error: ${response.status}`)
+    }
+
+    const result = await response.json()
+    console.log("Email sent successfully:", result)
 
     return { success: true }
   } catch (error) {
@@ -112,18 +115,7 @@ export async function sendGeneralEnquiry(formData: FormData) {
     // Find product details
     const { products } = await import("./products-data")
     const product = products.find((p) => p.id === data.productId)
-    const productName = product ? product.name : "Product not found"
-
-    // Create transporter (configure with your SMTP settings)
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || "smtp.gmail.com",
-      port: Number.parseInt(process.env.SMTP_PORT || "587"),
-      secure: false,
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    })
+    const productName = product ? product.name : "General Enquiry"
 
     // Email content
     const htmlContent = `
@@ -174,18 +166,107 @@ export async function sendGeneralEnquiry(formData: FormData) {
       </div>
     `
 
-    // Send email
-    await transporter.sendMail({
-      from: process.env.SMTP_FROM || "noreply@alhanbiofuels.com",
-      to: process.env.ENQUIRY_EMAIL || "enquiries@alhanbiofuels.com",
-      subject: `General Enquiry: ${productName} - ${data.name}`,
-      html: htmlContent,
-      replyTo: data.email,
+    // Send email using Resend API
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Alhan Bio Fuels <onboarding@resend.dev>",
+        to: "mohammedrayan977@gmail.com",
+        subject: `General Enquiry: ${productName} - ${data.name}`,
+        html: htmlContent,
+        reply_to: data.email,
+      }),
     })
+
+    if (!response.ok) {
+      const errorData = await response.text()
+      console.error("Resend API error:", response.status, errorData)
+      throw new Error(`Email API error: ${response.status}`)
+    }
+
+    const result = await response.json()
+    console.log("Email sent successfully:", result)
 
     return { success: true }
   } catch (error) {
     console.error("Error sending general enquiry:", error)
     return { success: false, error: "Failed to send enquiry" }
+  }
+}
+
+export async function sendContactMessage(formData: FormData) {
+  try {
+    const data = {
+      firstName: formData.get("firstName") as string,
+      lastName: formData.get("lastName") as string,
+      email: formData.get("email") as string,
+      phone: formData.get("phone") as string,
+      company: formData.get("company") as string,
+      subject: formData.get("subject") as string,
+      message: formData.get("message") as string,
+    }
+
+    // Email content
+    const htmlContent = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <h2 style="color: #16a34a; border-bottom: 2px solid #16a34a; padding-bottom: 10px;">
+          New Contact Form Message - Alhan Bio Fuels
+        </h2>
+        
+        <div style="background-color: #f8fafc; padding: 15px; border-radius: 8px; margin: 20px 0;">
+          <h3 style="color: #334155; margin: 0 0 10px 0;">Contact Information</h3>
+          <p><strong>Name:</strong> ${data.firstName} ${data.lastName}</p>
+          <p><strong>Email:</strong> ${data.email}</p>
+          <p><strong>Phone:</strong> ${data.phone}</p>
+          ${data.company ? `<p><strong>Company:</strong> ${data.company}</p>` : ""}
+        </div>
+
+        <div style="background-color: #f0fdf4; padding: 15px; border-radius: 8px; margin: 20px 0;">
+          <h3 style="color: #15803d; margin: 0 0 10px 0;">Message Details</h3>
+          <p><strong>Subject:</strong> ${data.subject}</p>
+          <div style="background-color: #f1f5f9; padding: 15px; border-radius: 8px; margin: 10px 0;">
+            <p style="white-space: pre-wrap;">${data.message}</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px;">
+          <p>This message was submitted through the Alhan Bio Fuels contact form on ${new Date().toLocaleString()}.</p>
+        </div>
+      </div>
+    `
+
+    // Send email using Resend API
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Alhan Bio Fuels <onboarding@resend.dev>",
+        to: "mohammedrayan977@gmail.com",
+        subject: `Contact Form: ${data.subject} - ${data.firstName} ${data.lastName}`,
+        html: htmlContent,
+        reply_to: data.email,
+      }),
+    })
+
+    if (!response.ok) {
+      const errorData = await response.text()
+      console.error("Resend API error:", response.status, errorData)
+      throw new Error(`Email API error: ${response.status}`)
+    }
+
+    const result = await response.json()
+    console.log("Contact email sent successfully:", result)
+
+    return { success: true }
+  } catch (error) {
+    console.error("Error sending contact message:", error)
+    return { success: false, error: "Failed to send message" }
   }
 }
