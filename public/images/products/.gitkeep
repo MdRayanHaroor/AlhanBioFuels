@@ -1,0 +1,27 @@
+# This file ensures the directory is tracked by git
+# You can delete this file after adding your product images
+
+# Add your product images here with these exact filenames:
+# - biomass-briquettes-90mm.jpg
+# - biomass-briquettes-70mm.jpg
+# - biomass-briquettes-6mm.jpg
+# - biomass-briquettes-8mm.jpg
+# - coconut-shell-charcoal-pillow.jpg
+# - coconut-shell-charcoal-hexagonal.jpg
+# - cocopeat-premium-5kg.jpg
+# - cocopeat-high-ec-5kg.jpg
+# - cocopeat-low-ec-5kg.jpg
+# - indonesian-coal.jpg
+# - mine-coal.jpg
+# - pet-coke.jpg
+# - met-coke.jpg
+# - activated-carbon.jpg
+# - starter-cube.jpg
+# - sheesha-coal.jpg
+# - magic-coal.jpg
+# - wood-coal.jpg
+
+# Recommended image specifications:
+# - Format: JPG, PNG, or WebP
+# - Size: 800x600px or higher
+# - Quality: High resolution for product showcase

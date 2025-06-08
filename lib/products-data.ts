@@ -6,7 +6,8 @@ export const products = [
     shortDescription: "High-density 90mm biomass briquettes for industrial heating and power generation.",
     detailedDescription:
       "Our 90mm biomass briquettes are manufactured from agricultural waste and forestry residues using high-pressure compression technology. These large-diameter briquettes are ideal for industrial boilers, power plants, and large-scale heating applications. They offer consistent burning characteristics, high calorific value, and minimal ash content, making them an excellent eco-friendly alternative to fossil fuels.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/biomass-briquettes-90mm.jpg",
+    brochure: "/brochures/biomass-briquettes-90mm.pdf",
     unit: "Tons/Bags",
     minOrder: "5 tons",
     specifications: [
@@ -39,7 +40,8 @@ export const products = [
     shortDescription: "Medium-sized 70mm biomass briquettes perfect for commercial heating applications.",
     detailedDescription:
       "The 70mm biomass briquettes offer the perfect balance between burning time and heat output for commercial applications. Made from compressed agricultural residues, these briquettes provide excellent thermal efficiency and are suitable for medium-scale industrial operations, commercial kitchens, and heating systems.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/biomass-briquettes-70mm.jpg",
+    brochure: "/brochures/biomass-briquettes-70mm.pdf",
     unit: "Tons/Bags",
     minOrder: "3 tons",
     specifications: [
@@ -72,7 +74,8 @@ export const products = [
     shortDescription: "Small-diameter 6mm biomass briquettes for residential and small-scale applications.",
     detailedDescription:
       "Our 6mm biomass briquettes are specially designed for residential use, small heating systems, and cooking applications. These compact briquettes are made from finely processed biomass materials and offer quick ignition, clean burning, and are perfect for household stoves, small boilers, and cooking ranges.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/biomass-briquettes-6mm.jpg",
+    brochure: "/brochures/biomass-briquettes-6mm.pdf",
     unit: "Bags/Tons",
     minOrder: "1 ton",
     specifications: [
@@ -105,7 +108,8 @@ export const products = [
     shortDescription: "Versatile 8mm biomass briquettes suitable for both residential and light commercial use.",
     detailedDescription:
       "The 8mm biomass briquettes offer versatility for both residential and light commercial applications. These medium-small briquettes provide excellent burning characteristics, good heat output, and are ideal for automatic feeding systems, pellet stoves, and various heating applications requiring consistent fuel size.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/biomass-briquettes-8mm.jpg",
+    brochure: "/brochures/biomass-briquettes-8mm.pdf",
     unit: "Bags/Tons",
     minOrder: "2 tons",
     specifications: [
@@ -138,7 +142,8 @@ export const products = [
     shortDescription: "Premium pillow-shaped coconut shell charcoal briquettes for BBQ and grilling.",
     detailedDescription:
       "Our pillow-shaped coconut shell charcoal briquettes are made from 100% natural coconut shells, offering superior grilling performance. These briquettes burn longer, hotter, and cleaner than traditional charcoal, making them perfect for BBQ enthusiasts, restaurants, and outdoor cooking. The pillow shape ensures optimal airflow and even heat distribution.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/coconut-shell-charcoal-pillow.jpg",
+    brochure: "/brochures/coconut-shell-charcoal-pillow.pdf",
     unit: "Bags/Cartons",
     minOrder: "500 kg",
     specifications: [
@@ -171,7 +176,8 @@ export const products = [
     shortDescription: "Hexagonal coconut shell charcoal briquettes for efficient heat distribution.",
     detailedDescription:
       "The hexagonal design of these coconut shell charcoal briquettes provides optimal airflow and heat distribution, making them ideal for professional grilling and cooking applications. Made from premium coconut shells, these briquettes offer consistent performance, long burning time, and minimal ash production.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/coconut-shell-charcoal-hexagonal.jpg",
+    brochure: "/brochures/coconut-shell-charcoal-hexagonal.pdf",
     unit: "Bags/Cartons",
     minOrder: "500 kg",
     specifications: [
@@ -204,7 +210,8 @@ export const products = [
     shortDescription: "Premium quality compressed cocopeat blocks for superior plant growth.",
     detailedDescription:
       "Our premium cocopeat is made from the finest coconut husks, processed and compressed into convenient 5kg blocks. This high-quality growing medium offers excellent water retention, aeration, and drainage properties, making it ideal for professional horticulture, hydroponics, and premium gardening applications.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/cocopeat-premium-5kg.jpg",
+    brochure: "/brochures/cocopeat-premium-5kg.pdf",
     unit: "Blocks/Pallets",
     minOrder: "100 blocks",
     specifications: [
@@ -237,7 +244,8 @@ export const products = [
     shortDescription: "High electrical conductivity cocopeat for specialized agricultural applications.",
     detailedDescription:
       "High EC cocopeat is specially processed to retain higher levels of natural salts and nutrients, making it suitable for specific crops that benefit from elevated electrical conductivity levels. This product is ideal for certain vegetables, fruits, and plants that thrive in nutrient-rich growing media.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/cocopeat-high-ec-5kg.jpg",
+    brochure: "/brochures/cocopeat-high-ec-5kg.pdf",
     unit: "Blocks/Pallets",
     minOrder: "100 blocks",
     specifications: [
@@ -270,7 +278,8 @@ export const products = [
     shortDescription: "Low electrical conductivity cocopeat for sensitive plants and seedlings.",
     detailedDescription:
       "Low EC cocopeat is thoroughly washed and processed to remove excess salts, making it perfect for sensitive plants, seedlings, and crops that require low-salt growing conditions. This premium product ensures optimal growing conditions for delicate plants and young seedlings.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/cocopeat-low-ec-5kg.jpg",
+    brochure: "/brochures/cocopeat-low-ec-5kg.pdf",
     unit: "Blocks/Pallets",
     minOrder: "100 blocks",
     specifications: [
@@ -303,7 +312,8 @@ export const products = [
     shortDescription: "High-quality Indonesian thermal coal available in bulk and crushed forms.",
     detailedDescription:
       "Premium Indonesian thermal coal sourced from reliable mines, available in both bulk and crushed forms to meet various industrial requirements. This coal offers excellent calorific value, low sulfur content, and consistent quality, making it ideal for power generation, cement production, and industrial heating applications.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/indonesian-coal.jpg",
+    brochure: "/brochures/indonesian-coal.pdf",
     unit: "Metric Tons",
     minOrder: "1000 MT",
     specifications: [
@@ -336,7 +346,8 @@ export const products = [
     shortDescription: "Direct mine coal with high energy content for industrial applications.",
     detailedDescription:
       "Direct from mine coal offering high energy content and reliable quality for various industrial applications. This coal is carefully selected and processed to meet industrial standards, providing consistent performance for power generation, manufacturing, and heating applications.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/mine-coal.jpg",
+    brochure: "/brochures/mine-coal.pdf",
     unit: "Metric Tons",
     minOrder: "500 MT",
     specifications: [
@@ -369,7 +380,8 @@ export const products = [
     shortDescription: "High-carbon petroleum coke for industrial fuel and manufacturing applications.",
     detailedDescription:
       "Petroleum coke (pet coke) is a high-carbon, solid fuel derived from oil refinery processes. It offers extremely high calorific value and is used in various industrial applications including cement manufacturing, power generation, and as a fuel in industrial boilers and kilns.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/pet-coke.jpg",
+    brochure: "/brochures/pet-coke.pdf",
     unit: "Metric Tons",
     minOrder: "100 MT",
     specifications: [
@@ -402,7 +414,8 @@ export const products = [
     shortDescription: "Premium metallurgical coke for steel production and metal smelting.",
     detailedDescription:
       "Metallurgical coke (met coke) is a high-quality carbon fuel specifically produced for steel manufacturing and metal smelting operations. It provides the high temperatures and reducing environment necessary for iron ore reduction in blast furnaces and other metallurgical processes.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/met-coke.jpg",
+    brochure: "/brochures/met-coke.pdf",
     unit: "Metric Tons",
     minOrder: "50 MT",
     specifications: [
@@ -435,7 +448,8 @@ export const products = [
     shortDescription: "High-quality activated carbon for filtration and purification applications.",
     detailedDescription:
       "Premium activated carbon produced from coconut shells and other organic materials through controlled activation processes. This highly porous carbon offers excellent adsorption properties for water treatment, air purification, food processing, and various industrial filtration applications.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/activated-carbon.jpg",
+    brochure: "/brochures/activated-carbon.pdf",
     unit: "Bags/Tons",
     minOrder: "1 ton",
     specifications: [
@@ -468,7 +482,8 @@ export const products = [
     shortDescription: "Easy-ignition starter cubes for quick and convenient fire starting.",
     detailedDescription:
       "Convenient fire starter cubes made from compressed biomass and natural binding agents. These cubes ignite quickly and burn steadily, making them perfect for starting fires in stoves, fireplaces, BBQ grills, and outdoor camping. They are eco-friendly and produce minimal smoke.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/starter-cube.jpg",
+    brochure: "/brochures/starter-cube.pdf",
     unit: "Boxes/Cartons",
     minOrder: "100 boxes",
     specifications: [
@@ -501,7 +516,8 @@ export const products = [
     shortDescription: "Premium coconut shell charcoal specifically designed for hookah and shisha use.",
     detailedDescription:
       "Specially crafted coconut shell charcoal cubes designed for hookah and shisha smoking. These premium charcoal pieces burn cleanly without affecting the flavor of tobacco, provide consistent heat, and produce minimal ash. Made from 100% natural coconut shells without any chemical additives.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/sheesha-coal.jpg",
+    brochure: "/brochures/sheesha-coal.pdf",
     unit: "Boxes/Cartons",
     minOrder: "200 boxes",
     specifications: [
@@ -534,7 +550,8 @@ export const products = [
     shortDescription: "Quick-light charcoal with instant ignition for immediate use.",
     detailedDescription:
       "Magic coal is a specially treated charcoal product that ignites instantly with just a match or lighter. Pre-treated with natural ignition accelerants, this charcoal is perfect for situations requiring immediate heat without the wait time of traditional charcoal lighting methods.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/magic-coal.jpg",
+    brochure: "/brochures/magic-coal.pdf",
     unit: "Boxes/Bags",
     minOrder: "100 boxes",
     specifications: [
@@ -567,7 +584,8 @@ export const products = [
     shortDescription: "Traditional wood charcoal for authentic cooking and heating applications.",
     detailedDescription:
       "Premium wood charcoal made from selected hardwood species through traditional carbonization processes. This natural charcoal provides authentic flavor for cooking, excellent heat output, and is perfect for traditional cooking methods, BBQ, and heating applications where natural wood flavor is desired.",
-    image: "/placeholder.svg?height=300&width=400",
+    image: "/images/products/wood-coal.jpg",
+    brochure: "/brochures/wood-coal.pdf",
     unit: "Bags/Tons",
     minOrder: "1 ton",
     specifications: [

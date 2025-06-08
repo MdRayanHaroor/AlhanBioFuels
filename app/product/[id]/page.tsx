@@ -18,6 +18,22 @@ export default function ProductPage({ params }: { params: { id: string } }) {
     notFound()
   }
 
+  const handleBrochureDownload = () => {
+    if (product.brochure) {
+      // Create a link element and trigger download
+      const link = document.createElement("a")
+      link.href = product.brochure
+      link.download = `${product.name}-Brochure.pdf`
+      link.target = "_blank"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } else {
+      // Fallback for products without brochures
+      alert("Brochure not available for this product. Please contact us for more information.")
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
       {/* Header */}
@@ -40,14 +56,19 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           {/* Product Images */}
           <div className="space-y-4">
             <div className="relative h-96 w-full rounded-lg overflow-hidden">
-              <Image src={product.image || "/placeholder.svg"} alt={product.name} fill className="object-cover" />
+              <Image
+                src={product.image || "/placeholder.svg?height=400&width=400"}
+                alt={product.name}
+                fill
+                className="object-cover"
+              />
               <Badge className="absolute top-4 right-4 bg-green-600">{product.category}</Badge>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="relative h-24 rounded-lg overflow-hidden">
                   <Image
-                    src={product.image || "/placeholder.svg"}
+                    src={product.image || "/placeholder.svg?height=100&width=100"}
                     alt={`${product.name} view ${i}`}
                     fill
                     className="object-cover"
@@ -103,13 +124,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               <Button
                 variant="outline"
                 className="w-full border-green-600 text-green-600 hover:bg-green-50"
-                onClick={() => {
-                  // Create a mock PDF download
-                  const link = document.createElement("a")
-                  link.href = `/brochures/${product.id}-brochure.pdf`
-                  link.download = `${product.name}-Brochure.pdf`
-                  link.click()
-                }}
+                onClick={handleBrochureDownload}
               >
                 <Download className="h-4 w-4 mr-2" />
                 Download Product Brochure (PDF)
