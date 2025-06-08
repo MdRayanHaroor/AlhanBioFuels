@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight, Leaf, Zap, Shield } from "lucide-react"
 import Image from "next/image"
+import { useRouter } from "next/navigation"
 
 const slides = [
   {
@@ -11,32 +12,36 @@ const slides = [
     title: "Premium Biomass Briquettes",
     subtitle: "Sustainable Energy for Industrial Applications",
     description: "High-quality biomass briquettes in various sizes (6mm, 8mm, 70mm, 90mm) for all your energy needs",
-    image: "/placeholder.svg?height=600&width=1200",
+    image: "/images/products/biomass-briquettes-90mm.jpg",
     cta: "Explore Briquettes",
     icon: Leaf,
+    category: "Biomass Briquettes",
   },
   {
     id: 2,
     title: "Coconut Shell Charcoal",
     subtitle: "Premium BBQ and Grilling Solutions",
     description: "Long-burning, smokeless coconut shell charcoal briquettes in pillow and hexagonal shapes",
-    image: "/placeholder.svg?height=600&width=1200",
+    image: "/images/products/coconut-shell-charcoal-pillow.jpg",
     cta: "View Charcoal Products",
     icon: Zap,
+    category: "Charcoal Briquettes",
   },
   {
     id: 3,
     title: "Quality Cocopeat Products",
     subtitle: "Premium Growing Medium Solutions",
     description: "High-quality cocopeat blocks in premium, high EC, and low EC variants for all growing needs",
-    image: "/placeholder.svg?height=600&width=1200",
+    image: "/images/products/cocopeat-products.jpg",
     cta: "Discover Cocopeat",
     icon: Shield,
+    category: "Cocopeat Products",
   },
 ]
 
 export function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0)
+  const router = useRouter()
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -51,6 +56,15 @@ export function HeroSlider() {
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
+  }
+
+  const handleCtaClick = (category: string) => {
+    const element = document.getElementById(category?.toLowerCase().replace(/\s+/g, "-"))
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" })
+    } else {
+      console.log(`Element with id ${category} not found`)
+    }
   }
 
   return (
@@ -83,7 +97,11 @@ export function HeroSlider() {
                   <h1 className="text-5xl md:text-7xl font-bold mb-4">{slide.title}</h1>
                   <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-green-300">{slide.subtitle}</h2>
                   <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">{slide.description}</p>
-                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-lg px-8 py-3">
+                  <Button
+                    size="lg"
+                    className="bg-green-600 hover:bg-green-700 text-lg px-8 py-3"
+                    onClick={() => handleCtaClick(slide.category)}
+                  >
                     {slide.cta}
                   </Button>
                 </div>

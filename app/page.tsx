@@ -117,7 +117,7 @@ export default function HomePage() {
           <h3 className="text-3xl font-bold text-center mb-12 text-gray-800">Our Product Categories</h3>
 
           {Object.entries(productsByCategory).map(([category, categoryProducts]) => (
-            <div key={category} className="mb-16">
+            <div key={category} className="mb-16" id={category.toLowerCase().replace(/\s+/g, "-")}>
               <h4 className="text-2xl font-semibold mb-8 text-green-800 border-b-2 border-green-200 pb-2">
                 {category}
               </h4>
@@ -215,8 +215,8 @@ export default function HomePage() {
               >
                 Phone: +91 94459 93338
               </a>
-              <a href="mailto:info@alhanbiofuels.com" className="text-gray-300 hover:text-green-400 block mb-2">
-                Email: info@alhanbiofuels.com
+              <a href="mailto:alhanbiofuels@gmail.com" className="text-gray-300 hover:text-green-400 block mb-2">
+                Email: info@alhanbiofuels@gmail.com
               </a>
               <a
                 href="https://wa.me/919445993338"
