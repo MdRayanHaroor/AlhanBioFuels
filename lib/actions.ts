@@ -401,14 +401,31 @@ export async function sendInvestorRegistration(formData: FormData) {
       }),
     })
 
-    if (!internalResponse.ok || !investorResponse.ok) {
-      throw new Error("Failed to send emails")
+    // Check both responses
+    const internalResult = internalResponse.ok ? await internalResponse.json() : null
+    const investorResult = investorResponse.ok ? await investorResponse.json() : null
+
+    if (!internalResponse.ok) {
+      console.error("Failed to send internal notification email:", await internalResponse.text())
     }
 
-    console.log("Investor registration emails sent successfully")
-    return { success: true }
+    if (!investorResponse.ok) {
+      console.error("Failed to send investor confirmation email:", await investorResponse.text())
+      throw new Error("Failed to send confirmation email to investor")
+    }
+
+    console.log("Internal notification sent:", internalResult)
+    console.log("Investor confirmation sent:", investorResult)
+
+    return {
+      success: true,
+      message: "Registration successful. Confirmation email sent to investor.",
+    }
   } catch (error) {
     console.error("Error processing investor registration:", error)
-    return { success: false, error: "Failed to process registration" }
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Failed to process registration. Please try again.",
+    }
   }
 }
