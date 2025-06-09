@@ -163,7 +163,13 @@ export default function HomePage() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
-              <h4 className="text-xl font-bold mb-4">Alhan Bio Fuels</h4>
+              <Image
+                src="/images/logo/alhan-bio-fuels-logo-white.png"
+                alt="Alhan Bio Fuels"
+                width={200}
+                height={90}
+                className="h-90 w-40 mb-4"
+              />
               <p className="text-gray-300 mb-4">
                 Leading manufacturer and supplier of premium biomass briquettes, charcoal products, and sustainable fuel
                 solutions.
@@ -217,11 +223,7 @@ export default function HomePage() {
               >
                 Phone: +91 94459 93338
               </a>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-green-400 block mb-2"
-              >
+              <a target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-green-400 block mb-2">
                 Landline: +91 4341 202 600
               </a>
               <a href="mailto:alhanbiofuels@gmail.com" className="text-gray-300 hover:text-green-400 block mb-2">
