@@ -26,7 +26,9 @@ export default function HomePage() {
       <Navbar />
 
       {/* Hero Slider */}
-      <HeroSlider />
+      <div className="relative z-30">
+        <HeroSlider />
+      </div>
 
       {/* About Section */}
       <section className="py-16 px-4 bg-white">

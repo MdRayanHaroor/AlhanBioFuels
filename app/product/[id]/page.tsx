@@ -1,7 +1,6 @@
 "use client"
 
 import { notFound } from "next/navigation"
-import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -10,6 +9,7 @@ import { Download, ArrowLeft, Leaf, Zap, Shield, Truck } from "lucide-react"
 import Link from "next/link"
 import { products } from "@/lib/products-data"
 import { EnquiryForm } from "@/components/enquiry-form"
+import { ProductGallery } from "@/components/product-gallery"
 
 export default function ProductPage({ params }: { params: { id: string } }) {
   const product = products.find((p) => p.id === params.id)
@@ -55,27 +55,28 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Product Images */}
           <div className="space-y-4">
-            <div className="relative h-96 w-full rounded-lg overflow-hidden">
-              <Image
-                src={product.image || "/placeholder.svg?height=400&width=400"}
-                alt={product.name}
-                fill
-                className="object-cover"
-              />
-              <Badge className="absolute top-4 right-4 bg-green-600">{product.category}</Badge>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="relative h-24 rounded-lg overflow-hidden">
-                  <Image
-                    src={product.image || "/placeholder.svg?height=100&width=100"}
-                    alt={`${product.name} view ${i}`}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
+            <ProductGallery
+              images={[
+                { src: product.image || "/placeholder.svg?height=400&width=400", alt: product.name },
+                {
+                  src: product.image || "/placeholder.svg?height=400&width=400&text=View+2",
+                  alt: `${product.name} view 2`,
+                },
+                {
+                  src: product.image || "/placeholder.svg?height=400&width=400&text=View+3",
+                  alt: `${product.name} view 3`,
+                },
+                {
+                  src: product.image || "/placeholder.svg?height=400&width=400&text=View+4",
+                  alt: `${product.name} view 4`,
+                },
+                {
+                  src: product.image || "/placeholder.svg?height=400&width=400&text=View+5",
+                  alt: `${product.name} view 5`,
+                },
+              ]}
+              productName={product.name}
+            />
           </div>
 
           {/* Product Info */}

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, ChevronRight, Leaf, Zap, Shield } from "lucide-react"
+import { ChevronLeft, ChevronRight, Leaf, Zap, Shield, Globe } from "lucide-react"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 
@@ -36,6 +36,26 @@ const slides = [
     cta: "Discover Cocopeat",
     icon: Shield,
     category: "Cocopeat Products",
+  },
+  {
+    id: 4,
+    title: "Premium Coal & Coke Products",
+    subtitle: "High-Quality Industrial Fuel Solutions",
+    description: "Superior coal and coke products for industrial applications with consistent quality and performance",
+    image: "/images/products/coal-products.png",
+    cta: "Explore Coal Products",
+    icon: Zap,
+    category: "Coal Products",
+  },
+  {
+    id: 5,
+    title: "Global Logistics Services",
+    subtitle: "Reliable Worldwide Shipping Solutions",
+    description: "Efficient logistics and shipping services to deliver our products anywhere in the world",
+    image: "/images/products/logistics.png",
+    cta: "Learn About Logistics",
+    icon: Globe,
+    category: "Logistics",
   },
 ]
 
