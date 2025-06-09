@@ -1,0 +1,25 @@
+# Logo Assets Folder
+# This folder contains the company logo and branding assets
+
+# Recommended logo files to add:
+# - alhan-bio-fuels-logo.png (Main logo with text)
+# - alhan-bio-fuels-logo.svg (Vector version for scalability)
+# - alhan-bio-fuels-icon.png (Icon/symbol only)
+# - alhan-bio-fuels-icon.svg (Vector icon)
+# - alhan-bio-fuels-logo-white.png (White version for dark backgrounds)
+# - alhan-bio-fuels-logo-dark.png (Dark version for light backgrounds)
+
+# Logo specifications:
+# - Format: PNG, SVG (preferred for web)
+# - Size: Multiple sizes (32x32, 64x64, 128x128, 256x256 for icons)
+# - Main logo: High resolution (at least 300x100px)
+# - Background: Transparent PNG or SVG
+# - Colors: Match brand colors (Green #16a34a, Blue #2563eb)
+
+# Usage in components:
+# - Navbar: /images/logo/alhan-bio-fuels-logo.png
+# - Favicon: /images/logo/alhan-bio-fuels-icon.png
+# - Footer: /images/logo/alhan-bio-fuels-logo-white.png
+# - Email templates: /images/logo/alhan-bio-fuels-logo.png
+
+# You can delete this .gitkeep file after adding your logo files
