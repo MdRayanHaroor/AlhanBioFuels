@@ -2,9 +2,10 @@
 
 import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, Phone, Mail, Leaf, ChevronDown } from "lucide-react"
+import { Menu, Phone, Mail, ChevronDown } from "lucide-react"
 import { products } from "@/lib/products-data"
 
 export function Navbar() {
@@ -68,15 +69,17 @@ export function Navbar() {
   return (
     <nav className="bg-white shadow-lg border-b-2 border-green-100 sticky top-0 z-50">
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center py-4">
+        <div className="flex justify-between items-center py-3">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
-              <Leaf className="h-6 w-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold text-green-800">Alhan Bio Fuels</h1>
-              <p className="text-xs text-gray-600">Powering Industries Preserving Nature</p>
+          <Link href="/" className="flex items-center space-x-3">
+            <div className="fixed h-24 w-48 flex-shrink-0">
+              <Image
+                src="/images/logo/alhan-bio-fuels-logo-new.png"
+                alt="Alhan Bio Fuels Logo"
+                fill
+                className="object-contain"
+                priority
+              />
             </div>
           </Link>
 
@@ -236,10 +239,14 @@ export function Navbar() {
             <SheetContent side="right" className="w-[300px]">
               <div className="flex flex-col space-y-6 mt-6">
                 <Link href="/" className="flex items-center space-x-2 mb-6">
-                  <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
-                    <Leaf className="h-4 w-4 text-white" />
+                  <div className="relative h-8 w-32 flex-shrink-0">
+                    <Image
+                      src="/images/logo/alhan-bio-fuels-logo-new.png"
+                      alt="Alhan Bio Fuels Logo"
+                      fill
+                      className="object-contain"
+                    />
                   </div>
-                  <span className="text-xl font-bold text-green-800">Alhan Bio Fuels</span>
                 </Link>
 
                 <Link
