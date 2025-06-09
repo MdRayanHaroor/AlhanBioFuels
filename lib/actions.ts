@@ -285,6 +285,8 @@ export async function sendInvestorRegistration(formData: FormData) {
       additionalInfo: formData.get("additionalInfo") as string,
     }
 
+    console.log("Processing investor registration for:", data.investorName, "Email:", data.emailId)
+
     // Email content for internal notification
     const internalHtmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -370,62 +372,104 @@ export async function sendInvestorRegistration(formData: FormData) {
       </div>
     `
 
+    let internalEmailSent = false
+    let investorEmailSent = false
+    const errors = []
+
     // Send internal notification email
-    const internalResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: "Alhan Bio Fuels <onboarding@resend.dev>",
-        to: "mohammedrayan977@gmail.com",
-        subject: `New Investor Registration: ${data.investorName} - ${data.investmentInterest}`,
-        html: internalHtmlContent,
-        reply_to: data.emailId,
-      }),
-    })
+    try {
+      console.log("Sending internal notification email...")
+      const internalResponse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: "Alhan Bio Fuels <onboarding@resend.dev>",
+          to: "mohammedrayan977@gmail.com",
+          subject: `New Investor Registration: ${data.investorName} - ${data.investmentInterest}`,
+          html: internalHtmlContent,
+          reply_to: data.emailId,
+        }),
+      })
+
+      if (internalResponse.ok) {
+        const internalResult = await internalResponse.json()
+        console.log("Internal notification sent successfully:", internalResult)
+        internalEmailSent = true
+      } else {
+        const errorText = await internalResponse.text()
+        console.error("Failed to send internal notification:", internalResponse.status, errorText)
+        errors.push(`Internal notification failed: ${internalResponse.status}`)
+      }
+    } catch (error) {
+      console.error("Error sending internal notification:", error)
+      errors.push(`Internal notification error: ${error instanceof Error ? error.message : "Unknown error"}`)
+    }
 
     // Send confirmation email to investor
-    const investorResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: "Alhan Bio Fuels <onboarding@resend.dev>",
-        to: data.emailId,
-        subject: "Thank you for your interest in Alhan Bio Fuels - Registration Confirmed",
-        html: investorHtmlContent,
-      }),
-    })
+    try {
+      console.log("Sending investor confirmation email to:", data.emailId)
+      const investorResponse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: "Alhan Bio Fuels <onboarding@resend.dev>",
+          to: data.emailId,
+          subject: "Thank you for your interest in Alhan Bio Fuels - Registration Confirmed",
+          html: investorHtmlContent,
+        }),
+      })
 
-    // Check both responses
-    const internalResult = internalResponse.ok ? await internalResponse.json() : null
-    const investorResult = investorResponse.ok ? await investorResponse.json() : null
-
-    if (!internalResponse.ok) {
-      console.error("Failed to send internal notification email:", await internalResponse.text())
+      if (investorResponse.ok) {
+        const investorResult = await investorResponse.json()
+        console.log("Investor confirmation sent successfully:", investorResult)
+        investorEmailSent = true
+      } else {
+        const errorText = await investorResponse.text()
+        console.error("Failed to send investor confirmation:", investorResponse.status, errorText)
+        errors.push(`Investor confirmation failed: ${investorResponse.status} - ${errorText}`)
+      }
+    } catch (error) {
+      console.error("Error sending investor confirmation:", error)
+      errors.push(`Investor confirmation error: ${error instanceof Error ? error.message : "Unknown error"}`)
     }
 
-    if (!investorResponse.ok) {
-      console.error("Failed to send investor confirmation email:", await investorResponse.text())
-      throw new Error("Failed to send confirmation email to investor")
-    }
-
-    console.log("Internal notification sent:", internalResult)
-    console.log("Investor confirmation sent:", investorResult)
-
-    return {
-      success: true,
-      message: "Registration successful. Confirmation email sent to investor.",
+    // Determine success based on what was sent
+    if (internalEmailSent && investorEmailSent) {
+      return {
+        success: true,
+        message: "Registration successful. Both internal notification and investor confirmation emails sent.",
+      }
+    } else if (internalEmailSent && !investorEmailSent) {
+      return {
+        success: true,
+        message:
+          "Registration received. Internal notification sent, but investor confirmation email failed. We'll contact you directly.",
+        warning:
+          "Investor confirmation email could not be sent. Please check your email address or contact us directly.",
+      }
+    } else if (!internalEmailSent && investorEmailSent) {
+      return {
+        success: true,
+        message: "Registration successful. Investor confirmation sent.",
+        warning: "Internal notification failed but registration was processed.",
+      }
+    } else {
+      return {
+        success: false,
+        error: `Email delivery failed. Errors: ${errors.join(", ")}. Please contact us directly at +91 94459 93338`,
+      }
     }
   } catch (error) {
     console.error("Error processing investor registration:", error)
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Failed to process registration. Please try again.",
+      error: "Registration processing failed. Please try again or contact us directly.",
     }
   }
 }
