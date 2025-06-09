@@ -27,8 +27,8 @@ export default function AboutPage() {
     { year: "2022", title: "Export Markets", description: "Started exporting to international markets" },
     {
       year: "2024",
-      title: "Sustainable Growth",
-      description: "Became a leading supplier with 500+ satisfied customers",
+      title: "Global Expansion",
+      description: "Became a leading supplier with 500+ satisfied customers across 15+ countries",
     },
   ]
 
@@ -52,33 +52,6 @@ export default function AboutPage() {
       icon: Award,
       title: "Innovation",
       description: "Continuously improving our processes and developing new solutions",
-    },
-  ]
-
-  const team = [
-    {
-      name: "Rajesh Kumar",
-      position: "Founder & CEO",
-      description: "15+ years experience in renewable energy sector",
-      image: "/placeholder.svg?height=300&width=300",
-    },
-    {
-      name: "Priya Sharma",
-      position: "Production Manager",
-      description: "Expert in biomass processing and quality control",
-      image: "/placeholder.svg?height=300&width=300",
-    },
-    {
-      name: "Amit Patel",
-      position: "Sales Director",
-      description: "Specialist in international trade and customer relations",
-      image: "/placeholder.svg?height=300&width=300",
-    },
-    {
-      name: "Dr. Sunita Reddy",
-      position: "R&D Head",
-      description: "PhD in Environmental Science, leading our innovation efforts",
-      image: "/placeholder.svg?height=300&width=300",
     },
   ]
 
@@ -137,7 +110,9 @@ export default function AboutPage() {
               <CardContent>
                 <p className="text-gray-700">
                   To provide sustainable, high-quality biomass and charcoal products that contribute to a cleaner
-                  environment while meeting diverse energy needs of our customers worldwide.
+                  environment while meeting diverse energy needs of our customers worldwide. We are actively exporting
+                  our eco-friendly fuel products and growing our global presence by supplying to international markets
+                  with reliable logistics support.
                 </p>
               </CardContent>
             </Card>
@@ -150,7 +125,8 @@ export default function AboutPage() {
               <CardContent>
                 <p className="text-gray-700">
                   To become the leading global supplier of renewable energy solutions, driving the transition towards
-                  sustainable energy consumption across industries and communities.
+                  sustainable energy consumption across industries and communities while expanding our export footprint
+                  in Middle East, Europe, and Asia Pacific markets.
                 </p>
               </CardContent>
             </Card>
@@ -163,7 +139,8 @@ export default function AboutPage() {
               <CardContent>
                 <p className="text-gray-700">
                   Sustainability, Quality, Innovation, and Customer Focus drive everything we do. We believe in creating
-                  value for all stakeholders while protecting our environment.
+                  value for all stakeholders while protecting our environment and building lasting international
+                  partnerships.
                 </p>
               </CardContent>
             </Card>
@@ -187,8 +164,45 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Company Story & Timeline */}
+      {/* Global Presence Section */}
       <section className="py-16 px-4 bg-white">
+        <div className="container mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Global Presence & Exports</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h3 className="text-2xl font-semibold mb-6 text-green-800">Expanding Worldwide</h3>
+              <p className="text-gray-700 mb-6 leading-relaxed">
+                We are actively exporting our eco-friendly fuel products and growing our global presence by supplying to
+                international markets with reliable logistics support. Our export portfolio includes cocopeat, charcoal
+                briquettes, wood coal, and other premium products to Middle East, Europe, and Asia Pacific regions.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="text-center p-4 bg-green-50 rounded-lg">
+                  <Globe className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                  <h4 className="font-semibold text-green-800">15+ Countries</h4>
+                  <p className="text-sm text-gray-600">Export markets</p>
+                </div>
+                <div className="text-center p-4 bg-blue-50 rounded-lg">
+                  <Award className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                  <h4 className="font-semibold text-blue-800">Export Licensed</h4>
+                  <p className="text-sm text-gray-600">Government approved</p>
+                </div>
+              </div>
+              <div className="mt-6">
+                <Link href="/exports">
+                  <Button className="bg-green-600 hover:bg-green-700">Learn More About Exports</Button>
+                </Link>
+              </div>
+            </div>
+            <div className="relative h-96 rounded-lg overflow-hidden">
+              <Image src="/placeholder.svg?height=400&width=600" alt="Global Exports" fill className="object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Company Story & Timeline */}
+      <section className="py-16 px-4 bg-gray-50">
         <div className="container mx-auto">
           <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Our Journey</h2>
           <div className="max-w-4xl mx-auto">
@@ -243,35 +257,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Team Section */}
-      <section className="py-16 px-4">
-        <div className="container mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Meet Our Team</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {team.map((member, index) => (
-              <Card key={index} className="text-center hover:shadow-lg transition-shadow">
-                <CardHeader className="p-0">
-                  <div className="relative h-64 w-full">
-                    <Image
-                      src={member.image || "/placeholder.svg"}
-                      alt={member.name}
-                      fill
-                      className="object-cover rounded-t-lg"
-                    />
-                  </div>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-semibold mb-1">{member.name}</h3>
-                  <p className="text-green-600 font-medium mb-3">{member.position}</p>
-                  <p className="text-gray-600 text-sm">{member.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      
       {/* Facilities & Capabilities */}
       <section className="py-16 px-4 bg-gray-50">
         <div className="container mx-auto">
@@ -297,15 +283,15 @@ export default function AboutPage() {
                 <div className="flex items-start gap-3">
                   <CheckCircle className="h-6 w-6 text-green-600 mt-1" />
                   <div>
-                    <h4 className="font-semibold">Automated Packaging</h4>
-                    <p className="text-gray-600">Efficient packaging systems for various product formats</p>
+                    <h4 className="font-semibold">Export Packaging Facility</h4>
+                    <p className="text-gray-600">Specialized packaging for international shipping requirements</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <CheckCircle className="h-6 w-6 text-green-600 mt-1" />
                   <div>
                     <h4 className="font-semibold">Warehouse & Logistics</h4>
-                    <p className="text-gray-600">Large storage capacity with efficient distribution network</p>
+                    <p className="text-gray-600">Large storage capacity with efficient global distribution network</p>
                   </div>
                 </div>
               </div>
@@ -356,7 +342,7 @@ export default function AboutPage() {
         <div className="container mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4">Ready to Partner With Us?</h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto">
-            Join hundreds of satisfied customers who trust Alhan Bio Fuels for their sustainable energy needs
+            Join hundreds of satisfied customers worldwide who trust Alhan Bio Fuels for their sustainable energy needs
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact">
@@ -364,13 +350,13 @@ export default function AboutPage() {
                 Contact Us Today
               </Button>
             </Link>
-            <Link href="/products">
+            <Link href="/exports">
               <Button
                 size="lg"
                 variant="outline"
                 className="border-white text-white hover:bg-white hover:text-green-600"
               >
-                Browse Products
+                Explore Exports
               </Button>
             </Link>
           </div>

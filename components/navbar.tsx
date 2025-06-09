@@ -1,21 +1,42 @@
 "use client"
 
+import type React from "react"
+
 import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, Phone, Mail, Leaf } from "lucide-react"
+import { Menu, Phone, Mail, Leaf, ChevronDown } from "lucide-react"
+import { products } from "@/lib/products-data"
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false)
+
+  // Group products by category for dropdown
+  const productsByCategory = products.reduce(
+    (acc, product) => {
+      if (!acc[product.category]) {
+        acc[product.category] = []
+      }
+      acc[product.category].push(product)
+      return acc
+    },
+    {} as Record<string, typeof products>,
+  )
 
   const navItems = [
     { name: "Home", href: "/" },
-    { name: "Products", href: "/products" },
     { name: "About", href: "/about" },
+    { name: "Exports", href: "/exports" },
     { name: "Contact", href: "/contact" },
     { name: "Send Enquiry", href: "/enquiry" },
   ]
+
+  const handleProductsClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    setIsProductsDropdownOpen(!isProductsDropdownOpen)
+  }
 
   return (
     <nav className="bg-white shadow-lg border-b-2 border-green-100 sticky top-0 z-50">
@@ -34,7 +55,103 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
+            <Link href="/" className="font-medium transition-colors text-gray-700 hover:text-green-600">
+              Home
+            </Link>
+
+            {/* Products Dropdown */}
+            <div className="relative">
+              <button
+                onClick={handleProductsClick}
+                className="flex items-center gap-1 font-medium text-gray-700 hover:text-green-600 transition-colors"
+              >
+                Our Products
+                <ChevronDown className="h-4 w-4" />
+              </button>
+
+              {/* Dropdown Menu */}
+              {isProductsDropdownOpen && (
+                <div className="absolute top-full left-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+                  <div className="p-4">
+                    <div className="mb-4">
+                      <Link
+                        href="/products"
+                        className="block text-lg font-semibold text-green-800 hover:text-green-600 border-b border-gray-200 pb-2"
+                        onClick={() => setIsProductsDropdownOpen(false)}
+                      >
+                        View All Products
+                      </Link>
+                    </div>
+
+                    {Object.entries(productsByCategory).map(([category, categoryProducts]) => (
+                      <div key={category} className="mb-4 last:mb-0">
+                        <div className="group">
+                          <button
+                            onClick={() => {
+                              setIsProductsDropdownOpen(false)
+                              setTimeout(() => {
+                                const element = document.getElementById(category.toLowerCase().replace(/\s+/g, "-"))
+                                if (element) {
+                                  const elementPosition = element.offsetTop
+                                  const offsetPosition = elementPosition - 100
+                                  window.scrollTo({
+                                    top: offsetPosition,
+                                    behavior: "smooth",
+                                  })
+                                }
+                                window.location.href = "/products"
+                              }, 100)
+                            }}
+                            className="flex items-center justify-between w-full text-left font-medium text-gray-800 hover:text-green-600 transition-colors"
+                          >
+                            {category}
+                            <ChevronDown className="h-3 w-3" />
+                          </button>
+
+                          {/* Category Products Submenu - Shows on Hover */}
+                          <div className="ml-4 mt-2 space-y-1 max-h-0 overflow-hidden group-hover:max-h-96 transition-all duration-300 ease-in-out">
+                            {categoryProducts.slice(0, 5).map((product) => (
+                              <Link
+                                key={product.id}
+                                href={`/product/${product.id}`}
+                                className="block text-sm text-gray-600 hover:text-green-600 hover:bg-green-50 px-2 py-1 rounded transition-colors"
+                                onClick={() => setIsProductsDropdownOpen(false)}
+                              >
+                                {product.name}
+                              </Link>
+                            ))}
+                            {categoryProducts.length > 5 && (
+                              <button
+                                onClick={() => {
+                                  setIsProductsDropdownOpen(false)
+                                  setTimeout(() => {
+                                    const element = document.getElementById(category.toLowerCase().replace(/\s+/g, "-"))
+                                    if (element) {
+                                      const elementPosition = element.offsetTop
+                                      const offsetPosition = elementPosition - 100
+                                      window.scrollTo({
+                                        top: offsetPosition,
+                                        behavior: "smooth",
+                                      })
+                                    }
+                                    window.location.href = "/products"
+                                  }, 100)
+                                }}
+                                className="block text-sm text-green-600 hover:text-green-700 px-2 py-1 font-medium"
+                              >
+                                View all {categoryProducts.length} products →
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {navItems.slice(1).map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
@@ -85,7 +202,24 @@ export function Navbar() {
                   <span className="text-xl font-bold text-green-800">Alhan Bio Fuels</span>
                 </Link>
 
-                {navItems.map((item) => (
+                <Link
+                  href="/"
+                  className="font-medium text-lg text-gray-700 hover:text-green-600"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Home
+                </Link>
+
+                {/* Mobile Products Menu - Direct Link */}
+                <Link
+                  href="/products"
+                  className="font-medium text-lg text-gray-700 hover:text-green-600"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Our Products
+                </Link>
+
+                {navItems.slice(1).map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
