@@ -41,14 +41,17 @@ const slides = [
 
 export function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
   const router = useRouter()
 
   useEffect(() => {
+    if (isPaused) return // Don't auto-advance when paused
+
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length)
     }, 5000)
     return () => clearInterval(timer)
-  }, [])
+  }, [isPaused])
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length)
@@ -61,14 +64,25 @@ export function HeroSlider() {
   const handleCtaClick = (category: string) => {
     const element = document.getElementById(category?.toLowerCase().replace(/\s+/g, "-"))
     if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" })
+      // Scroll with offset to show category title properly
+      const elementPosition = element.offsetTop
+      const offsetPosition = elementPosition - 100 // 100px offset from top
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      })
     } else {
       console.log(`Element with id ${category} not found`)
     }
   }
 
   return (
-    <div className="relative h-[600px] overflow-hidden">
+    <div
+      className="relative h-[600px] overflow-hidden"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       {slides.map((slide, index) => {
         const Icon = slide.icon
         return (

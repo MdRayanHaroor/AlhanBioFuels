@@ -44,10 +44,7 @@ export default function ProductsPage() {
     if (!searchQuery.trim()) return []
     const query = searchQuery.toLowerCase()
     return products
-      .filter(
-        (product) =>
-          product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query),
-      )
+      .filter((product) => product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query))
       .slice(0, 8)
   }, [searchQuery])
 
@@ -188,11 +185,18 @@ export default function ProductsPage() {
                     <Button
                       variant="outline"
                       className="w-full border-green-600 text-green-600 hover:bg-green-50"
-                      onClick={() =>
-                        document.getElementById(category.toLowerCase().replace(/\s+/g, "-"))?.scrollIntoView({
-                          behavior: "smooth",
-                        })
-                      }
+                      onClick={() => {
+                        const element = document.getElementById(category.toLowerCase().replace(/\s+/g, "-"))
+                        if (element) {
+                          const elementPosition = element.offsetTop
+                          const offsetPosition = elementPosition - 100 // 100px offset from top
+
+                          window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth",
+                          })
+                        }
+                      }}
                     >
                       View {category}
                     </Button>

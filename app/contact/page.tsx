@@ -322,7 +322,7 @@ export default function ContactPage() {
                   <div className="mt-4 text-sm text-gray-600">
                     <p className="font-semibold mb-2">Manufacturing Unit Address:</p>
                     <p>
-                      No.110, Pochampalli SIPCOT,
+                      No.110, 4th Cross Road, Pochampalli SIPCOT,
                       <br />
                       Parandapalli, Pochampalli Taluk,
                       <br />
