@@ -1,12 +1,39 @@
+"use client"
+
+import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import Image from "next/image"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
-import { TrendingUp, Globe, Users, Award, Target, BarChart3, PieChart, Building, Handshake } from "lucide-react"
+import {
+  TrendingUp,
+  Globe,
+  Users,
+  Award,
+  Target,
+  BarChart3,
+  PieChart,
+  Building,
+  Handshake,
+  Lock,
+  FileText,
+  UserPlus,
+} from "lucide-react"
+import { useToast } from "@/hooks/use-toast"
+import { sendInvestorRegistration } from "@/lib/actions"
 
 export default function InvestorsPage() {
+  const [isRegistrationOpen, setIsRegistrationOpen] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const { toast } = useToast()
+
   const financialHighlights = [
     {
       title: "Annual Revenue Growth",
@@ -31,7 +58,7 @@ export default function InvestorsPage() {
     },
     {
       title: "Production Capacity",
-      value: "10,000 MT",
+      value: "7,200 MT",
       description: "Annual manufacturing capacity",
       icon: Building,
       color: "text-orange-600",
@@ -83,6 +110,47 @@ export default function InvestorsPage() {
     },
   ]
 
+  const privateAccessFeatures = [
+    "Reports, project updates & documents",
+    "Investment opportunities",
+    "JV / Partnership offers",
+    "Angel / HNI / VC collaborations",
+    "International investor engagements",
+  ]
+
+  async function handleInvestorRegistration(formData: FormData) {
+    setIsSubmitting(true)
+
+    try {
+      const result = await sendInvestorRegistration(formData)
+
+      if (result.success) {
+        toast({
+          title: "Registration Successful!",
+          description: "Thank you for your interest. We'll get back to you shortly.",
+        })
+        setIsRegistrationOpen(false)
+        // Reset form
+        const form = document.getElementById("investor-registration-form") as HTMLFormElement
+        form?.reset()
+      } else {
+        toast({
+          title: "Registration Failed",
+          description: result.error || "Please try again later.",
+          variant: "destructive",
+        })
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to submit registration. Please try again.",
+        variant: "destructive",
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
       <Navbar />
@@ -103,11 +171,7 @@ export default function InvestorsPage() {
                     Investment Inquiry
                   </Button>
                 </Link>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-white text-white hover:bg-white hover:text-green-600"
-                >
+                <Button size="lg" variant="secondary" className="bg-white text-green-600 hover:bg-gray-100">
                   Download Investor Deck
                 </Button>
               </div>
@@ -146,36 +210,181 @@ export default function InvestorsPage() {
         </div>
       </section>
 
-      {/* Investment Opportunities */}
-      <section className="py-16 px-4 bg-white">
+      {/* Private Access Section */}
+      <section className="py-16 px-4">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Investment Opportunities</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {investmentOpportunities.map((opportunity, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <CardTitle className="text-xl text-green-800">{opportunity.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-6">{opportunity.description}</p>
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="font-semibold">Investment Required:</span>
-                      <span className="text-green-600 font-bold">{opportunity.investment}</span>
+          <div className="max-w-4xl mx-auto">
+            <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-2 border-blue-200">
+              <CardHeader className="text-center">
+                <CardTitle className="text-3xl flex items-center justify-center gap-3 text-blue-800">
+                  <Lock className="h-8 w-8" />
+                  Private Access for Investors
+                </CardTitle>
+                <p className="text-gray-600 mt-2">
+                  Exclusive access to confidential information and opportunities for registered investors
+                </p>
+              </CardHeader>
+              <CardContent className="p-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                  {privateAccessFeatures.map((feature, index) => (
+                    <div key={index} className="flex items-center gap-3 p-4 bg-white rounded-lg shadow-sm">
+                      <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                        <FileText className="h-4 w-4 text-white" />
+                      </div>
+                      <span className="font-medium text-gray-800">{feature}</span>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="font-semibold">Expected Returns:</span>
-                      <span className="text-blue-600 font-bold">{opportunity.returns}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-semibold">Timeline:</span>
-                      <span className="text-purple-600 font-bold">{opportunity.timeline}</span>
-                    </div>
-                  </div>
-                  <Button className="w-full mt-6 bg-green-600 hover:bg-green-700">Learn More</Button>
-                </CardContent>
-              </Card>
-            ))}
+                  ))}
+                </div>
+
+                <div className="text-center">
+                  <Dialog open={isRegistrationOpen} onOpenChange={setIsRegistrationOpen}>
+                    <DialogTrigger asChild>
+                      <Button size="lg" className="bg-blue-600 hover:bg-blue-700 px-8 py-3">
+                        <UserPlus className="h-5 w-5 mr-2" />
+                        Register as Investor
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+                      <DialogHeader>
+                        <DialogTitle className="text-2xl text-center">Investor Registration Form</DialogTitle>
+                        <p className="text-center text-gray-600">
+                          Please fill in the following details to register your interest
+                        </p>
+                      </DialogHeader>
+
+                      <form
+                        id="investor-registration-form"
+                        action={handleInvestorRegistration}
+                        className="space-y-6 mt-6"
+                      >
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <Label htmlFor="investorName">Name of Investor *</Label>
+                            <Input id="investorName" name="investorName" required className="mt-1" />
+                          </div>
+                          <div>
+                            <Label htmlFor="gender">Gender *</Label>
+                            <Select name="gender" required>
+                              <SelectTrigger className="mt-1">
+                                <SelectValue placeholder="Select gender" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="male">Male</SelectItem>
+                                <SelectItem value="female">Female</SelectItem>
+                                <SelectItem value="other">Other</SelectItem>
+                                <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <Label htmlFor="aadhaarNumber">Aadhaar Number *</Label>
+                            <Input
+                              id="aadhaarNumber"
+                              name="aadhaarNumber"
+                              required
+                              className="mt-1"
+                              placeholder="XXXX-XXXX-XXXX"
+                              maxLength={14}
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="panNumber">PAN Number *</Label>
+                            <Input
+                              id="panNumber"
+                              name="panNumber"
+                              required
+                              className="mt-1"
+                              placeholder="ABCDE1234F"
+                              maxLength={10}
+                              style={{ textTransform: "uppercase" }}
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <Label htmlFor="investmentInterest">Interest & Level of Investment *</Label>
+                          <Select name="investmentInterest" required>
+                            <SelectTrigger className="mt-1">
+                              <SelectValue placeholder="Select investment level" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="angel-under-50l">Angel Investor (Under ₹50 Lakhs)</SelectItem>
+                              <SelectItem value="hni-50l-5cr">HNI (₹50 Lakhs - ₹5 Crores)</SelectItem>
+                              <SelectItem value="vc-above-5cr">VC/PE (Above ₹5 Crores)</SelectItem>
+                              <SelectItem value="strategic-partner">Strategic Partnership</SelectItem>
+                              <SelectItem value="joint-venture">Joint Venture</SelectItem>
+                              <SelectItem value="international">International Investor</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <Label htmlFor="address">Address *</Label>
+                          <Textarea
+                            id="address"
+                            name="address"
+                            required
+                            className="mt-1"
+                            rows={3}
+                            placeholder="Complete address with city, state, and pincode"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <Label htmlFor="contactNumber">Contact Number *</Label>
+                            <Input
+                              id="contactNumber"
+                              name="contactNumber"
+                              type="tel"
+                              required
+                              className="mt-1"
+                              placeholder="+91 XXXXX XXXXX"
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="emailId">Email ID *</Label>
+                            <Input id="emailId" name="emailId" type="email" required className="mt-1" />
+                          </div>
+                        </div>
+
+                        <div>
+                          <Label htmlFor="additionalInfo">Additional Information</Label>
+                          <Textarea
+                            id="additionalInfo"
+                            name="additionalInfo"
+                            className="mt-1"
+                            rows={4}
+                            placeholder="Please share any additional information about your investment interests, experience, or specific requirements..."
+                          />
+                        </div>
+
+                        <div className="flex gap-4 pt-4">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            className="flex-1"
+                            onClick={() => setIsRegistrationOpen(false)}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            type="submit"
+                            className="flex-1 bg-blue-600 hover:bg-blue-700"
+                            disabled={isSubmitting}
+                          >
+                            {isSubmitting ? "Submitting..." : "Register Interest"}
+                          </Button>
+                        </div>
+                      </form>
+                    </DialogContent>
+                  </Dialog>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -337,7 +546,7 @@ export default function InvestorsPage() {
                 Schedule Meeting
               </Button>
             </Link>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-600">
+            <Button size="lg" variant="outline" className="bg-white text-green-600 hover:bg-gray-100">
               Download Investor Deck
             </Button>
           </div>

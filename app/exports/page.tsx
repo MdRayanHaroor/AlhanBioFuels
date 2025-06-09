@@ -85,8 +85,8 @@ export default function ExportsPage() {
             <Link href="/products">
               <Button
                 size="lg"
-                variant="outline"
-                className="border-white text-white hover:bg-white hover:text-green-600"
+                variant="secondary"
+                className="bg-white text-green-600 hover:bg-gray-100"
               >
                 View Export Products
               </Button>
@@ -209,7 +209,7 @@ export default function ExportsPage() {
           <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Export Capabilities</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="text-4xl font-bold text-green-600 mb-2">1</div>
+              <div className="text-4xl font-bold text-green-600 mb-2">3</div>
               <div className="text-lg text-gray-700">Countries Served</div>
             </div>
             <div className="text-center">
@@ -269,8 +269,8 @@ export default function ExportsPage() {
             <a href="https://wa.me/919445993338" target="_blank" rel="noopener noreferrer">
               <Button
                 size="lg"
-                variant="outline"
-                className="border-white text-white hover:bg-white hover:text-green-600"
+                variant="secondary"
+                className="bg-white text-green-600 hover:bg-gray-100"
               >
                 WhatsApp Export Team
               </Button>

@@ -270,3 +270,145 @@ export async function sendContactMessage(formData: FormData) {
     return { success: false, error: "Failed to send message" }
   }
 }
+
+export async function sendInvestorRegistration(formData: FormData) {
+  try {
+    const data = {
+      investorName: formData.get("investorName") as string,
+      gender: formData.get("gender") as string,
+      aadhaarNumber: formData.get("aadhaarNumber") as string,
+      panNumber: formData.get("panNumber") as string,
+      investmentInterest: formData.get("investmentInterest") as string,
+      address: formData.get("address") as string,
+      contactNumber: formData.get("contactNumber") as string,
+      emailId: formData.get("emailId") as string,
+      additionalInfo: formData.get("additionalInfo") as string,
+    }
+
+    // Email content for internal notification
+    const internalHtmlContent = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <h2 style="color: #16a34a; border-bottom: 2px solid #16a34a; padding-bottom: 10px;">
+          New Investor Registration - Alhan Bio Fuels
+        </h2>
+        
+        <div style="background-color: #f0fdf4; padding: 15px; border-radius: 8px; margin: 20px 0;">
+          <h3 style="color: #15803d; margin: 0 0 10px 0;">Investor Details</h3>
+          <p><strong>Name:</strong> ${data.investorName}</p>
+          <p><strong>Gender:</strong> ${data.gender}</p>
+          <p><strong>Contact:</strong> ${data.contactNumber}</p>
+          <p><strong>Email:</strong> ${data.emailId}</p>
+        </div>
+
+        <div style="background-color: #f8fafc; padding: 15px; border-radius: 8px; margin: 20px 0;">
+          <h3 style="color: #334155; margin: 0 0 10px 0;">Investment Information</h3>
+          <p><strong>Investment Interest:</strong> ${data.investmentInterest}</p>
+          <p><strong>Aadhaar Number:</strong> ${data.aadhaarNumber}</p>
+          <p><strong>PAN Number:</strong> ${data.panNumber}</p>
+        </div>
+
+        <div style="background-color: #fef3c7; padding: 15px; border-radius: 8px; margin: 20px 0;">
+          <h3 style="color: #92400e; margin: 0 0 10px 0;">Address</h3>
+          <p>${data.address}</p>
+        </div>
+
+        ${
+          data.additionalInfo
+            ? `
+          <div style="background-color: #f1f5f9; padding: 15px; border-radius: 8px; margin: 20px 0;">
+            <h3 style="color: #475569; margin: 0 0 10px 0;">Additional Information</h3>
+            <p style="white-space: pre-wrap;">${data.additionalInfo}</p>
+          </div>
+        `
+            : ""
+        }
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px;">
+          <p>This investor registration was submitted through the Alhan Bio Fuels website on ${new Date().toLocaleString()}.</p>
+        </div>
+      </div>
+    `
+
+    // Email content for investor confirmation
+    const investorHtmlContent = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <div style="text-align: center; margin-bottom: 30px;">
+          <h1 style="color: #16a34a; margin-bottom: 10px;">Alhan Bio Fuels</h1>
+          <p style="color: #6b7280; font-size: 16px;">Powering Industries Preserving Nature</p>
+        </div>
+
+        <div style="background-color: #f0fdf4; padding: 20px; border-radius: 8px; border-left: 4px solid #16a34a; margin-bottom: 20px;">
+          <h2 style="color: #15803d; margin: 0 0 15px 0;">Dear ${data.investorName},</h2>
+          <p style="color: #374151; line-height: 1.6; margin-bottom: 15px;">
+            Thank you for showing interest in partnering with Alhan Biofuels.
+          </p>
+          <p style="color: #374151; line-height: 1.6; margin-bottom: 15px;">
+            We have received your details successfully. Our team will review your submission and get back to you shortly with the next steps. If required, we may reach out for further information or to discuss potential opportunities.
+          </p>
+          <p style="color: #374151; line-height: 1.6;">
+            We value your trust and look forward to building a fruitful association with you.
+          </p>
+        </div>
+
+        <div style="background-color: #f8fafc; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+          <h3 style="color: #374151; margin: 0 0 15px 0;">Your Registration Details:</h3>
+          <p style="color: #6b7280; margin: 5px 0;"><strong>Investment Interest:</strong> ${data.investmentInterest}</p>
+          <p style="color: #6b7280; margin: 5px 0;"><strong>Contact Number:</strong> ${data.contactNumber}</p>
+          <p style="color: #6b7280; margin: 5px 0;"><strong>Email:</strong> ${data.emailId}</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+          <p style="color: #15803d; font-weight: bold; margin-bottom: 10px;">Warm regards,</p>
+          <p style="color: #15803d; font-weight: bold; margin-bottom: 15px;">Team Alhan Biofuels</p>
+          
+          <div style="color: #6b7280; font-size: 14px;">
+            <p style="margin: 5px 0;">📞 +91 94459 93338</p>
+            <p style="margin: 5px 0;">✉️ alhanbiofuels@gmail.com</p>
+            <p style="margin: 5px 0;">🌐 www.alhanbiofuels.com</p>
+          </div>
+        </div>
+      </div>
+    `
+
+    // Send internal notification email
+    const internalResponse = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Alhan Bio Fuels <onboarding@resend.dev>",
+        to: "mohammedrayan977@gmail.com",
+        subject: `New Investor Registration: ${data.investorName} - ${data.investmentInterest}`,
+        html: internalHtmlContent,
+        reply_to: data.emailId,
+      }),
+    })
+
+    // Send confirmation email to investor
+    const investorResponse = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Alhan Bio Fuels <onboarding@resend.dev>",
+        to: data.emailId,
+        subject: "Thank you for your interest in Alhan Bio Fuels - Registration Confirmed",
+        html: investorHtmlContent,
+      }),
+    })
+
+    if (!internalResponse.ok || !investorResponse.ok) {
+      throw new Error("Failed to send emails")
+    }
+
+    console.log("Investor registration emails sent successfully")
+    return { success: true }
+  } catch (error) {
+    console.error("Error processing investor registration:", error)
+    return { success: false, error: "Failed to process registration" }
+  }
+}

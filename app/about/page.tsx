@@ -78,8 +78,8 @@ export default function AboutPage() {
                 <Link href="/products">
                   <Button
                     size="lg"
-                    variant="outline"
-                    className="border-white text-white hover:bg-white hover:text-green-600"
+                    variant="secondary"
+                    className="bg-white text-green-600 hover:bg-gray-100"
                   >
                     View Products
                   </Button>
@@ -239,7 +239,7 @@ export default function AboutPage() {
           <h2 className="text-3xl font-bold text-center mb-12">Our Achievements</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="text-4xl font-bold mb-2">500+</div>
+              <div className="text-4xl font-bold mb-2">45</div>
               <div className="text-lg">Happy Customers</div>
             </div>
             <div className="text-center">
@@ -312,17 +312,8 @@ export default function AboutPage() {
       <section className="py-16 px-4">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl font-bold mb-12 text-gray-800">Certifications & Standards</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <Card className="p-6">
-              <Award className="h-12 w-12 text-green-600 mx-auto mb-4" />
-              <h3 className="font-semibold">ISO 9001:2015</h3>
-              <p className="text-sm text-gray-600">Quality Management</p>
-            </Card>
-            <Card className="p-6">
-              <Shield className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-              <h3 className="font-semibold">ISO 14001:2015</h3>
-              <p className="text-sm text-gray-600">Environmental Management</p>
-            </Card>
+          <div className="grid grid-cols-2 md:grid-cols-2 gap-8">
+          
             <Card className="p-6">
               <CheckCircle className="h-12 w-12 text-purple-600 mx-auto mb-4" />
               <h3 className="font-semibold">BIS Certified</h3>
@@ -353,8 +344,8 @@ export default function AboutPage() {
             <Link href="/exports">
               <Button
                 size="lg"
-                variant="outline"
-                className="border-white text-white hover:bg-white hover:text-green-600"
+                variant="secondary"
+                className="bg-white text-green-600 hover:bg-gray-100"
               >
                 Explore Exports
               </Button>
