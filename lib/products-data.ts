@@ -137,11 +137,12 @@ export const products = [
   },
   {
     id: "coconut-shell-charcoal-pillow",
-    name: "Coconut Shell Charcoal Briquettes Pillow",
+    name: "Coconut Shell Charcoal Briquettes Pillow (Poultry)",
     category: "Charcoal Briquettes",
-    shortDescription: "Premium pillow-shaped coconut shell charcoal briquettes for BBQ and grilling.",
+    shortDescription:
+      "Low-grade pillow-shaped coconut shell charcoal briquettes specifically designed for poultry applications.",
     detailedDescription:
-      "Our pillow-shaped coconut shell charcoal briquettes are made from 100% natural coconut shells, offering superior grilling performance. These briquettes burn longer, hotter, and cleaner than traditional charcoal, making them perfect for BBQ enthusiasts, restaurants, and outdoor cooking. The pillow shape ensures optimal airflow and even heat distribution.",
+      "Our pillow-shaped coconut shell charcoal briquettes are specially formulated for poultry applications with lower GCV and low-grade specifications. These briquettes are made from 100% natural coconut shells and are designed for specific poultry heating requirements, offering cost-effective heating solutions for poultry farms and related applications.",
     image: "/images/products/coconut-shell-charcoal-pillow.jpg",
     brochure: "/brochures/coconut-shell-charcoal-pillow.pdf",
     unit: "Bags/Tons",
@@ -149,24 +150,25 @@ export const products = [
     specifications: [
       { name: "Shape", value: "Pillow/Rectangular" },
       { name: "Size", value: "40x25x25mm" },
-      { name: "Calorific Value", value: "7000-7500 kcal/kg" },
-      { name: "Fixed Carbon", value: "75-85%" },
-      { name: "Ash Content", value: "3-5%" },
-      { name: "Moisture Content", value: "5-8%" },
+      { name: "Calorific Value (GCV)", value: "5500-6000 kcal/kg (Low Grade)" },
+      { name: "Fixed Carbon", value: "65-75%" },
+      { name: "Ash Content", value: "8-12%" },
+      { name: "Moisture Content", value: "8-12%" },
+      { name: "Grade", value: "Low Grade - Poultry Specific" },
     ],
     applications: [
-      "BBQ and grilling",
-      "Restaurant cooking",
-      "Outdoor camping",
-      "Home barbecues",
-      "Commercial kitchens",
+      "Poultry farm heating",
+      "Agricultural heating applications",
+      "Low-grade heating requirements",
+      "Cost-effective heating solutions",
+      "Farm heating systems",
     ],
     benefits: [
-      "Long burning time (2-3 hours)",
-      "High heat output",
-      "Smokeless and odorless",
-      "Easy to ignite",
+      "Cost-effective for poultry applications",
+      "Suitable for low-grade heating needs",
       "Environmentally friendly",
+      "Easy to handle and store",
+      "Specifically designed for poultry use",
     ],
   },
   {
@@ -541,7 +543,7 @@ export const products = [
   {
     id: "starter-cube",
     name: "Starter Cube",
-    category: "Carbon Products",
+    category: "Others",
     shortDescription: "Easy-ignition starter cubes for quick and convenient fire starting.",
     detailedDescription:
       "Convenient fire starter cubes made from compressed biomass and natural binding agents. These cubes ignite quickly and burn steadily, making them perfect for starting fires in stoves, fireplaces, BBQ grills, and outdoor camping. They are eco-friendly and produce minimal smoke.",

@@ -94,7 +94,7 @@ export default function HomePage() {
 
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div className="bg-white p-4 rounded-lg shadow-sm">
-                  <h5 className="text-2xl font-bold text-green-600">500+</h5>
+                  <h5 className="text-2xl font-bold text-green-600">45</h5>
                   <p className="text-sm text-gray-600">Happy Customers</p>
                 </div>
                 <div className="bg-white p-4 rounded-lg shadow-sm">
@@ -215,6 +215,13 @@ export default function HomePage() {
               >
                 Phone: +91 94459 93338
               </a>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-green-400 block mb-2"
+              >
+                Landline: +91 4341 202 600
+              </a>
               <a href="mailto:alhanbiofuels@gmail.com" className="text-gray-300 hover:text-green-400 block mb-2">
                 Email: alhanbiofuels@gmail.com
               </a>
@@ -234,7 +241,7 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="text-sm hover:text-green-400 transition-colors"
                 >
-                  No.110, Pochampalli SIPCOT,
+                  No.110, 4th Cross, Pochampalli SIPCOT,
                   <br />
                   Parandapalli, Pochampalli Taluk,
                   <br />

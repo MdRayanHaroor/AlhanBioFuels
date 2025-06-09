@@ -41,7 +41,7 @@ export function FloatingActionButton() {
   ]
 
   return (
-    <div className="absolute bottom-6 right-6 z-50 hidden md:block">
+    <div className="fixed bottom-6 right-6 z-50 hidden md:block">
       {/* Action Items */}
       <div
         className={`flex flex-col gap-3 mb-4 transition-all duration-300 ${

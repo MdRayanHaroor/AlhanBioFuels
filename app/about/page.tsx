@@ -28,7 +28,7 @@ export default function AboutPage() {
     {
       year: "2024",
       title: "Global Expansion",
-      description: "Became a leading supplier with 500+ satisfied customers across 15+ countries",
+      description: "Became a leading supplier with 45+ satisfied customers across 3 countries",
     },
   ]
 
@@ -126,7 +126,7 @@ export default function AboutPage() {
                 <p className="text-gray-700">
                   To become the leading global supplier of renewable energy solutions, driving the transition towards
                   sustainable energy consumption across industries and communities while expanding our export footprint
-                  in Middle East, Europe, and Asia Pacific markets.
+                  in UK markets.
                 </p>
               </CardContent>
             </Card>
@@ -174,12 +174,12 @@ export default function AboutPage() {
               <p className="text-gray-700 mb-6 leading-relaxed">
                 We are actively exporting our eco-friendly fuel products and growing our global presence by supplying to
                 international markets with reliable logistics support. Our export portfolio includes cocopeat, charcoal
-                briquettes, wood coal, and other premium products to Middle East, Europe, and Asia Pacific regions.
+                briquettes, wood coal, and other premium products to Europe regions.
               </p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-4 bg-green-50 rounded-lg">
                   <Globe className="h-8 w-8 text-green-600 mx-auto mb-2" />
-                  <h4 className="font-semibold text-green-800">15+ Countries</h4>
+                  <h4 className="font-semibold text-green-800">3 Countries</h4>
                   <p className="text-sm text-gray-600">Export markets</p>
                 </div>
                 <div className="text-center p-4 bg-blue-50 rounded-lg">
@@ -251,7 +251,7 @@ export default function AboutPage() {
               <div className="text-lg">Years Experience</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold mb-2">15+</div>
+              <div className="text-4xl font-bold mb-2">3</div>
               <div className="text-lg">Countries Served</div>
             </div>
           </div>

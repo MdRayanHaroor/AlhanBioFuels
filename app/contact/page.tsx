@@ -89,29 +89,23 @@ export default function ContactPage() {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
-                <Mail className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">Email</h3>
-                <a href="mailto:alhanbiofuels@gmail.com" className="text-blue-600 hover:text-blue-700 block">
-                  alhanbiofuels@gmail.com
+                <Phone className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold mb-2">Landline</h3>
+                <a href="tel:+914341202600" className="text-blue-600 hover:text-blue-700 block">
+                  +91 4341 202 600
                 </a>
-                <p className="text-sm text-gray-600 mt-2">Quick Response Guaranteed</p>
+                <p className="text-sm text-gray-600 mt-2">Business Hours</p>
               </CardContent>
             </Card>
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
-                <Factory className="h-12 w-12 text-purple-600 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">Factory Location</h3>
-                <a
-                  href="https://maps.google.com/?q=No.110, Pochampalli SIPCOT, Parandapalli, Pochampalli Taluk, Krishnagiri District, Tamil Nadu, 635 206, India"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-purple-600 hover:text-purple-700 text-sm block"
-                >
-                  No.110, Pochampalli SIPCOT,
-                  <br />
-                  Krishnagiri District, Tamil Nadu
+                <Mail className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold mb-2">Email</h3>
+                <a href="mailto:alhanbiofuels@gmail.com" className="text-purple-600 hover:text-purple-700 block">
+                  alhanbiofuels@gmail.com
                 </a>
+                <p className="text-sm text-gray-600 mt-2">Quick Response Guaranteed</p>
               </CardContent>
             </Card>
 
@@ -181,7 +175,7 @@ export default function ContactPage() {
                 <div className="space-y-2">
                   <p className="font-semibold text-gray-800">Production Facility</p>
                   <p className="text-gray-600">
-                    No.110, Pochampalli SIPCOT,
+                    No.110, 4th Cross, Pochampalli SIPCOT,
                     <br />
                     Parandapalli, Pochampalli Taluk,
                     <br />
@@ -361,6 +355,17 @@ export default function ContactPage() {
                     <div>
                       <p className="font-semibold">Call Directly</p>
                       <p className="text-sm text-gray-600">Speak with our team</p>
+                    </div>
+                  </a>
+
+                  <a
+                    href="tel:+914341202600"
+                    className="flex items-center gap-3 p-3 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors"
+                  >
+                    <Phone className="h-6 w-6 text-indigo-600" />
+                    <div>
+                      <p className="font-semibold">Landline</p>
+                      <p className="text-sm text-gray-600">Business hours support</p>
                     </div>
                   </a>
 

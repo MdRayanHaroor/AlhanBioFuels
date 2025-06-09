@@ -12,6 +12,7 @@ import { products } from "@/lib/products-data"
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false)
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(null)
 
   // Group products by category for dropdown
   const productsByCategory = products.reduce(
@@ -28,13 +29,15 @@ export function Navbar() {
   const navItems = [
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
-    { name: "Exports", href: "/exports" },
-    { name: "Contact", href: "/contact" },
-    { name: "Send Enquiry", href: "/enquiry" },
+    { name: "Export Products", href: "/exports" },
+    { name: "Investors", href: "/investors" },
   ]
 
   const handleProductsClick = (e: React.MouseEvent) => {
     e.preventDefault()
+    if (isProductsDropdownOpen) {
+      setExpandedCategory(null)
+    }
     setIsProductsDropdownOpen(!isProductsDropdownOpen)
   }
 
@@ -57,6 +60,10 @@ export function Navbar() {
           <div className="hidden md:flex items-center space-x-8">
             <Link href="/" className="font-medium transition-colors text-gray-700 hover:text-green-600">
               Home
+            </Link>
+
+            <Link href="/about" className="font-medium transition-colors text-gray-700 hover:text-green-600">
+              About
             </Link>
 
             {/* Products Dropdown */}
@@ -85,22 +92,15 @@ export function Navbar() {
 
                     {Object.entries(productsByCategory).map(([category, categoryProducts]) => (
                       <div key={category} className="mb-4 last:mb-0">
-                        <div className="group">
+                        <div>
                           <button
-                            onClick={() => {
-                              setIsProductsDropdownOpen(false)
-                              setTimeout(() => {
-                                const element = document.getElementById(category.toLowerCase().replace(/\s+/g, "-"))
-                                if (element) {
-                                  const elementPosition = element.offsetTop
-                                  const offsetPosition = elementPosition - 100
-                                  window.scrollTo({
-                                    top: offsetPosition,
-                                    behavior: "smooth",
-                                  })
-                                }
-                                window.location.href = "/products"
-                              }, 100)
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              if (expandedCategory === category) {
+                                setExpandedCategory(null)
+                              } else {
+                                setExpandedCategory(category)
+                              }
                             }}
                             className="flex items-center justify-between w-full text-left font-medium text-gray-800 hover:text-green-600 transition-colors"
                           >
@@ -108,41 +108,49 @@ export function Navbar() {
                             <ChevronDown className="h-3 w-3" />
                           </button>
 
-                          {/* Category Products Submenu - Shows on Hover */}
-                          <div className="ml-4 mt-2 space-y-1 max-h-0 overflow-hidden group-hover:max-h-96 transition-all duration-300 ease-in-out">
-                            {categoryProducts.slice(0, 5).map((product) => (
-                              <Link
-                                key={product.id}
-                                href={`/product/${product.id}`}
-                                className="block text-sm text-gray-600 hover:text-green-600 hover:bg-green-50 px-2 py-1 rounded transition-colors"
-                                onClick={() => setIsProductsDropdownOpen(false)}
-                              >
-                                {product.name}
-                              </Link>
-                            ))}
-                            {categoryProducts.length > 5 && (
-                              <button
-                                onClick={() => {
-                                  setIsProductsDropdownOpen(false)
-                                  setTimeout(() => {
-                                    const element = document.getElementById(category.toLowerCase().replace(/\s+/g, "-"))
-                                    if (element) {
-                                      const elementPosition = element.offsetTop
-                                      const offsetPosition = elementPosition - 100
-                                      window.scrollTo({
-                                        top: offsetPosition,
-                                        behavior: "smooth",
-                                      })
-                                    }
-                                    window.location.href = "/products"
-                                  }, 100)
-                                }}
-                                className="block text-sm text-green-600 hover:text-green-700 px-2 py-1 font-medium"
-                              >
-                                View all {categoryProducts.length} products →
-                              </button>
-                            )}
-                          </div>
+                          {/* Category Products Submenu - Shows on Click */}
+                          {expandedCategory === category && (
+                            <div className="ml-4 mt-2 space-y-1">
+                              {categoryProducts.slice(0, 5).map((product) => (
+                                <Link
+                                  key={product.id}
+                                  href={`/product/${product.id}`}
+                                  className="block text-sm text-gray-600 hover:text-green-600 hover:bg-green-50 px-2 py-1 rounded transition-colors"
+                                  onClick={() => {
+                                    setIsProductsDropdownOpen(false)
+                                    setExpandedCategory(null)
+                                  }}
+                                >
+                                  {product.name}
+                                </Link>
+                              ))}
+                              {categoryProducts.length > 5 && (
+                                <button
+                                  onClick={() => {
+                                    setIsProductsDropdownOpen(false)
+                                    setExpandedCategory(null)
+                                    setTimeout(() => {
+                                      const element = document.getElementById(
+                                        category.toLowerCase().replace(/\s+/g, "-"),
+                                      )
+                                      if (element) {
+                                        const elementPosition = element.offsetTop
+                                        const offsetPosition = elementPosition - 100
+                                        window.scrollTo({
+                                          top: offsetPosition,
+                                          behavior: "smooth",
+                                        })
+                                      }
+                                      window.location.href = "/products"
+                                    }, 100)
+                                  }}
+                                  className="block text-sm text-green-600 hover:text-green-700 px-2 py-1 font-medium"
+                                >
+                                  View all {categoryProducts.length} products →
+                                </button>
+                              )}
+                            </div>
+                          )}
                         </div>
                       </div>
                     ))}
@@ -151,19 +159,24 @@ export function Navbar() {
               )}
             </div>
 
-            {navItems.slice(1).map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`font-medium transition-colors ${
-                  item.name === "Send Enquiry"
-                    ? "bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
-                    : "text-gray-700 hover:text-green-600"
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
+            <Link href="/exports" className="flex items-center gap-1 font-medium text-gray-700 hover:text-green-600 transition-colors">
+              Export Products
+            </Link>
+
+            <Link href="/investors" className="font-medium transition-colors text-gray-700 hover:text-green-600">
+              Investors
+            </Link>
+
+            <Link href="/contact" className="font-medium transition-colors text-gray-700 hover:text-green-600">
+              Contact
+            </Link>
+
+            <Link
+              href="/enquiry"
+              className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 font-medium transition-colors"
+            >
+              Send Enquiry
+            </Link>
           </div>
 
           {/* Contact Info */}
@@ -175,14 +188,14 @@ export function Navbar() {
               className="flex items-center space-x-2 text-sm hover:text-green-600 transition-colors"
             >
               <Phone className="h-4 w-4 text-green-600" />
-              <span className="text-gray-700">{/*+91 94459 933388*/}</span>
+              <span className="text-gray-700"></span>
             </a>
             <a
               href="mailto:alhanbiofuels@gmail.com"
               className="flex items-center space-x-2 text-sm hover:text-green-600 transition-colors"
             >
               <Mail className="h-4 w-4 text-green-600" />
-              <span className="text-gray-700">{/*alhanbiofuels@gmail.com*/}</span>
+              <span className="text-gray-700"></span>
             </a>
           </div>
 
@@ -210,6 +223,14 @@ export function Navbar() {
                   Home
                 </Link>
 
+                <Link
+                  href="/about"
+                  className="font-medium text-lg text-gray-700 hover:text-green-600"
+                  onClick={() => setIsOpen(false)}
+                >
+                  About
+                </Link>
+
                 {/* Mobile Products Menu - Direct Link */}
                 <Link
                   href="/products"
@@ -219,20 +240,37 @@ export function Navbar() {
                   Our Products
                 </Link>
 
-                {navItems.slice(1).map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className={`font-medium text-lg transition-colors ${
-                      item.name === "Send Enquiry"
-                        ? "bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 text-center"
-                        : "text-gray-700 hover:text-green-600"
-                    }`}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
+                <Link
+                  href="/exports"
+                  className="font-medium text-lg text-gray-700 hover:text-green-600"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Exports
+                </Link>
+
+                <Link
+                  href="/investors"
+                  className="font-medium text-lg text-gray-700 hover:text-green-600"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Investors
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="font-medium text-lg text-gray-700 hover:text-green-600"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Contact
+                </Link>
+
+                <Link
+                  href="/enquiry"
+                  className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 text-center font-medium transition-colors"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Send Enquiry
+                </Link>
 
                 <div className="border-t pt-6 space-y-4">
                   <a
@@ -243,6 +281,13 @@ export function Navbar() {
                   >
                     <Phone className="h-4 w-4 text-green-600" />
                     <span className="text-gray-700">+91 94459 93338</span>
+                  </a>
+                  <a
+                    href="tel:+914341202600"
+                    className="flex items-center space-x-2 hover:text-green-600 transition-colors"
+                  >
+                    <Phone className="h-4 w-4 text-blue-600" />
+                    <span className="text-gray-700">+91 4341 202 600</span>
                   </a>
                   <a
                     href="mailto:alhanbiofuels@gmail.com"
