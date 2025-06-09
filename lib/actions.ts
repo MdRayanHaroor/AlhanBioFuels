@@ -251,7 +251,7 @@ export async function sendContactMessage(formData: FormData) {
       },
       body: JSON.stringify({
         from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
-        to: "mohammedrayan9773@gmail.com",
+        to: "mohammedrayan977@gmail.com",
         subject: `Contact Form: ${data.subject} - ${data.firstName} ${data.lastName}`,
         html: htmlContent,
         reply_to: data.email,
