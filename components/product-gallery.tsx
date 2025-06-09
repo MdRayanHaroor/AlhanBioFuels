@@ -76,7 +76,10 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   return (
     <div className="space-y-4">
       {/* Main Image */}
-      <div className="relative h-96 w-full rounded-lg overflow-hidden cursor-pointer" onClick={() => setIsOpen(true)}>
+      <div
+        className="relative h-96 w-full rounded-lg overflow-hidden cursor-pointer group"
+        onClick={() => setIsOpen(true)}
+      >
         <Image
           src={displayImages[currentIndex].src || "/placeholder.svg"}
           alt={displayImages[currentIndex].alt}
@@ -86,6 +89,33 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
         <div className="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-10 transition-all flex items-center justify-center">
           <ZoomIn className="text-white opacity-0 hover:opacity-100 h-12 w-12" />
         </div>
+        {/* Navigation Arrows for Main Display */}
+        {displayImages.length > 1 && (
+          <>
+            <Button
+              variant="outline"
+              size="icon"
+              className="absolute top-1/2 left-4 transform -translate-y-1/2 rounded-full bg-white bg-opacity-80 hover:bg-opacity-100 z-10 shadow-lg"
+              onClick={(e) => {
+                e.stopPropagation()
+                handlePrevious()
+              }}
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              className="absolute top-1/2 right-4 transform -translate-y-1/2 rounded-full bg-white bg-opacity-80 hover:bg-opacity-100 z-10 shadow-lg"
+              onClick={(e) => {
+                e.stopPropagation()
+                handleNext()
+              }}
+            >
+              <ChevronRight className="h-6 w-6" />
+            </Button>
+          </>
+        )}
       </div>
 
       {/* Thumbnails */}
@@ -109,7 +139,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
       </div>
 
       {/* Navigation Arrows for Main Display */}
-      {displayImages.length > 1 && (
+      {/* {displayImages.length > 1 && (
         <>
           <Button
             variant="outline"
@@ -134,7 +164,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
             <ChevronRight className="h-6 w-6" />
           </Button>
         </>
-      )}
+      )} */}
 
       {/* Lightbox Modal */}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
