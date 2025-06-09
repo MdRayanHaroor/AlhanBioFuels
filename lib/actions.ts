@@ -58,6 +58,7 @@ export async function sendEnquiry(formData: FormData) {
 
         <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px;">
           <p>This enquiry was submitted through the Alhan Bio Fuels website on ${new Date().toLocaleString()}.</p>
+          <p><strong>Reply to this email to respond directly to the customer.</strong></p>
         </div>
       </div>
     `
@@ -70,7 +71,7 @@ export async function sendEnquiry(formData: FormData) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Alhan Bio Fuels <onboarding@resend.dev>",
+        from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
         to: "mohammedrayan977@gmail.com",
         subject: `New Enquiry: ${data.productName} - ${data.name}`,
         html: htmlContent,
@@ -162,6 +163,7 @@ export async function sendGeneralEnquiry(formData: FormData) {
 
         <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px;">
           <p>This enquiry was submitted through the Alhan Bio Fuels website on ${new Date().toLocaleString()}.</p>
+          <p><strong>Reply to this email to respond directly to the customer.</strong></p>
         </div>
       </div>
     `
@@ -174,7 +176,7 @@ export async function sendGeneralEnquiry(formData: FormData) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Alhan Bio Fuels <onboarding@resend.dev>",
+        from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
         to: "mohammedrayan977@gmail.com",
         subject: `General Enquiry: ${productName} - ${data.name}`,
         html: htmlContent,
@@ -235,6 +237,7 @@ export async function sendContactMessage(formData: FormData) {
 
         <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px;">
           <p>This message was submitted through the Alhan Bio Fuels contact form on ${new Date().toLocaleString()}.</p>
+          <p><strong>Reply to this email to respond directly to the customer.</strong></p>
         </div>
       </div>
     `
@@ -247,8 +250,8 @@ export async function sendContactMessage(formData: FormData) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Alhan Bio Fuels <onboarding@resend.dev>",
-        to: "mohammedrayan977@gmail.com",
+        from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
+        to: "mohammedrayan9773@gmail.com",
         subject: `Contact Form: ${data.subject} - ${data.firstName} ${data.lastName}`,
         html: htmlContent,
         reply_to: data.email,
@@ -327,6 +330,7 @@ export async function sendInvestorRegistration(formData: FormData) {
 
         <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px;">
           <p>This investor registration was submitted through the Alhan Bio Fuels website on ${new Date().toLocaleString()}.</p>
+          <p><strong>Reply to this email to respond directly to the investor.</strong></p>
         </div>
       </div>
     `
@@ -365,7 +369,7 @@ export async function sendInvestorRegistration(formData: FormData) {
           
           <div style="color: #6b7280; font-size: 14px;">
             <p style="margin: 5px 0;">📞 +91 94459 93338</p>
-            <p style="margin: 5px 0;">✉️ alhanbiofuels@gmail.com</p>
+            <p style="margin: 5px 0;">✉️ mohammedrayan977@gmail.com</p>
             <p style="margin: 5px 0;">🌐 www.alhanbiofuels.com</p>
           </div>
         </div>
@@ -386,7 +390,7 @@ export async function sendInvestorRegistration(formData: FormData) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "Alhan Bio Fuels <onboarding@resend.dev>",
+          from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
           to: "mohammedrayan977@gmail.com",
           subject: `New Investor Registration: ${data.investorName} - ${data.investmentInterest}`,
           html: internalHtmlContent,
@@ -418,7 +422,7 @@ export async function sendInvestorRegistration(formData: FormData) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "Alhan Bio Fuels <onboarding@resend.dev>",
+          from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
           to: data.emailId,
           subject: "Thank you for your interest in Alhan Bio Fuels - Registration Confirmed",
           html: investorHtmlContent,

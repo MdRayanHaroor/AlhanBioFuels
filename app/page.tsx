@@ -241,9 +241,9 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="text-sm hover:text-green-400 transition-colors"
                 >
-                  No.110, 4th Cross, Pochampalli SIPCOT,
+                  No.110, 4th Cross Road, SIPCOT Industrial Park,
                   <br />
-                  Parandapalli, Pochampalli Taluk,
+                  Parandapalli, Pochampalli,
                   <br />
                   Krishnagiri District, Tamil Nadu,
                   <br />

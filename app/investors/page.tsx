@@ -51,7 +51,7 @@ export default function InvestorsPage() {
     },
     {
       title: "Customer Base",
-      value: "500+",
+      value: "45",
       description: "Active customers worldwide",
       icon: Users,
       color: "text-purple-600",
@@ -447,7 +447,6 @@ export default function InvestorsPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-gray-800 mb-2">Ejaz Ahmed</h3>
                 <p className="text-lg text-blue-600 font-semibold mb-2">Head of Marketing</p>
-                <p className="text-green-600 font-medium mb-4">+91 97890 38656</p>
                 <p className="text-gray-600">
                   Strategic marketing expert leading brand development, customer acquisition, and market expansion
                   initiatives.
