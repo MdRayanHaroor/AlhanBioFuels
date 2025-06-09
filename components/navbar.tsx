@@ -238,8 +238,9 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px]">
               <div className="flex flex-col space-y-6 mt-6">
-                <Link href="/" className="flex items-center space-x-2 mb-6">
-                  <div className="relative h-8 w-32 flex-shrink-0">
+                {
+                /*<Link href="/" className="flex items-center space-x-2 mb-6">
+                  <div className="fixed  h-8 w-32 flex-shrink-0">
                     <Image
                       src="/images/logo/alhan-bio-fuels-logo-new.png"
                       alt="Alhan Bio Fuels Logo"
@@ -248,6 +249,7 @@ export function Navbar() {
                     />
                   </div>
                 </Link>
+                */}
 
                 <Link
                   href="/"
