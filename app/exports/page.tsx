@@ -36,10 +36,18 @@ export default function ExportsPage() {
 
   const exportMarkets = [
     {
+      region: "Middle East",
+      countries: ["United Arab Emirates", "Qatar", "Egypt", "Iran"],
+      icon: "🌍",
+      description: "Strong demand for premium charcoal products and sustainable fuel solutions",
+      highlights: ["High-quality BBQ charcoal", "Industrial coal products", "Eco-friendly alternatives"],
+    },
+    {
       region: "Europe",
       countries: ["United Kingdom"],
-      icon: "🇬🇧",
+      icon: "🌍",
       description: "Growing market presence with eco-friendly product demand",
+      highlights: ["Sustainable biomass", "Premium cocopeat", "Carbon-neutral solutions"],
     },
   ]
 
@@ -83,11 +91,7 @@ export default function ExportsPage() {
               </Button>
             </Link>
             <Link href="/products">
-              <Button
-                size="lg"
-                variant="secondary"
-                className="bg-white text-green-600 hover:bg-gray-100"
-              >
+              <Button size="lg" variant="secondary" className="bg-white text-green-600 hover:bg-gray-100">
                 View Export Products
               </Button>
             </Link>
@@ -141,28 +145,82 @@ export default function ExportsPage() {
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto">
           <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Our Export Markets</h2>
-          <div className="flex justify-center">
+          <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+            We proudly serve customers across multiple continents, delivering premium eco-friendly products to meet
+            diverse market demands with reliable logistics and quality assurance.
+          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {exportMarkets.map((market, index) => (
-              <Card key={index} className="text-center hover:shadow-lg transition-shadow max-w-md">
-                <CardHeader>
-                  <div className="text-6xl mb-4">{market.icon}</div>
-                  <CardTitle className="text-2xl text-green-800">{market.region}</CardTitle>
+              <Card key={index} className="hover:shadow-xl transition-all duration-300 border-l-4 border-l-green-600">
+                <CardHeader className="pb-4">
+                  <div className="flex items-center justify-between mb-4">
+                    <CardTitle className="text-2xl font-bold text-green-800">{market.region}</CardTitle>
+                    <Badge variant="secondary" className="bg-green-100 text-green-800 font-semibold">
+                      {market.countries.length} {market.countries.length === 1 ? "Country" : "Countries"}
+                    </Badge>
+                  </div>
+                  <p className="text-gray-600 leading-relaxed">{market.description}</p>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">{market.description}</p>
-                  <div className="space-y-2">
-                    <h4 className="font-semibold text-gray-800">Key Markets:</h4>
-                    <div className="flex flex-wrap gap-2 justify-center">
+
+                <CardContent className="space-y-6">
+                  <div>
+                    <h4 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                      <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                      Key Markets
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {market.countries.map((country, idx) => (
-                        <Badge key={idx} variant="outline" className="text-green-600 border-green-600">
+                        <div
+                          key={idx}
+                          className="bg-gray-50 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-green-50 transition-colors"
+                        >
                           {country}
-                        </Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                      <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                      Popular Products
+                    </h4>
+                    <div className="space-y-2">
+                      {market.highlights.map((highlight, idx) => (
+                        <div key={idx} className="flex items-center gap-3 text-sm text-gray-700">
+                          <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
+                          <span>{highlight}</span>
+                        </div>
                       ))}
                     </div>
                   </div>
                 </CardContent>
               </Card>
             ))}
+          </div>
+
+          {/* Market Stats */}
+          <div className="mt-16 bg-gradient-to-r from-green-600 to-blue-600 rounded-2xl p-8 text-white">
+            <h3 className="text-2xl font-bold text-center mb-8">Export Performance</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              <div>
+                <div className="text-4xl font-bold mb-2">5</div>
+                <div className="text-sm opacity-90">Countries Served</div>
+              </div>
+              <div>
+                <div className="text-4xl font-bold mb-2">2</div>
+                <div className="text-sm opacity-90">Continents</div>
+              </div>
+              <div>
+                <div className="text-4xl font-bold mb-2">50+</div>
+                <div className="text-sm opacity-90">Export Orders</div>
+              </div>
+              <div>
+                <div className="text-4xl font-bold mb-2">100%</div>
+                <div className="text-sm opacity-90">Quality Assured</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -267,11 +325,7 @@ export default function ExportsPage() {
               </Button>
             </Link>
             <a href="https://wa.me/919445993338" target="_blank" rel="noopener noreferrer">
-              <Button
-                size="lg"
-                variant="secondary"
-                className="bg-white text-green-600 hover:bg-gray-100"
-              >
+              <Button size="lg" variant="secondary" className="bg-white text-green-600 hover:bg-gray-100">
                 WhatsApp Export Team
               </Button>
             </a>

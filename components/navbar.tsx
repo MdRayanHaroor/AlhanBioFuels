@@ -1,8 +1,6 @@
 "use client"
 
-import type React from "react"
-
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
@@ -13,6 +11,9 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false)
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const categoryTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   // Group products by category for dropdown
   const productsByCategory = products.reduce(
@@ -33,12 +34,35 @@ export function Navbar() {
     { name: "Investors", href: "/investors" },
   ]
 
-  const handleProductsClick = (e: React.MouseEvent) => {
-    e.preventDefault()
-    if (isProductsDropdownOpen) {
-      setExpandedCategory(null)
+  // Clear timeout when component unmounts
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
+      if (categoryTimeoutRef.current) {
+        clearTimeout(categoryTimeoutRef.current)
+      }
     }
-    setIsProductsDropdownOpen(!isProductsDropdownOpen)
+  }, [])
+
+  const handleDropdownEnter = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = null
+    }
+    setIsProductsDropdownOpen(true)
+  }
+
+  const handleDropdownLeave = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+    }
+
+    timeoutRef.current = setTimeout(() => {
+      setIsProductsDropdownOpen(false)
+      setExpandedCategory(null)
+    }, 300)
   }
 
   return (
@@ -67,55 +91,68 @@ export function Navbar() {
             </Link>
 
             {/* Products Dropdown */}
-            <div className="relative">
-              <button
-                onClick={handleProductsClick}
-                className="flex items-center gap-1 font-medium text-gray-700 hover:text-green-600 transition-colors"
-              >
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={handleDropdownEnter}
+              onMouseLeave={handleDropdownLeave}
+            >
+              <button className="flex items-center gap-1 font-medium text-gray-700 hover:text-green-600 transition-colors">
                 Our Products
                 <ChevronDown className="h-4 w-4" />
               </button>
 
               {/* Dropdown Menu */}
               {isProductsDropdownOpen && (
-                <div className="absolute top-full left-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+                <div className="absolute top-full left-0 mt-1 w-80 bg-white border border-gray-200 rounded-lg shadow-lg z-50 transition-opacity duration-300">
                   <div className="p-4">
                     <div className="mb-4">
                       <Link
                         href="/products"
                         className="block text-lg font-semibold text-green-800 hover:text-green-600 border-b border-gray-200 pb-2"
-                        onClick={() => setIsProductsDropdownOpen(false)}
+                        onClick={() => {
+                          setIsProductsDropdownOpen(false)
+                          setExpandedCategory(null)
+                        }}
                       >
                         View All Products
                       </Link>
                     </div>
 
                     {Object.entries(productsByCategory).map(([category, categoryProducts]) => (
-                      <div key={category} className="mb-4 last:mb-0">
+                      <div
+                        key={category}
+                        className="mb-4 last:mb-0"
+                        onMouseEnter={() => {
+                          if (categoryTimeoutRef.current) {
+                            clearTimeout(categoryTimeoutRef.current)
+                          }
+                          categoryTimeoutRef.current = setTimeout(() => {
+                            setExpandedCategory(category)
+                          }, 300)
+                        }}
+                        onMouseLeave={() => {
+                          if (categoryTimeoutRef.current) {
+                            clearTimeout(categoryTimeoutRef.current)
+                          }
+                        }}
+                      >
                         <div>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              if (expandedCategory === category) {
-                                setExpandedCategory(null)
-                              } else {
-                                setExpandedCategory(category)
-                              }
-                            }}
-                            className="flex items-center justify-between w-full text-left font-medium text-gray-800 hover:text-green-600 transition-colors"
-                          >
+                          <div className="flex items-center justify-between w-full text-left font-medium text-gray-800 hover:text-green-600 transition-colors py-1">
                             {category}
-                            <ChevronDown className="h-3 w-3" />
-                          </button>
+                            <ChevronDown
+                              className={`h-3 w-3 transition-transform duration-300 ${expandedCategory === category ? "rotate-180" : ""}`}
+                            />
+                          </div>
 
-                          {/* Category Products Submenu - Shows on Click */}
+                          {/* Category Products Submenu - Shows on Hover with slower transition */}
                           {expandedCategory === category && (
-                            <div className="ml-4 mt-2 space-y-1">
+                            <div className="ml-4 mt-2 space-y-1 animate-in fade-in duration-300">
                               {categoryProducts.slice(0, 5).map((product) => (
                                 <Link
                                   key={product.id}
                                   href={`/product/${product.id}`}
-                                  className="block text-sm text-gray-600 hover:text-green-600 hover:bg-green-50 px-2 py-1 rounded transition-colors"
+                                  className="block text-sm text-gray-600 hover:text-green-600 hover:bg-green-50 px-2 py-1 rounded transition-colors duration-200"
                                   onClick={() => {
                                     setIsProductsDropdownOpen(false)
                                     setExpandedCategory(null)
@@ -125,29 +162,16 @@ export function Navbar() {
                                 </Link>
                               ))}
                               {categoryProducts.length > 5 && (
-                                <button
+                                <Link
+                                  href="/products"
+                                  className="block text-sm text-green-600 hover:text-green-700 px-2 py-1 font-medium transition-colors duration-200"
                                   onClick={() => {
                                     setIsProductsDropdownOpen(false)
                                     setExpandedCategory(null)
-                                    setTimeout(() => {
-                                      const element = document.getElementById(
-                                        category.toLowerCase().replace(/\s+/g, "-"),
-                                      )
-                                      if (element) {
-                                        const elementPosition = element.offsetTop
-                                        const offsetPosition = elementPosition - 100
-                                        window.scrollTo({
-                                          top: offsetPosition,
-                                          behavior: "smooth",
-                                        })
-                                      }
-                                      window.location.href = "/products"
-                                    }, 100)
                                   }}
-                                  className="block text-sm text-green-600 hover:text-green-700 px-2 py-1 font-medium"
                                 >
                                   View all {categoryProducts.length} products →
-                                </button>
+                                </Link>
                               )}
                             </div>
                           )}
@@ -159,7 +183,10 @@ export function Navbar() {
               )}
             </div>
 
-            <Link href="/exports" className="flex items-center gap-1 font-medium text-gray-700 hover:text-green-600 transition-colors">
+            <Link
+              href="/exports"
+              className="flex items-center gap-1 font-medium text-gray-700 hover:text-green-600 transition-colors"
+            >
               Export Products
             </Link>
 
