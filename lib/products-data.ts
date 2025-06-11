@@ -150,11 +150,12 @@ export const products = [
     specifications: [
       { name: "Shape", value: "Pillow/Rectangular" },
       { name: "Size", value: "40x25x25mm" },
-      { name: "Calorific Value (GCV)", value: "5500-6000 kcal/kg (Low Grade)" },
+      { name: "Calorific Value (GCV)", value: "5800 kcal/kg (Low Grade)" },
       { name: "Fixed Carbon", value: "65-75%" },
       { name: "Ash Content", value: "8-12%" },
       { name: "Moisture Content", value: "8-12%" },
       { name: "Grade", value: "Low Grade - Poultry Specific" },
+      { name: "Running Time", value: "6 Hours" },
     ],
     applications: [
       "Poultry farm heating",

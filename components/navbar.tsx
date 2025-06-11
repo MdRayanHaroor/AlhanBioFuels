@@ -72,7 +72,7 @@ export function Navbar() {
         <div className="flex justify-between items-center py-3">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3">
-            <div className="fixed h-24 w-48 flex-shrink-0">
+            <div className="relative h-16 w-40 flex-shrink-0 scale-[1.5]">
               <Image
                 src="/images/logo/alhan-bio-fuels-logo-new.png"
                 alt="Alhan Bio Fuels Logo"
@@ -102,7 +102,7 @@ export function Navbar() {
             >
               <button className="flex items-center gap-1 font-medium text-gray-700 hover:text-green-600 transition-colors">
                 Our Products
-                <ChevronDown className="h-4 w-4" />
+                {/*<ChevronDown className="h-4 w-4" />*/}
               </button>
 
               {/* Dropdown Menu */}
@@ -238,8 +238,7 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px]">
               <div className="flex flex-col space-y-6 mt-6">
-                {
-                /*<Link href="/" className="flex items-center space-x-2 mb-6">
+                {/*<Link href="/" className="flex items-center space-x-2 mb-6">
                   <div className="fixed  h-8 w-32 flex-shrink-0">
                     <Image
                       src="/images/logo/alhan-bio-fuels-logo-new.png"
