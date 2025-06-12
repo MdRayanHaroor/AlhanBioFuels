@@ -12,25 +12,25 @@ export default function ExportsPage() {
       category: "Cocopeat Products",
       products: ["Premium Quality 5kg Block", "High EC 5kg Block", "Low EC 5kg Block"],
       description: "Premium growing medium for international horticulture and agriculture markets",
-      image: "/images/exports/cocopeat/cocopeat-export-main.jpg",
+      image: "/images/exports/cocopeat/cocopeat-export-main.jpeg",
     },
     {
       category: "Charcoal Briquettes",
       products: ["Coconut Shell Charcoal Hexagonal", "Sheesha Coal", "Magic Coal", "Wood Coal"],
       description: "High-quality charcoal products for BBQ, grilling, and hookah markets worldwide",
-      image: "/images/exports/charcoal/charcoal-export-main.jpg",
+      image: "/images/exports/charcoal/charcoal-export-main.jpeg",
     },
     {
       category: "Coal Products",
       products: ["Indonesian Coal Bulk", "Indonesian Coal Crushed", "Mine Coal", "Pet Coke", "Met Coke"],
       description: "Industrial-grade coal products for power generation and manufacturing",
-      image: "/images/exports/coal/coal-export-main.jpg",
+      image: "/images/exports/coal/coal-export-main.jpeg",
     },
     {
       category: "Others",
       products: ["Activated Carbon", "Starter Cube"],
       description: "Specialized products for filtration and fire-starting applications",
-      image: "/images/exports/others/others-export-main.jpg",
+      image: "/images/exports/others/others-export-main.jpeg",
     },
   ]
 
