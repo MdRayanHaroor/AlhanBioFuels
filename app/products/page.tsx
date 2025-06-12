@@ -258,7 +258,7 @@ export default function ProductsPage() {
                       <CardHeader className="p-0">
                         <div className="relative h-48 w-full">
                           <Image
-                            src={product.image || "/placeholder.svg"}
+                            src={product.images?.[0] || product.image || "/placeholder.svg"}
                             alt={product.name}
                             fill
                             className="object-cover rounded-t-lg"

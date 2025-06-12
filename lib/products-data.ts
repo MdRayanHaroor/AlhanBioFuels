@@ -32,6 +32,11 @@ export const products = [
       "Cost-effective alternative to coal",
       "Consistent quality and performance",
     ],
+    images: [
+      "/images/products/biomass-briquettes-90mm.jpg",
+      "/images/products/biomass-briquettes-90mm-2.jpeg",
+      "/images/products/biomass-briquettes-90mm-3.jpeg",
+    ],
   },
   {
     id: "biomass-briquettes-70mm",
@@ -40,7 +45,7 @@ export const products = [
     shortDescription: "Medium-sized 70mm biomass briquettes perfect for commercial heating applications.",
     detailedDescription:
       "The 70mm biomass briquettes offer the perfect balance between burning time and heat output for commercial applications. Made from compressed agricultural residues, these briquettes provide excellent thermal efficiency and are suitable for medium-scale industrial operations, commercial kitchens, and heating systems.",
-    image: "/images/products/biomass-briquettes-70mm.jpg",
+    image: "/images/products/biomass-briquettes-70mm-1.jpg",
     brochure: "/brochures/biomass-briquettes-70mm.pdf",
     unit: "Tons/Bags",
     minOrder: "20 tons",
@@ -65,6 +70,10 @@ export const products = [
       "Easy handling and storage",
       "Renewable and sustainable",
       "Excellent heat output consistency",
+    ],
+    images: [
+      "/images/products/biomass-briquettes-70mm-1.jpeg",
+      "/images/products/biomass-briquettes-70mm-2.jpeg",
     ],
   },
   {
@@ -100,6 +109,11 @@ export const products = [
       "Eco-friendly cooking fuel",
       "Cost-effective heating solution",
     ],
+    images: [
+      "/images/products/biomass-briquettes-6mm.jpg",
+      "/images/products/biomass-briquettes-6mm-2.jpg",
+      "/images/products/biomass-briquettes-6mm-3.jpg",
+    ],
   },
   {
     id: "biomass-briquettes-8mm",
@@ -133,6 +147,11 @@ export const products = [
       "Good heat output and efficiency",
       "Low maintenance requirements",
       "Suitable for various applications",
+    ],
+    images: [
+      "/images/products/biomass-briquettes-8mm.jpg",
+      "/images/products/biomass-briquettes-8mm-2.jpg",
+      "/images/products/biomass-briquettes-8mm-3.jpg",
     ],
   },
   {
@@ -171,6 +190,11 @@ export const products = [
       "Easy to handle and store",
       "Specifically designed for poultry use",
     ],
+    images: [
+      "/images/products/coconut-shell-charcoal-pillow.jpg",
+      "/images/products/coconut-shell-charcoal-pillow-2.jpg",
+      "/images/products/coconut-shell-charcoal-pillow-3.jpg",
+    ],
   },
   {
     id: "coconut-shell-charcoal-pillow-standard",
@@ -208,6 +232,11 @@ export const products = [
       "Environmentally friendly",
       "Consistent quality and performance",
     ],
+    images: [
+      "/images/products/coconut-shell-charcoal-pillow-standard.jpg",
+      "/images/products/coconut-shell-charcoal-pillow-standard-2.jpg",
+      "/images/products/coconut-shell-charcoal-pillow-standard-3.jpg",
+    ],
   },
   {
     id: "coconut-shell-charcoal-hexagonal",
@@ -241,6 +270,11 @@ export const products = [
       "Minimal smoke production",
       "Premium quality finish",
       "Consistent performance",
+    ],
+    images: [
+      "/images/products/coconut-shell-charcoal-hexagonal.jpg",
+      "/images/products/coconut-shell-charcoal-hexagonal-2.jpg",
+      "/images/products/coconut-shell-charcoal-hexagonal-3.jpg",
     ],
   },
   {
@@ -286,6 +320,11 @@ export const products = [
       "Disease and pest resistant",
       "Long-lasting growing medium",
     ],
+    images: [
+      "/images/products/cocopeat-premium-5kg.jpg",
+      "/images/products/cocopeat-premium-5kg-2.jpg",
+      "/images/products/cocopeat-premium-5kg-3.jpg",
+    ],
   },
   {
     id: "cocopeat-high-ec-5kg",
@@ -328,6 +367,11 @@ export const products = [
       "Natural mineral enrichment",
       "Specialized growing applications",
       "Research-grade quality",
+    ],
+    images: [
+      "/images/products/cocopeat-high-ec-5kg.jpg",
+      "/images/products/cocopeat-high-ec-5kg-2.jpg",
+      "/images/products/cocopeat-high-ec-5kg-3.jpg",
     ],
   },
   {
@@ -373,6 +417,11 @@ export const products = [
       "Premium washing process",
       "Optimal for young plants",
     ],
+    images: [
+      "/images/products/cocopeat-low-ec-5kg.jpg",
+      "/images/products/cocopeat-low-ec-5kg-2.jpg",
+      "/images/products/cocopeat-low-ec-5kg-3.jpg",
+    ],
   },
   {
     id: "indonesian-coal-bulk",
@@ -381,7 +430,7 @@ export const products = [
     shortDescription: "High-quality Indonesian thermal coal in bulk form for large-scale industrial applications.",
     detailedDescription:
       "Premium Indonesian thermal coal sourced from reliable mines, available in bulk form to meet large-scale industrial requirements. This coal offers excellent calorific value, low sulfur content, and consistent quality, making it ideal for power generation, cement production, and industrial heating applications.",
-    image: "/images/products/indonesian-coal-bulk.jpg",
+    image: "/images/products/indonesian-coal-bulk-1.jpg",
     brochure: "/brochures/indonesian-coal-bulk.pdf",
     unit: "Tons",
     minOrder: "100 Tons",
@@ -407,6 +456,11 @@ export const products = [
       "Reliable supply chain",
       "Competitive bulk pricing",
     ],
+    images: [
+      "/images/products/indonesian-coal-bulk-1.jpeg",
+      "/images/products/indonesian-coal-bulk-2.jpeg",
+      "/images/products/indonesian-coal-bulk-3.jpeg",
+    ],
   },
   {
     id: "indonesian-coal-crushed",
@@ -415,7 +469,7 @@ export const products = [
     shortDescription: "High-quality Indonesian thermal coal in crushed form for specific industrial applications.",
     detailedDescription:
       "Premium Indonesian thermal coal sourced from reliable mines, processed and crushed to specific sizes for industrial requirements. This crushed coal offers excellent calorific value, low sulfur content, and uniform sizing, making it ideal for specialized industrial applications requiring consistent particle size.",
-    image: "/images/products/indonesian-coal-crushed.jpg",
+    image: "/images/products/indonesian-coal-crushed-1.jpg",
     brochure: "/brochures/indonesian-coal-crushed.pdf",
     unit: "Tons",
     minOrder: "100 Tons",
@@ -440,6 +494,11 @@ export const products = [
       "Low sulfur content",
       "Consistent quality",
       "Optimized for specific applications",
+    ],
+    images: [
+      "/images/products/indonesian-coal-crushed-1.jpeg",
+      "/images/products/indonesian-coal-crushed-2.jpeg",
+      "/images/products/indonesian-coal-crushed-3.jpeg",
     ],
   },
   {
@@ -475,6 +534,7 @@ export const products = [
       "Bulk availability",
       "Industrial grade quality",
     ],
+    images: ["/images/products/mine-coal.jpg", "/images/products/mine-coal-2.jpg", "/images/products/mine-coal-3.jpg"],
   },
   {
     id: "pet-coke",
@@ -483,7 +543,7 @@ export const products = [
     shortDescription: "High-carbon petroleum coke for industrial fuel and manufacturing applications.",
     detailedDescription:
       "Petroleum coke (pet coke) is a high-carbon, solid fuel derived from oil refinery processes. It offers extremely high calorific value and is used in various industrial applications including cement manufacturing, power generation, and as a fuel in industrial boilers and kilns.",
-    image: "/images/products/pet-coke.jpg",
+    image: "/images/products/pet-coke-1.jpg",
     brochure: "/brochures/pet-coke.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -509,6 +569,11 @@ export const products = [
       "Cost-effective fuel",
       "Industrial grade quality",
     ],
+    images: [
+      "/images/products/pet-coke-1.jpeg",
+      "/images/products/pet-coke-2.jpeg",
+      "/images/products/pet-coke-3.jpeg",
+    ],
   },
   {
     id: "met-coke",
@@ -517,7 +582,7 @@ export const products = [
     shortDescription: "Premium metallurgical coke for steel production and metal smelting.",
     detailedDescription:
       "Metallurgical coke (met coke) is a high-quality carbon fuel specifically produced for steel manufacturing and metal smelting operations. It provides the high temperatures and reducing environment necessary for iron ore reduction in blast furnaces and other metallurgical processes.",
-    image: "/images/products/met-coke.jpg",
+    image: "/images/products/met-coke-1.jpg",
     brochure: "/brochures/met-coke.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -542,6 +607,11 @@ export const products = [
       "Consistent quality",
       "Essential for steel production",
       "High temperature resistance",
+    ],
+    images: [
+      "/images/products/met-coke-1.jpeg",
+      "/images/products/met-coke-2.jpeg",
+      "/images/products/met-coke-3.jpeg",
     ],
   },
   {
@@ -577,6 +647,11 @@ export const products = [
       "Long service life",
       "Environmentally safe",
     ],
+    images: [
+      "/images/products/activated-carbon.jpg",
+      "/images/products/activated-carbon-2.jpg",
+      "/images/products/activated-carbon-3.jpg",
+    ],
   },
   {
     id: "starter-cube",
@@ -610,6 +685,11 @@ export const products = [
       "Eco-friendly composition",
       "Convenient packaging",
       "Reliable performance",
+    ],
+    images: [
+      "/images/products/starter-cube.jpg",
+      "/images/products/starter-cube-2.jpg",
+      "/images/products/starter-cube-3.jpg",
     ],
   },
   {
@@ -645,6 +725,11 @@ export const products = [
       "Easy to light",
       "Premium smoking experience",
     ],
+    images: [
+      "/images/products/sheesha-coal.jpg",
+      "/images/products/sheesha-coal-2.jpg",
+      "/images/products/sheesha-coal-3.jpg",
+    ],
   },
   {
     id: "magic-coal",
@@ -679,6 +764,11 @@ export const products = [
       "Consistent performance",
       "Time-saving solution",
     ],
+    images: [
+      "/images/products/magic-coal.jpg",
+      "/images/products/magic-coal-2.jpg",
+      "/images/products/magic-coal-3.jpg",
+    ],
   },
   {
     id: "wood-coal",
@@ -687,7 +777,7 @@ export const products = [
     shortDescription: "Traditional wood charcoal for authentic cooking and heating applications.",
     detailedDescription:
       "Premium wood charcoal made from selected hardwood species through traditional carbonization processes. This natural charcoal provides authentic flavor for cooking, excellent heat output, and is perfect for traditional cooking methods, BBQ, and heating applications where natural wood flavor is desired.",
-    image: "/images/products/wood-coal.jpg",
+    image: "/images/products/wood-coal-1.jpg",
     brochure: "/brochures/wood-coal.pdf",
     unit: "Bags/Tons",
     minOrder: "1 ton",
@@ -712,6 +802,11 @@ export const products = [
       "Natural and traditional",
       "Long burning time",
       "Versatile applications",
+    ],
+    images: [
+      "/images/products/wood-coal-1.jpeg",
+      "/images/products/wood-coal-2.jpeg",
+      "/images/products/wood-coal-3.jpeg",
     ],
   },
 ]

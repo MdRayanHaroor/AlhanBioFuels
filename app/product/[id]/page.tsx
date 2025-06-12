@@ -42,6 +42,19 @@ export default function ProductPage({ params }: { params: { id: string } }) {
     }
   }
 
+  // Prepare images for the gallery
+  const galleryImages =
+    product.images && product.images.length > 0
+      ? product.images.map((src, index) => ({
+          src: src || "/placeholder.svg?height=400&width=400",
+          alt: `${product.name} view ${index + 1}`,
+        }))
+      : [
+          { src: product.image || "/placeholder.svg?height=400&width=400", alt: product.name },
+          { src: "/placeholder.svg?height=400&width=400&text=View+2", alt: `${product.name} view 2` },
+          { src: "/placeholder.svg?height=400&width=400&text=View+3", alt: `${product.name} view 3` },
+        ]
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
       {/* Header */}
@@ -75,28 +88,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Product Images */}
           <div className="space-y-4">
-            <ProductGallery
-              images={[
-                { src: product.image || "/placeholder.svg?height=400&width=400", alt: product.name },
-                {
-                  src: product.image || "/placeholder.svg?height=400&width=400&text=View+2",
-                  alt: `${product.name} view 2`,
-                },
-                {
-                  src: product.image || "/placeholder.svg?height=400&width=400&text=View+3",
-                  alt: `${product.name} view 3`,
-                },
-                {
-                  src: product.image || "/placeholder.svg?height=400&width=400&text=View+4",
-                  alt: `${product.name} view 4`,
-                },
-                {
-                  src: product.image || "/placeholder.svg?height=400&width=400&text=View+5",
-                  alt: `${product.name} view 5`,
-                },
-              ]}
-              productName={product.name}
-            />
+            <ProductGallery images={galleryImages} productName={product.name} />
           </div>
 
           {/* Product Info */}
