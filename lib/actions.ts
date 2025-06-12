@@ -76,7 +76,7 @@ export async function sendEnquiry(formData: FormData) {
       },
       body: JSON.stringify({
         from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
-        to: "mohammedrayan977@gmail.com",
+        to: "alhanbiofuels.finance@gmail.com",
         subject: `New Enquiry: ${data.productName} - ${data.name}`,
         html: htmlContent,
         reply_to: data.email,
@@ -185,7 +185,7 @@ export async function sendGeneralEnquiry(formData: FormData) {
       },
       body: JSON.stringify({
         from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
-        to: "mohammedrayan977@gmail.com",
+        to: "alhanbiofuels.finance@gmail.com",
         subject: `General Enquiry: ${productName} - ${data.name}`,
         html: htmlContent,
         reply_to: data.email,
@@ -263,7 +263,7 @@ export async function sendContactMessage(formData: FormData) {
       },
       body: JSON.stringify({
         from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
-        to: "mohammedrayan977@gmail.com",
+        to: "alhanbiofuels.finance@gmail.com",
         subject: `Contact Form: ${data.subject} - ${data.firstName} ${data.lastName}`,
         html: htmlContent,
         reply_to: data.email,
@@ -409,7 +409,7 @@ export async function sendInvestorRegistration(formData: FormData) {
         },
         body: JSON.stringify({
           from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
-          to: "mohammedrayan977@gmail.com",
+          to: "alhanbiofuels.finance@gmail.com",
           subject: `New Investor Registration: ${data.investorName} - ${data.investmentInterest}`,
           html: internalHtmlContent,
           reply_to: data.emailId,
