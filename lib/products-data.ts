@@ -45,7 +45,7 @@ export const products = [
     shortDescription: "Medium-sized 70mm biomass briquettes perfect for commercial heating applications.",
     detailedDescription:
       "The 70mm biomass briquettes offer the perfect balance between burning time and heat output for commercial applications. Made from compressed agricultural residues, these briquettes provide excellent thermal efficiency and are suitable for medium-scale industrial operations, commercial kitchens, and heating systems.",
-    image: "/images/products/biomass-briquettes-70mm-1.jpg",
+    image: "/images/products/biomass-briquettes-70mm-1.jpeg",
     brochure: "/brochures/biomass-briquettes-70mm.pdf",
     unit: "Tons/Bags",
     minOrder: "20 tons",
@@ -83,7 +83,7 @@ export const products = [
     shortDescription: "Small-diameter 6mm biomass briquettes for residential and small-scale applications.",
     detailedDescription:
       "Our 6mm biomass briquettes are specially designed for residential use, small heating systems, and cooking applications. These compact briquettes are made from finely processed biomass materials and offer quick ignition, clean burning, and are perfect for household stoves, small boilers, and cooking ranges.",
-    image: "/images/products/biomass-briquettes-6mm.jpg",
+    image: "/images/products/biomass-briquettes-6mm-1.jpeg",
     brochure: "/brochures/biomass-briquettes-6mm.pdf",
     unit: "Bags/Tons",
     minOrder: "10 ton",
@@ -110,9 +110,8 @@ export const products = [
       "Cost-effective heating solution",
     ],
     images: [
-      "/images/products/biomass-briquettes-6mm.jpg",
-      "/images/products/biomass-briquettes-6mm-2.jpg",
-      "/images/products/biomass-briquettes-6mm-3.jpg",
+      "/images/products/biomass-briquettes-6mm-1.jpeg",
+      "/images/products/biomass-briquettes-6mm-2.jpeg",
     ],
   },
   {
@@ -122,7 +121,7 @@ export const products = [
     shortDescription: "Versatile 8mm biomass briquettes suitable for both residential and light commercial use.",
     detailedDescription:
       "The 8mm biomass briquettes offer versatility for both residential and light commercial applications. These medium-small briquettes provide excellent burning characteristics, good heat output, and are ideal for automatic feeding systems, pellet stoves, and various heating applications requiring consistent fuel size.",
-    image: "/images/products/biomass-briquettes-8mm.jpg",
+    image: "/images/products/biomass-briquettes-8mm-1.jpeg",
     brochure: "/brochures/biomass-briquettes-8mm.pdf",
     unit: "Bags/Tons",
     minOrder: "10 tons",
@@ -149,9 +148,8 @@ export const products = [
       "Suitable for various applications",
     ],
     images: [
-      "/images/products/biomass-briquettes-8mm.jpg",
-      "/images/products/biomass-briquettes-8mm-2.jpg",
-      "/images/products/biomass-briquettes-8mm-3.jpg",
+      "/images/products/biomass-briquettes-8mm-1.jpeg",
+      "/images/products/biomass-briquettes-8mm-2.jpeg",
     ],
   },
   {
@@ -162,7 +160,7 @@ export const products = [
       "Low-grade pillow-shaped coconut shell charcoal briquettes specifically designed for poultry applications.",
     detailedDescription:
       "Our pillow-shaped coconut shell charcoal briquettes are specially formulated for poultry applications with lower GCV and low-grade specifications. These briquettes are made from 100% natural coconut shells and are designed for specific poultry heating requirements, offering cost-effective heating solutions for poultry farms and related applications.",
-    image: "/images/products/coconut-shell-charcoal-pillow.jpg",
+    image: "/images/products/coconut-shell-charcoal-pillow-1.jpeg",
     brochure: "/brochures/coconut-shell-charcoal-pillow.pdf",
     unit: "Bags/Tons",
     minOrder: "5 Tons",
@@ -191,9 +189,9 @@ export const products = [
       "Specifically designed for poultry use",
     ],
     images: [
-      "/images/products/coconut-shell-charcoal-pillow.jpg",
-      "/images/products/coconut-shell-charcoal-pillow-2.jpg",
-      "/images/products/coconut-shell-charcoal-pillow-3.jpg",
+      "/images/products/coconut-shell-charcoal-pillow-1.jpeg",
+      "/images/products/coconut-shell-charcoal-pillow-2.jpeg",
+      "/images/products/coconut-shell-charcoal-pillow-3.jpeg",
     ],
   },
   {
@@ -204,7 +202,7 @@ export const products = [
       "Premium pillow-shaped coconut shell charcoal briquettes for general heating and cooking applications.",
     detailedDescription:
       "Our premium pillow-shaped coconut shell charcoal briquettes are made from 100% natural coconut shells with superior specifications for general heating and cooking applications. These briquettes offer excellent heat output, long burning time, and produce minimal smoke and odor, making them ideal for BBQ, grilling, and various heating applications.",
-    image: "/images/products/coconut-shell-charcoal-pillow-standard.jpg",
+    image: "/images/products/coconut-shell-charcoal-pillow-standard-1.jpeg",
     brochure: "/brochures/coconut-shell-charcoal-pillow-standard.pdf",
     unit: "Bags/Tons",
     minOrder: "5 Tons",
@@ -233,9 +231,9 @@ export const products = [
       "Consistent quality and performance",
     ],
     images: [
-      "/images/products/coconut-shell-charcoal-pillow-standard.jpg",
-      "/images/products/coconut-shell-charcoal-pillow-standard-2.jpg",
-      "/images/products/coconut-shell-charcoal-pillow-standard-3.jpg",
+      "/images/products/coconut-shell-charcoal-pillow-standard-1.jpeg",
+      "/images/products/coconut-shell-charcoal-pillow-standard-2.jpeg",
+      "/images/products/coconut-shell-charcoal-pillow-standard-3.jpeg",
     ],
   },
   {
@@ -245,7 +243,7 @@ export const products = [
     shortDescription: "Hexagonal coconut shell charcoal briquettes for efficient heat distribution.",
     detailedDescription:
       "The hexagonal design of these coconut shell charcoal briquettes provides optimal airflow and heat distribution, making them ideal for professional grilling and cooking applications. Made from premium coconut shells, these briquettes offer consistent performance, long burning time, and minimal ash production.",
-    image: "/images/products/coconut-shell-charcoal-hexagonal.jpg",
+    image: "/images/products/coconut-shell-charcoal-hexagonal-1.jpeg",
     brochure: "/brochures/coconut-shell-charcoal-hexagonal.pdf",
     unit: "Bags/Tons",
     minOrder: "5 Tons",
@@ -272,9 +270,9 @@ export const products = [
       "Consistent performance",
     ],
     images: [
-      "/images/products/coconut-shell-charcoal-hexagonal.jpg",
-      "/images/products/coconut-shell-charcoal-hexagonal-2.jpg",
-      "/images/products/coconut-shell-charcoal-hexagonal-3.jpg",
+      "/images/products/coconut-shell-charcoal-hexagonal-1.jpeg",
+      "/images/products/coconut-shell-charcoal-hexagonal-2.jpeg",
+      "/images/products/coconut-shell-charcoal-hexagonal-3.jpeg",
     ],
   },
   {
@@ -284,7 +282,7 @@ export const products = [
     shortDescription: "Premium quality compressed cocopeat blocks for superior plant growth.",
     detailedDescription:
       "Our premium cocopeat is made from the finest coconut husks, processed and compressed into convenient 5kg blocks. This high-quality growing medium offers excellent water retention, aeration, and drainage properties, making it ideal for professional horticulture, hydroponics, and premium gardening applications.",
-    image: "/images/products/cocopeat-premium-5kg.jpg",
+    image: "/images/products/cocopeat-premium-5kg-1.jpeg",
     brochure: "/brochures/cocopeat-premium-5kg.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -321,9 +319,10 @@ export const products = [
       "Long-lasting growing medium",
     ],
     images: [
-      "/images/products/cocopeat-premium-5kg.jpg",
-      "/images/products/cocopeat-premium-5kg-2.jpg",
-      "/images/products/cocopeat-premium-5kg-3.jpg",
+      "/images/products/cocopeat-premium-5kg-1.jpeg",
+      "/images/products/cocopeat-premium-5kg-2.jpeg",
+      "/images/products/cocopeat-premium-5kg-3.jpeg",
+      "/images/products/cocopeat-premium-5kg-4.jpeg",
     ],
   },
   {
@@ -333,7 +332,7 @@ export const products = [
     shortDescription: "High electrical conductivity cocopeat for specialized agricultural applications.",
     detailedDescription:
       "High EC cocopeat is specially processed to retain higher levels of natural salts and nutrients, making it suitable for specific crops that benefit from elevated electrical conductivity levels. This product is ideal for certain vegetables, fruits, and plants that thrive in nutrient-rich growing media.",
-    image: "/images/products/cocopeat-high-ec-5kg.jpg",
+    image: "/images/products/cocopeat-high-ec-5kg-1.jpeg",
     brochure: "/brochures/cocopeat-high-ec-5kg.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -369,9 +368,9 @@ export const products = [
       "Research-grade quality",
     ],
     images: [
-      "/images/products/cocopeat-high-ec-5kg.jpg",
-      "/images/products/cocopeat-high-ec-5kg-2.jpg",
-      "/images/products/cocopeat-high-ec-5kg-3.jpg",
+      "/images/products/cocopeat-high-ec-5kg-1.jpeg",
+      "/images/products/cocopeat-high-ec-5kg-2.jpeg",
+      "/images/products/cocopeat-high-ec-5kg-3.jpeg",
     ],
   },
   {
@@ -381,7 +380,7 @@ export const products = [
     shortDescription: "Low electrical conductivity cocopeat for sensitive plants and seedlings.",
     detailedDescription:
       "Low EC cocopeat is thoroughly washed and processed to remove excess salts, making it perfect for sensitive plants, seedlings, and crops that require low-salt growing conditions. This premium product ensures optimal growing conditions for delicate plants and young seedlings.",
-    image: "/images/products/cocopeat-low-ec-5kg.jpg",
+    image: "/images/products/cocopeat-low-ec-5kg-1.jpeg",
     brochure: "/brochures/cocopeat-low-ec-5kg.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -418,9 +417,9 @@ export const products = [
       "Optimal for young plants",
     ],
     images: [
-      "/images/products/cocopeat-low-ec-5kg.jpg",
-      "/images/products/cocopeat-low-ec-5kg-2.jpg",
-      "/images/products/cocopeat-low-ec-5kg-3.jpg",
+      "/images/products/cocopeat-low-ec-5kg-1.jpeg",
+      "/images/products/cocopeat-low-ec-5kg-2.jpeg",
+      "/images/products/cocopeat-low-ec-5kg-3.jpeg",
     ],
   },
   {
@@ -430,7 +429,7 @@ export const products = [
     shortDescription: "High-quality Indonesian thermal coal in bulk form for large-scale industrial applications.",
     detailedDescription:
       "Premium Indonesian thermal coal sourced from reliable mines, available in bulk form to meet large-scale industrial requirements. This coal offers excellent calorific value, low sulfur content, and consistent quality, making it ideal for power generation, cement production, and industrial heating applications.",
-    image: "/images/products/indonesian-coal-bulk-1.jpg",
+    image: "/images/products/indonesian-coal-bulk-1.jpeg",
     brochure: "/brochures/indonesian-coal-bulk.pdf",
     unit: "Tons",
     minOrder: "100 Tons",
@@ -469,7 +468,7 @@ export const products = [
     shortDescription: "High-quality Indonesian thermal coal in crushed form for specific industrial applications.",
     detailedDescription:
       "Premium Indonesian thermal coal sourced from reliable mines, processed and crushed to specific sizes for industrial requirements. This crushed coal offers excellent calorific value, low sulfur content, and uniform sizing, making it ideal for specialized industrial applications requiring consistent particle size.",
-    image: "/images/products/indonesian-coal-crushed-1.jpg",
+    image: "/images/products/indonesian-coal-crushed-1.jpeg",
     brochure: "/brochures/indonesian-coal-crushed.pdf",
     unit: "Tons",
     minOrder: "100 Tons",
@@ -543,7 +542,7 @@ export const products = [
     shortDescription: "High-carbon petroleum coke for industrial fuel and manufacturing applications.",
     detailedDescription:
       "Petroleum coke (pet coke) is a high-carbon, solid fuel derived from oil refinery processes. It offers extremely high calorific value and is used in various industrial applications including cement manufacturing, power generation, and as a fuel in industrial boilers and kilns.",
-    image: "/images/products/pet-coke-1.jpg",
+    image: "/images/products/pet-coke-1.jpeg",
     brochure: "/brochures/pet-coke.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -582,7 +581,7 @@ export const products = [
     shortDescription: "Premium metallurgical coke for steel production and metal smelting.",
     detailedDescription:
       "Metallurgical coke (met coke) is a high-quality carbon fuel specifically produced for steel manufacturing and metal smelting operations. It provides the high temperatures and reducing environment necessary for iron ore reduction in blast furnaces and other metallurgical processes.",
-    image: "/images/products/met-coke-1.jpg",
+    image: "/images/products/met-coke-1.jpeg",
     brochure: "/brochures/met-coke.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -621,7 +620,7 @@ export const products = [
     shortDescription: "High-quality activated carbon for filtration and purification applications.",
     detailedDescription:
       "Premium activated carbon produced from coconut shells and other organic materials through controlled activation processes. This highly porous carbon offers excellent adsorption properties for water treatment, air purification, food processing, and various industrial filtration applications.",
-    image: "/images/products/activated-carbon.jpg",
+    image: "/images/products/activated-carbon-1.jpeg",
     brochure: "/brochures/activated-carbon.pdf",
     unit: "Bags/Tons",
     minOrder: "1 ton",
@@ -648,9 +647,8 @@ export const products = [
       "Environmentally safe",
     ],
     images: [
-      "/images/products/activated-carbon.jpg",
-      "/images/products/activated-carbon-2.jpg",
-      "/images/products/activated-carbon-3.jpg",
+      "/images/products/activated-carbon-1.jpeg",
+      "/images/products/activated-carbon-2.jpeg",
     ],
   },
   {
@@ -660,7 +658,7 @@ export const products = [
     shortDescription: "Easy-ignition starter cubes for quick and convenient fire starting.",
     detailedDescription:
       "Convenient fire starter cubes made from compressed biomass and natural binding agents. These cubes ignite quickly and burn steadily, making them perfect for starting fires in stoves, fireplaces, BBQ grills, and outdoor camping. They are eco-friendly and produce minimal smoke.",
-    image: "/images/products/starter-cube.jpg",
+    image: "/images/products/starter-cube-1.jpeg",
     brochure: "/brochures/starter-cube.pdf",
     unit: "Boxes/Cartons",
     minOrder: "100 boxes",
@@ -687,9 +685,9 @@ export const products = [
       "Reliable performance",
     ],
     images: [
-      "/images/products/starter-cube.jpg",
-      "/images/products/starter-cube-2.jpg",
-      "/images/products/starter-cube-3.jpg",
+      "/images/products/starter-cube-1.jpeg",
+      "/images/products/starter-cube-2.jpeg",
+      "/images/products/starter-cube-3.jpeg",
     ],
   },
   {
@@ -777,7 +775,7 @@ export const products = [
     shortDescription: "Traditional wood charcoal for authentic cooking and heating applications.",
     detailedDescription:
       "Premium wood charcoal made from selected hardwood species through traditional carbonization processes. This natural charcoal provides authentic flavor for cooking, excellent heat output, and is perfect for traditional cooking methods, BBQ, and heating applications where natural wood flavor is desired.",
-    image: "/images/products/wood-coal-1.jpg",
+    image: "/images/products/wood-coal-1.jpeg",
     brochure: "/brochures/wood-coal.pdf",
     unit: "Bags/Tons",
     minOrder: "1 ton",
