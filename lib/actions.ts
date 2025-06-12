@@ -386,7 +386,7 @@ export async function sendInvestorRegistration(formData: FormData) {
           
           <div style="color: #6b7280; font-size: 14px;">
             <p style="margin: 5px 0;">📞 +91 94459 93338</p>
-            <p style="margin: 5px 0;">✉️ mohammedrayan977@gmail.com</p>
+            <p style="margin: 5px 0;">✉️ alhanbiofuels@gmail.com</p>
             <p style="margin: 5px 0;">🌐 www.alhanbiofuels.com</p>
           </div>
         </div>
