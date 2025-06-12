@@ -303,8 +303,8 @@ export default function ProductsPage() {
             <a href="https://wa.me/919445993338" target="_blank" rel="noopener noreferrer">
               <Button
                 size="lg"
-                variant="outline"
-                className="border-white text-white hover:bg-white hover:text-green-600"
+                variant="secondary"
+                className="bg-white text-green-600 hover:bg-gray-100"
               >
                 WhatsApp Us
               </Button>
