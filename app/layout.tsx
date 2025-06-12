@@ -16,14 +16,14 @@ export const metadata: Metadata = {
   generator: "v0.dev",
   icons: {
     icon: [
-      { url: "/images/logo/alhan-bio-fuels-icon.png", sizes: "32x32", type: "image/png" },
-      { url: "/images/logo/alhan-bio-fuels-icon.png", sizes: "16x16", type: "image/png" },
+      { url: "/images/alhan-bio-fuels-icon.png", sizes: "32x32", type: "image/png" },
+      { url: "/images/alhan-bio-fuels-icon.png", sizes: "16x16", type: "image/png" },
     ],
-    shortcut: "/images/logo/alhan-bio-fuels-icon.png",
-    apple: "/images/logo/alhan-bio-fuels-icon.png",
+    shortcut: "/images/alhan-bio-fuels-icon.png",
+    apple: "/images/alhan-bio-fuels-icon.png",
     other: {
       rel: "apple-touch-icon-precomposed",
-      url: "/images/logo/alhan-bio-fuels-icon.png",
+      url: "/images/alhan-bio-fuels-icon.png",
     },
   },
 }

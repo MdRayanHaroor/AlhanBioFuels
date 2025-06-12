@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect } from "react"
 import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -10,9 +11,16 @@ import Link from "next/link"
 import { products } from "@/lib/products-data"
 import { EnquiryForm } from "@/components/enquiry-form"
 import { ProductGallery } from "@/components/product-gallery"
+import { Breadcrumb } from "@/components/breadcrumb"
+import { ShareButton } from "@/components/share-button"
 
 export default function ProductPage({ params }: { params: { id: string } }) {
   const product = products.find((p) => p.id === params.id)
+
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
 
   if (!product) {
     notFound()
@@ -51,6 +59,18 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         </div>
       </header>
 
+      {/* Breadcrumb */}
+      <Breadcrumb
+        items={[
+          { label: "Products", href: "/products" },
+          {
+            label: product.category,
+            href: `/products?category=${encodeURIComponent(product.category)}#${product.category.toLowerCase().replace(/\s+/g, "-")}`,
+          },
+          { label: product.name, href: `/product/${product.id}` },
+        ]}
+      />
+
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Product Images */}
@@ -81,9 +101,12 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
           {/* Product Info */}
           <div className="space-y-6">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-800 mb-2">{product.name}</h1>
-              <p className="text-lg text-gray-600">{product.shortDescription}</p>
+            <div className="flex justify-between items-start">
+              <div>
+                <h1 className="text-3xl font-bold text-gray-800 mb-2">{product.name}</h1>
+                <p className="text-lg text-gray-600">{product.shortDescription}</p>
+              </div>
+              <ShareButton url={`/product/${product.id}`} title={product.name} />
             </div>
 
             <div className="flex items-center gap-4">

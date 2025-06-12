@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
+import { useSearchParams } from "next/navigation"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -17,6 +18,29 @@ export default function ProductsPage() {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [highlightedIndex, setHighlightedIndex] = useState(-1)
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const categoryParam = searchParams.get("category")
+
+  // Scroll to category section if category parameter is present
+  useEffect(() => {
+    if (categoryParam) {
+      const categoryId = categoryParam.toLowerCase().replace(/\s+/g, "-")
+      const element = document.getElementById(categoryId)
+      if (element) {
+        setTimeout(() => {
+          const elementPosition = element.offsetTop
+          const offsetPosition = elementPosition - 100 // 100px offset from top
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth",
+          })
+        }, 100)
+      }
+    } else {
+      // Scroll to top if no category parameter
+      window.scrollTo(0, 0)
+    }
+  }, [categoryParam])
 
   const filteredProducts = useMemo(() => {
     if (!searchQuery.trim()) return products
