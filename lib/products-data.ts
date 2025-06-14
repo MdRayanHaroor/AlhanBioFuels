@@ -732,12 +732,12 @@ export const products = [
   },
   {
     id: "sheesha-coal",
-    name: "Sheesha Coal",
+    name: "Shisha Coal",
     category: "Charcoal Briquettes",
     shortDescription: "Premium coconut shell charcoal specifically designed for hookah and shisha use.",
     detailedDescription:
       "Specially crafted coconut shell charcoal cubes designed for hookah and shisha smoking. These premium charcoal pieces burn cleanly without affecting the flavor of tobacco, provide consistent heat, and produce minimal ash. Made from 100% natural coconut shells without any chemical additives.",
-    image: "/images/products/sheesha-coal-1.jpeg",
+    image: "/images/products/magic-coal-1.jpeg",
     brochure: "/brochures/sheesha-coal.pdf",
     unit: "Boxes/Cartons",
     minOrder: "200 boxes",
@@ -764,9 +764,9 @@ export const products = [
       "Premium smoking experience",
     ],
     images: [
-      "/images/products/sheesha-coal-1.jpeg",
-      "/images/products/sheesha-coal-2.jpeg",
-      "/images/products/sheesha-coal-3.jpeg",
+      "/images/products/magic-coal-1.jpeg",
+      "/images/products/magic-coal-2.jpeg",
+      "/images/products/magic-coal-3.jpeg",
     ],
   },
   {
@@ -776,7 +776,7 @@ export const products = [
     shortDescription: "Quick-light charcoal with instant ignition for immediate use.",
     detailedDescription:
       "Magic coal is a specially treated charcoal product that ignites instantly with just a match or lighter. Pre-treated with natural ignition accelerants, this charcoal is perfect for situations requiring immediate heat without the wait time of traditional charcoal lighting methods.",
-    image: "/images/products/magic-coal.jpg",
+    image: "/images/products/sheesha-coal-1.jpeg",
     brochure: "/brochures/magic-coal.pdf",
     unit: "Boxes/Bags",
     minOrder: "100 boxes",
@@ -803,9 +803,9 @@ export const products = [
       "Time-saving solution",
     ],
     images: [
-      "/images/products/magic-coal.jpg",
-      "/images/products/magic-coal-2.jpg",
-      "/images/products/magic-coal-3.jpg",
+      "/images/products/sheesha-coal-1.jpeg",
+      "/images/products/sheesha-coal-2.jpeg",
+      "/images/products/sheesha-coal-3.jpeg",
     ],
   },
   {
