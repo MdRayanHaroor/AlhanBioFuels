@@ -103,7 +103,7 @@ export default function ContactPage() {
                 <Mail className="h-12 w-12 text-purple-600 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold mb-2">Email</h3>
                 <a href="mailto:alhanbiofuels@gmail.com" className="text-purple-600 hover:text-purple-700 block">
-                  alhanbiofuels@gmail.com
+                  alhanbiofuels.finance@gmail.com
                 </a>
                 <p className="text-sm text-gray-600 mt-2">Quick Response Guaranteed</p>
               </CardContent>

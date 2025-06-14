@@ -76,11 +76,7 @@ export default function AboutPage() {
                   </Button>
                 </Link>
                 <Link href="/products">
-                  <Button
-                    size="lg"
-                    variant="secondary"
-                    className="bg-white text-green-600 hover:bg-gray-100"
-                  >
+                  <Button size="lg" variant="secondary" className="bg-white text-green-600 hover:bg-gray-100">
                     View Products
                   </Button>
                 </Link>
@@ -257,7 +253,61 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      
+
+      {/* Team Section */}
+      <section className="py-16 px-4 bg-white">
+        <div className="container mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Our Leadership Team</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <div className="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span className="text-white font-bold text-xl">MI</span>
+                </div>
+                <h3 className="text-lg font-semibold mb-2">Mohammed Irfan. M</h3>
+                <p className="text-green-600 font-medium mb-2">Chief Executive Officer</p>
+                <p className="text-gray-600 text-sm">Leading the company's strategic vision and overall operations</p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span className="text-white font-bold text-xl">EA</span>
+                </div>
+                <h3 className="text-lg font-semibold mb-2">Ejaz Ahmed. D</h3>
+                <p className="text-blue-600 font-medium mb-2">Chief Marketing Officer</p>
+                <p className="text-gray-600 text-sm">Driving global marketing strategies and business development</p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span className="text-white font-bold text-xl">HR</span>
+                </div>
+                <h3 className="text-lg font-semibold mb-2">Hafiz Mohammed Rizwan</h3>
+                <p className="text-purple-600 font-medium mb-2">Chief Administrative Officer</p>
+                <p className="text-gray-600 text-sm">
+                  Managing administrative operations and organizational efficiency
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <div className="w-20 h-20 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span className="text-white font-bold text-xl">AK</span>
+                </div>
+                <h3 className="text-lg font-semibold mb-2">Aqeel Adnan. K</h3>
+                <p className="text-orange-600 font-medium mb-2">Plant Incharge</p>
+                <p className="text-gray-600 text-sm">Overseeing production operations and quality control</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Facilities & Capabilities */}
       <section className="py-16 px-4 bg-gray-50">
         <div className="container mx-auto">
@@ -313,7 +363,6 @@ export default function AboutPage() {
         <div className="container mx-auto text-center">
           <h2 className="text-3xl font-bold mb-12 text-gray-800">Certifications & Standards</h2>
           <div className="grid grid-cols-2 md:grid-cols-2 gap-8">
-          
             <Card className="p-6">
               <CheckCircle className="h-12 w-12 text-purple-600 mx-auto mb-4" />
               <h3 className="font-semibold">BIS Certified</h3>
@@ -342,11 +391,7 @@ export default function AboutPage() {
               </Button>
             </Link>
             <Link href="/exports">
-              <Button
-                size="lg"
-                variant="secondary"
-                className="bg-white text-green-600 hover:bg-gray-100"
-              >
+              <Button size="lg" variant="secondary" className="bg-white text-green-600 hover:bg-gray-100">
                 Explore Exports
               </Button>
             </Link>

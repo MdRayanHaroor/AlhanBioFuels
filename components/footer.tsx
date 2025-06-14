@@ -58,7 +58,7 @@ export function Footer() {
               </a>
               <span>Landline: +91 4341 202 600</span>
               <a href="mailto:alhanbiofuels@gmail.com" className="hover:text-green-400 block">
-                Email: alhanbiofuels@gmail.com
+                Email: alhanbiofuels.finance@gmail.com
               </a>
               <a href="https://wa.me/919445993338" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 block">
                 WhatsApp: +91 94459 93338

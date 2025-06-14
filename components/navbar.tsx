@@ -221,7 +221,7 @@ export function Navbar() {
               <span className="text-gray-700"></span>
             </a>
             <a
-              href="mailto:alhanbiofuels@gmail.com"
+              href="mailto:alhanbiofuels.finance@gmail.com"
               className="flex items-center space-x-2 text-sm hover:text-green-600 transition-colors"
             >
               <Mail className="h-4 w-4 text-green-600" />

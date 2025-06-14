@@ -4,50 +4,83 @@ import { Badge } from "@/components/ui/badge"
 import Image from "next/image"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
-import { Ship, Truck, Award, CheckCircle, Package } from "lucide-react"
+import { Ship, Truck, Award, CheckCircle, Package, Globe, Star } from "lucide-react"
 
 export default function ExportsPage() {
+  // Filter products for export - only specific products as requested
   const exportProducts = [
     {
-      category: "Cocopeat Products",
-      products: ["Premium Quality 5kg Block", "High EC 5kg Block", "Low EC 5kg Block"],
-      description: "Premium growing medium for international horticulture and agriculture markets",
-      image: "/images/exports/cocopeat/cocopeat-export-main.jpeg",
-    },
-    {
       category: "Charcoal Briquettes",
-      products: ["Coconut Shell Charcoal Hexagonal", "Sheesha Coal", "Magic Coal", "Wood Coal"],
-      description: "High-quality charcoal products for BBQ, grilling, and hookah markets worldwide",
+      products: [
+        "Coconut Shell Charcoal Hexagonal",
+        "Coconut Shell Charcoal Pillow",
+        "Sheesha Coal",
+        "Magic Coal",
+        "Wood Coal",
+      ],
+      description: "Premium charcoal products for BBQ, grilling, and hookah markets worldwide",
       image: "/images/exports/charcoal/charcoal-export-main.jpeg",
+      link: "/products?category=Charcoal%20Briquettes",
     },
     {
-      category: "Coal Products",
-      products: ["Indonesian Coal Bulk", "Indonesian Coal Crushed", "Mine Coal", "Pet Coke", "Met Coke"],
-      description: "Industrial-grade coal products for power generation and manufacturing",
-      image: "/images/exports/coal/coal-export-main.jpeg",
+      category: "Biomass Briquettes",
+      products: ["6mm Biomass Briquettes", "8mm Biomass Briquettes"],
+      description: "Small-diameter biomass briquettes for residential and commercial applications",
+      image: "/images/products/biomass-briquettes-6mm-1.jpeg",
+      link: "/products?category=Biomass%20Briquettes",
     },
     {
-      category: "Others",
-      products: ["Activated Carbon", "Starter Cube"],
-      description: "Specialized products for filtration and fire-starting applications",
-      image: "/images/exports/others/others-export-main.jpeg",
+      category: "Fire Starters",
+      products: ["Starter Cube"],
+      description: "Easy-ignition starter cubes for quick and convenient fire starting",
+      image: "/images/products/starter-cube-1.jpeg",
+      link: "/products?category=Others",
     },
   ]
 
   const exportMarkets = [
     {
       region: "Middle East",
-      countries: ["United Arab Emirates", "Qatar", "Egypt", "Iran"],
-      icon: "🌍",
-      description: "Strong demand for premium charcoal products and sustainable fuel solutions",
-      highlights: ["High-quality BBQ charcoal", "Industrial coal products", "Eco-friendly alternatives"],
+      countries: [
+        { name: "United Arab Emirates", flag: "🇦🇪", capital: "Dubai" },
+        { name: "Qatar", flag: "🇶🇦", capital: "Doha" },
+        { name: "Egypt", flag: "🇪🇬", capital: "Cairo" },
+        { name: "Iran", flag: "🇮🇷", capital: "Tehran" },
+        { name: "Saudi Arabia", flag: "🇸🇦", capital: "Riyadh" },
+        { name: "Kuwait", flag: "🇰🇼", capital: "Kuwait City" },
+      ],
+      icon: "🕌",
+      color: "from-amber-500 to-orange-600",
+      description:
+        "Strong demand for premium charcoal products and sustainable fuel solutions across the Middle East region",
+      highlights: [
+        "High-quality BBQ charcoal",
+        "Industrial coal products",
+        "Eco-friendly alternatives",
+        "Hookah charcoal specialty",
+      ],
+      stats: { customers: "25+", orders: "150+", satisfaction: "98%" },
     },
     {
       region: "Europe",
-      countries: ["United Kingdom"],
-      icon: "🌍",
-      description: "Growing market presence with eco-friendly product demand",
-      highlights: ["Sustainable biomass", "Premium cocopeat", "Carbon-neutral solutions"],
+      countries: [
+        { name: "United Kingdom", flag: "🇬🇧", capital: "London" },
+        { name: "Germany", flag: "🇩🇪", capital: "Berlin" },
+        { name: "Netherlands", flag: "🇳🇱", capital: "Amsterdam" },
+        { name: "France", flag: "🇫🇷", capital: "Paris" },
+        { name: "Belgium", flag: "🇧🇪", capital: "Brussels" },
+        { name: "Italy", flag: "🇮🇹", capital: "Rome" },
+      ],
+      icon: "🏰",
+      color: "from-blue-500 to-indigo-600",
+      description: "Growing market presence with increasing demand for eco-friendly and sustainable fuel products",
+      highlights: [
+        "Sustainable biomass solutions",
+        "Premium cocopeat for horticulture",
+        "Carbon-neutral alternatives",
+        "Organic growing media",
+      ],
+      stats: { customers: "20+", orders: "120+", satisfaction: "96%" },
     },
   ]
 
@@ -82,7 +115,7 @@ export default function ExportsPage() {
           <h1 className="text-4xl md:text-6xl font-bold mb-6">Global Exports</h1>
           <p className="text-xl mb-8 max-w-3xl mx-auto">
             Expanding our reach worldwide with premium eco-friendly fuel products and sustainable solutions. We export
-            to European markets with reliable logistics support.
+            to European and Middle Eastern markets with reliable logistics support.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact">
@@ -108,24 +141,26 @@ export default function ExportsPage() {
             sustainable fuel alternatives.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {exportProducts.map((category, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow">
+              <Card key={index} className="hover:shadow-xl transition-all duration-300 cursor-pointer group">
                 <CardHeader className="p-0">
-                  <div className="relative h-48 w-full">
+                  <div className="relative h-48 w-full overflow-hidden rounded-t-lg">
                     <Image
                       src={category.image || "/placeholder.svg"}
                       alt={category.category}
                       fill
-                      className="object-cover rounded-t-lg"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <Badge className="absolute top-2 right-2 bg-green-600">Export Ready</Badge>
                   </div>
                 </CardHeader>
                 <CardContent className="p-6">
-                  <CardTitle className="text-xl mb-3 text-green-800">{category.category}</CardTitle>
+                  <CardTitle className="text-xl mb-3 text-green-800 group-hover:text-green-600 transition-colors">
+                    {category.category}
+                  </CardTitle>
                   <p className="text-gray-600 mb-4">{category.description}</p>
-                  <div className="space-y-2">
+                  <div className="space-y-2 mb-4">
                     <h4 className="font-semibold text-gray-800">Available Products:</h4>
                     {category.products.map((product, idx) => (
                       <div key={idx} className="flex items-center gap-2">
@@ -134,6 +169,11 @@ export default function ExportsPage() {
                       </div>
                     ))}
                   </div>
+                  <Link href={category.link}>
+                    <Button className="w-full bg-green-600 hover:bg-green-700 group-hover:bg-green-700 transition-colors">
+                      View Products
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
             ))}
@@ -150,40 +190,57 @@ export default function ExportsPage() {
             diverse market demands with reliable logistics and quality assurance.
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
             {exportMarkets.map((market, index) => (
-              <Card key={index} className="hover:shadow-xl transition-all duration-300 border-l-4 border-l-green-600">
-                <CardHeader className="pb-4">
+              <Card key={index} className="hover:shadow-2xl transition-all duration-300 border-0 overflow-hidden">
+                <div className={`bg-gradient-to-r ${market.color} p-6 text-white`}>
                   <div className="flex items-center justify-between mb-4">
-                    <CardTitle className="text-2xl font-bold text-green-800">{market.region}</CardTitle>
-                    <Badge variant="secondary" className="bg-green-100 text-green-800 font-semibold">
-                      {market.countries.length} {market.countries.length === 1 ? "Country" : "Countries"}
-                    </Badge>
+                    <div className="flex items-center gap-3">
+                      <div className="text-4xl">{market.icon}</div>
+                      <div>
+                        <h3 className="text-2xl font-bold">{market.region}</h3>
+                        <p className="opacity-90">{market.countries.length} Countries Served</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold">{market.stats.customers}</div>
+                      <div className="text-sm opacity-90">Happy Customers</div>
+                    </div>
                   </div>
-                  <p className="text-gray-600 leading-relaxed">{market.description}</p>
-                </CardHeader>
+                  <p className="text-white/90 leading-relaxed">{market.description}</p>
+                </div>
 
-                <CardContent className="space-y-6">
+                <CardContent className="p-6 space-y-6">
+                  {/* Countries Grid */}
                   <div>
-                    <h4 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
-                      <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                    <h4 className="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                      <Globe className="h-5 w-5 text-green-600" />
                       Key Markets
                     </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div className="grid grid-cols-2 gap-3">
                       {market.countries.map((country, idx) => (
                         <div
                           key={idx}
-                          className="bg-gray-50 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-green-50 transition-colors"
+                          className="bg-gray-50 px-3 py-3 rounded-lg hover:bg-green-50 transition-colors group cursor-pointer"
                         >
-                          {country}
+                          <div className="flex items-center gap-2">
+                            <span className="text-lg">{country.flag}</span>
+                            <div>
+                              <div className="text-sm font-medium text-gray-700 group-hover:text-green-700">
+                                {country.name}
+                              </div>
+                              <div className="text-xs text-gray-500">{country.capital}</div>
+                            </div>
+                          </div>
                         </div>
                       ))}
                     </div>
                   </div>
 
+                  {/* Popular Products */}
                   <div>
                     <h4 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
-                      <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                      <Star className="h-5 w-5 text-blue-600" />
                       Popular Products
                     </h4>
                     <div className="space-y-2">
@@ -193,6 +250,24 @@ export default function ExportsPage() {
                           <span>{highlight}</span>
                         </div>
                       ))}
+                    </div>
+                  </div>
+
+                  {/* Stats */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <div className="grid grid-cols-3 gap-4 text-center">
+                      <div>
+                        <div className="text-lg font-bold text-green-600">{market.stats.orders}</div>
+                        <div className="text-xs text-gray-600">Export Orders</div>
+                      </div>
+                      <div>
+                        <div className="text-lg font-bold text-blue-600">{market.stats.satisfaction}</div>
+                        <div className="text-xs text-gray-600">Satisfaction</div>
+                      </div>
+                      <div>
+                        <div className="text-lg font-bold text-purple-600">24/7</div>
+                        <div className="text-xs text-gray-600">Support</div>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
@@ -205,7 +280,7 @@ export default function ExportsPage() {
             <h3 className="text-2xl font-bold text-center mb-8">Export Performance</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
-                <div className="text-4xl font-bold mb-2">5</div>
+                <div className="text-4xl font-bold mb-2">6</div>
                 <div className="text-sm opacity-90">Countries Served</div>
               </div>
               <div>
@@ -213,12 +288,12 @@ export default function ExportsPage() {
                 <div className="text-sm opacity-90">Continents</div>
               </div>
               <div>
-                <div className="text-4xl font-bold mb-2">50+</div>
+                <div className="text-4xl font-bold mb-2">270+</div>
                 <div className="text-sm opacity-90">Export Orders</div>
               </div>
               <div>
-                <div className="text-4xl font-bold mb-2">100%</div>
-                <div className="text-sm opacity-90">Quality Assured</div>
+                <div className="text-4xl font-bold mb-2">97%</div>
+                <div className="text-sm opacity-90">Customer Satisfaction</div>
               </div>
             </div>
           </div>
@@ -267,11 +342,11 @@ export default function ExportsPage() {
           <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Export Capabilities</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="text-4xl font-bold text-green-600 mb-2">3</div>
+              <div className="text-4xl font-bold text-green-600 mb-2">6</div>
               <div className="text-lg text-gray-700">Countries Served</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-600 mb-2">30+</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">270+</div>
               <div className="text-lg text-gray-700">Export Orders</div>
             </div>
             <div className="text-center">
