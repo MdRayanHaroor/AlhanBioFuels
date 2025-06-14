@@ -576,7 +576,7 @@ export const products = [
       "Bulk availability",
       "Industrial grade quality",
     ],
-    images: ["/images/products/mine-coal-1.jpeg", "/images/products/mine-coal-2.jpeg",
+    images: ["/images/products/mine-coal-1.jpeg", "/images/products/mine-coal-2.jpeg",]
   },
   {
     id: "pet-coke",
