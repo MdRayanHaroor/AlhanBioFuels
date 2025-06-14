@@ -178,7 +178,7 @@ export default function InvestorsPage() {
             </div>
             <div className="relative h-96 rounded-lg overflow-hidden">
               <Image
-                src="/placeholder.svg?height=400&width=600"
+                src="/investor-1.jpeg?height=400&width=600"
                 alt="Investment Opportunities"
                 fill
                 className="object-cover"

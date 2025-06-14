@@ -329,7 +329,7 @@ export function Navbar() {
                     className="flex items-center space-x-2 hover:text-green-600 transition-colors"
                   >
                     <Mail className="h-4 w-4 text-green-600" />
-                    <span className="text-gray-700">alhanbiofuels@gmail.com</span>
+                    <span className="text-gray-700">alhanbiofuels.finance@gmail.com</span>
                   </a>
                 </div>
               </div>

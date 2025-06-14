@@ -225,6 +225,7 @@ export const products = [
       "/images/products/coconut-shell-charcoal-pillow-standard-1.jpeg",
       "/images/products/coconut-shell-charcoal-pillow-standard-2.jpeg",
       "/images/products/coconut-shell-charcoal-pillow-standard-3.jpeg",
+      "/images/products/kitchen.jpeg",
     ],
   },
   {
@@ -264,6 +265,7 @@ export const products = [
       "/images/products/coconut-shell-charcoal-hexagonal-1.jpeg",
       "/images/products/coconut-shell-charcoal-hexagonal-2.jpeg",
       "/images/products/coconut-shell-charcoal-hexagonal-3.jpeg",
+      "/images/products/kitchen.jpeg",
     ],
   },
   {
@@ -548,7 +550,7 @@ export const products = [
     shortDescription: "Direct mine coal with high energy content for industrial applications.",
     detailedDescription:
       "Direct from mine coal offering high energy content and reliable quality for various industrial applications. This coal is carefully selected and processed to meet industrial standards, providing consistent performance for power generation, manufacturing, and heating applications.",
-    image: "/images/products/mine-coal.jpg",
+    image: "/images/products/mine-coal-1.jpeg",
     brochure: "/brochures/mine-coal.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -574,7 +576,7 @@ export const products = [
       "Bulk availability",
       "Industrial grade quality",
     ],
-    images: ["/images/products/mine-coal.jpg", "/images/products/mine-coal-2.jpg", "/images/products/mine-coal-3.jpg"],
+    images: ["/images/products/mine-coal-1.jpeg", "/images/products/mine-coal-2.jpeg",
   },
   {
     id: "pet-coke",
@@ -735,7 +737,7 @@ export const products = [
     shortDescription: "Premium coconut shell charcoal specifically designed for hookah and shisha use.",
     detailedDescription:
       "Specially crafted coconut shell charcoal cubes designed for hookah and shisha smoking. These premium charcoal pieces burn cleanly without affecting the flavor of tobacco, provide consistent heat, and produce minimal ash. Made from 100% natural coconut shells without any chemical additives.",
-    image: "/images/products/sheesha-coal.jpg",
+    image: "/images/products/sheesha-coal-1.jpeg",
     brochure: "/brochures/sheesha-coal.pdf",
     unit: "Boxes/Cartons",
     minOrder: "200 boxes",
@@ -762,9 +764,9 @@ export const products = [
       "Premium smoking experience",
     ],
     images: [
-      "/images/products/sheesha-coal.jpg",
-      "/images/products/sheesha-coal-2.jpg",
-      "/images/products/sheesha-coal-3.jpg",
+      "/images/products/sheesha-coal-1.jpeg",
+      "/images/products/sheesha-coal-2.jpeg",
+      "/images/products/sheesha-coal-3.jpeg",
     ],
   },
   {

@@ -160,6 +160,7 @@ export function HeroSlider() {
                     // Welcome slide content
                     <div className="space-y-8">
                       {/* Logo */}
+                      {/*
                       <div className="flex justify-center mb-8">
                         <div className="relative">
                           <Image
@@ -171,6 +172,7 @@ export function HeroSlider() {
                           />
                         </div>
                       </div>
+                      */}
 
                       {/* Company Name */}
                       <div className="space-y-4">

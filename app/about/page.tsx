@@ -84,7 +84,7 @@ export default function AboutPage() {
             </div>
             <div className="relative h-96 rounded-lg overflow-hidden">
               <Image
-                src="/placeholder.svg?height=400&width=600"
+                src="/about-1.jpeg?height=400&width=600"
                 alt="Alhan Bio Fuels Factory"
                 fill
                 className="object-cover"
