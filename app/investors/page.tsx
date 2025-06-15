@@ -44,7 +44,7 @@ export default function InvestorsPage() {
     },
     {
       title: "Export Revenue",
-      value: "₹2.5 Cr",
+      value: "₹7 Cr",
       description: "International sales contribution",
       icon: Globe,
       color: "text-blue-600",
@@ -58,7 +58,7 @@ export default function InvestorsPage() {
     },
     {
       title: "Production Capacity",
-      value: "7,200 MT",
+      value: "14,000 MT",
       description: "Annual manufacturing capacity",
       icon: Building,
       color: "text-orange-600",
@@ -431,7 +431,7 @@ export default function InvestorsPage() {
                 <div className="w-24 h-24 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Users className="h-12 w-12 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-800 mb-2">Mohammed Irfan</h3>
+                <h3 className="text-2xl font-bold text-gray-800 mb-2">Mr. Mohammed Irfan</h3>
                 <p className="text-lg text-green-600 font-semibold mb-4">Chief Executive Officer</p>
                 <p className="text-gray-600">
                   Visionary leader with extensive experience in renewable energy sector, driving strategic growth and
@@ -445,8 +445,8 @@ export default function InvestorsPage() {
                 <div className="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Target className="h-12 w-12 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-800 mb-2">Ejaz Ahmed</h3>
-                <p className="text-lg text-blue-600 font-semibold mb-2">Head of Marketing</p>
+                <h3 className="text-2xl font-bold text-gray-800 mb-2">Mr. Ejaz Ahmed</h3>
+                <p className="text-lg text-blue-600 font-semibold mb-2">Chief Marketing Officer</p>
                 <p className="text-gray-600">
                   Strategic marketing expert leading brand development, customer acquisition, and market expansion
                   initiatives.

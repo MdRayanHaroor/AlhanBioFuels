@@ -103,7 +103,7 @@ export default function ContactPage() {
                 <Mail className="h-12 w-12 text-purple-600 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold mb-2">Email</h3>
                 <a href="mailto:alhanbiofuels@gmail.com" className="text-purple-600 hover:text-purple-700 block">
-                  alhanbiofuels.finance@gmail.com
+                  alhanbiofuels@gmail.com
                 </a>
                 <p className="text-sm text-gray-600 mt-2">Quick Response Guaranteed</p>
               </CardContent>
@@ -175,7 +175,7 @@ export default function ContactPage() {
                 <div className="space-y-2">
                   <p className="font-semibold text-gray-800">Production Facility</p>
                   <p className="text-gray-600">
-                    No.110, 4th Cross, Pochampalli SIPCOT,
+                    No.110, 4th Cross Road, Pochampalli SIPCOT,
                     <br />
                     Parandapalli, Pochampalli Taluk,
                     <br />

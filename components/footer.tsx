@@ -58,7 +58,10 @@ export function Footer() {
               </a>
               <span>Landline: +91 4341 202 600</span>
               <a href="mailto:alhanbiofuels@gmail.com" className="hover:text-green-400 block">
-                Email: alhanbiofuels.finance@gmail.com
+                alhanbiofuels@gmail.com
+              </a>
+              <a href="mailto:alhanbiofuels@gmail.com" className="hover:text-green-400 block">
+                alhanbiofuels.finance@gmail.com
               </a>
               <a href="https://wa.me/919445993338" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 block">
                 WhatsApp: +91 94459 93338
@@ -98,10 +101,10 @@ export function Footer() {
             >
               📍 View on Map
             </a>
-            <div className="text-gray-300 mt-4 text-sm">
+            {/*<div className="text-gray-300 mt-4 text-sm">
               <p className="font-semibold">Head of Administration:</p>
               <p>Mr. Mohammed Rizwan</p>
-            </div>
+            </div>*/}
           </div>
         </div>
 
