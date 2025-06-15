@@ -63,7 +63,7 @@ const slides = [
     title: "Global Logistics Services",
     subtitle: "Reliable Worldwide Shipping Solutions",
     description: "Efficient logistics and shipping services to deliver our products anywhere in the world",
-    image: "/images/sliders/logistics-slider.jpeg",
+    image: "/images/sliders/logistics-slider-1.jpeg",
     cta: "Learn About Logistics",
     icon: Globe,
     category: "Logistics",
