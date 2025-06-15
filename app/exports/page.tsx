@@ -164,7 +164,7 @@ export default function ExportsPage() {
                         </div>
                       </CardContent>
                       <CardFooter className="p-4 pt-0">
-                        <Link href={`/product/${product.id}`} className="w-full">
+                        <Link href={`/product/${product.id}?source=exports`} className="w-full">
                           <Button className="w-full bg-green-600 hover:bg-green-700">View Details & Enquire</Button>
                         </Link>
                       </CardFooter>

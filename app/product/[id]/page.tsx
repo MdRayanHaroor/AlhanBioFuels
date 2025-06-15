@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import { useSearchParams } from "next/navigation"
 import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -8,14 +9,20 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Download, ArrowLeft, Leaf, Zap, Shield, Truck } from "lucide-react"
 import Link from "next/link"
-import { products } from "@/lib/products-data"
+import { products, exportProducts } from "@/lib/products-data"
 import { EnquiryForm } from "@/components/enquiry-form"
 import { ProductGallery } from "@/components/product-gallery"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { ShareButton } from "@/components/share-button"
 
 export default function ProductPage({ params }: { params: { id: string } }) {
-  const product = products.find((p) => p.id === params.id)
+  const searchParams = useSearchParams()
+  const source = searchParams.get("source")
+
+  // Fetch product based on source
+  const product = source === "exports"
+    ? exportProducts.find((p) => p.id === params.id)
+    : products.find((p) => p.id === params.id)
 
   // Scroll to top when component mounts
   useEffect(() => {
@@ -55,15 +62,41 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           { src: "/placeholder.svg?height=400&width=400&text=View+3", alt: `${product.name} view 3` },
         ]
 
+  // Breadcrumb items based on source
+  const breadcrumbItems =
+    source === "exports"
+      ? [
+          { label: "Exports", href: "/exports" },
+          {
+            label: product.category,
+            href: `/exports#${product.category.toLowerCase().replace(/\s+/g, "-")}`,
+          },
+          { label: product.name, href: `/product/${product.id}?source=exports` },
+        ]
+      : [
+          { label: "Products", href: "/products" },
+          {
+            label: product.category,
+            href: `/products?category=${encodeURIComponent(product.category)}#${product.category.toLowerCase().replace(/\s+/g, "-")}`,
+          },
+          { label: product.name, href: `/product/${product.id}` },
+        ]
+
+  // Share URL based on source
+  const shareUrl = source === "exports" ? `/product/${product.id}?source=exports` : `/product/${product.id}`
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2 text-green-600 hover:text-green-700">
+            <Link
+              href={source === "exports" ? "/exports" : "/products"}
+              className="flex items-center gap-2 text-green-600 hover:text-green-700"
+            >
               <ArrowLeft className="h-5 w-5" />
-              <span>Back to Products</span>
+              <span>Back to {source === "exports" ? "Exports" : "Products"}</span>
             </Link>
             <div>
               <h1 className="text-2xl font-bold text-green-800">Alhan Bio Fuels</h1>
@@ -73,16 +106,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       </header>
 
       {/* Breadcrumb */}
-      <Breadcrumb
-        items={[
-          { label: "Products", href: "/products" },
-          {
-            label: product.category,
-            href: `/products?category=${encodeURIComponent(product.category)}#${product.category.toLowerCase().replace(/\s+/g, "-")}`,
-          },
-          { label: product.name, href: `/product/${product.id}` },
-        ]}
-      />
+      <Breadcrumb items={breadcrumbItems} />
 
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -98,7 +122,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                 <h1 className="text-3xl font-bold text-gray-800 mb-2">{product.name}</h1>
                 <p className="text-lg text-gray-600">{product.shortDescription}</p>
               </div>
-              <ShareButton url={`/product/${product.id}`} title={product.name} />
+              <ShareButton url={shareUrl} title={product.name} />
             </div>
 
             <div className="flex items-center gap-4">

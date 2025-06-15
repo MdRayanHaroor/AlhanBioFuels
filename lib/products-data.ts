@@ -859,7 +859,7 @@ export const exportProducts = [
     shortDescription: "Premium quality compressed cocopeat blocks for superior plant growth.",
     detailedDescription:
       "Our premium cocopeat is made from the finest coconut husks, processed and compressed into convenient 5kg blocks. This high-quality growing medium offers excellent water retention, aeration, and drainage properties, making it ideal for professional horticulture, hydroponics, and premium gardening applications.",
-    image: "/images/products/cocopeat-premium-5kg-export-1.jpeg",
+    image: "/images/products/cocopeat-premium-5kg-new-1.jpeg",
     brochure: "/brochures/cocopeat-premium-5kg.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -896,7 +896,7 @@ export const exportProducts = [
       "Long-lasting growing medium",
     ],
     images: [
-      "/images/products/cocopeat-premium-5kg-export-1.jpeg",
+      "/images/products/cocopeat-premium-5kg-new-1.jpeg",
       "/images/products/cocopeat-premium-5kg-new-2.jpeg",
       "/images/products/cocopeat-premium-5kg-new-3.jpeg",
       "/images/products/cocopeat-premium-5kg-new-4.jpeg",
@@ -910,7 +910,7 @@ export const exportProducts = [
     shortDescription: "High electrical conductivity cocopeat for specialized agricultural applications.",
     detailedDescription:
       "High EC cocopeat is specially processed to retain higher levels of natural salts and nutrients, making it suitable for specific crops that benefit from elevated electrical conductivity levels. This product is ideal for certain vegetables, fruits, and plants that thrive in nutrient-rich growing media.",
-    image: "/images/products/cocopeat-high-ec-5kg-1.jpeg",
+    image: "/images/products/cocopeat-high-ec-5kg-export-1.jpeg",
     brochure: "/brochures/cocopeat-high-ec-5kg.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -946,9 +946,10 @@ export const exportProducts = [
       "Research-grade quality",
     ],
     images: [
-      "/images/products/cocopeat-high-ec-5kg-1.jpeg",
-      "/images/products/cocopeat-high-ec-5kg-2.jpeg",
-      "/images/products/cocopeat-high-ec-5kg-3.jpeg",
+      "/images/products/cocopeat-high-ec-5kg-export-1.jpeg",
+      "/images/products/cocopeat-high-ec-5kg-export-2.jpeg",
+      "/images/products/cocopeat-high-ec-5kg-export-3.jpeg",
+      "/images/products/cocopeat-high-ec-5kg-export-4.jpeg",
     ],
   },
   {
@@ -958,7 +959,7 @@ export const exportProducts = [
     shortDescription: "Low electrical conductivity cocopeat for sensitive plants and seedlings.",
     detailedDescription:
       "Low EC cocopeat is thoroughly washed and processed to remove excess salts, making it perfect for sensitive plants, seedlings, and crops that require low-salt growing conditions. This premium product ensures optimal growing conditions for delicate plants and young seedlings.",
-    image: "/images/products/cocopeat-low-ec-5kg-1.jpeg",
+    image: "/images/products/cocopeat-low-ec-5kg-export-1.jpeg",
     brochure: "/brochures/cocopeat-low-ec-5kg.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -995,9 +996,10 @@ export const exportProducts = [
       "Optimal for young plants",
     ],
     images: [
-      "/images/products/cocopeat-low-ec-5kg-1.jpeg",
-      "/images/products/cocopeat-low-ec-5kg-2.jpeg",
-      "/images/products/cocopeat-low-ec-5kg-3.jpeg",
+      "/images/products/cocopeat-low-ec-5kg-export-1.jpeg",
+      "/images/products/cocopeat-low-ec-5kg-export-2.jpeg",
+      "/images/products/cocopeat-low-ec-5kg-export-3.jpeg",
+      "/images/products/cocopeat-low-ec-5kg-export-4.jpeg",
     ],
   },
   {
@@ -1058,7 +1060,7 @@ export const exportProducts = [
       "Premium pillow-shaped coconut shell charcoal briquettes for general heating and cooking applications.",
     detailedDescription:
       "Our premium pillow-shaped coconut shell charcoal briquettes are made from 100% natural coconut shells with superior specifications for general heating and cooking applications. These briquettes offer excellent heat output, long burning time, and produce minimal smoke and odor, making them ideal for BBQ, grilling, and various heating applications.",
-    image: "/images/products/coconut-shell-charcoal-pillow-standard-1.jpeg",
+    image: "/images/products/coconut-shell-charcoal-pillow-standard-export-1.jpeg",
     brochure: "/brochures/coconut-shell-charcoal-pillow-standard.pdf",
     unit: "Bags/Tons",
     minOrder: "5 Tons",
@@ -1087,8 +1089,8 @@ export const exportProducts = [
       "Consistent quality and performance",
     ],
     images: [
-      "/images/products/coconut-shell-charcoal-pillow-standard-1.jpeg",
-      "/images/products/coconut-shell-charcoal-pillow-standard-2.jpeg",
+      "/images/products/coconut-shell-charcoal-pillow-standard-export-1.jpeg",
+      "/images/products/coconut-shell-charcoal-pillow-standard-export-2.jpeg",
       "/images/products/coconut-shell-charcoal-pillow-standard-3.jpeg",
       "/images/products/kitchen.jpeg",
     ],
@@ -1100,7 +1102,7 @@ export const exportProducts = [
     shortDescription: "Hexagonal coconut shell charcoal briquettes for efficient heat distribution.",
     detailedDescription:
       "The hexagonal design of these coconut shell charcoal briquettes provides optimal airflow and heat distribution, making them ideal for professional grilling and cooking applications. Made from premium coconut shells, these briquettes offer consistent performance, long burning time, and minimal ash production.",
-    image: "/images/products/coconut-shell-charcoal-hexagonal-1.jpeg",
+    image: "/images/products/coconut-shell-charcoal-hexagonal-export-1.jpeg",
     brochure: "/brochures/coconut-shell-charcoal-hexagonal.pdf",
     unit: "Bags/Tons",
     minOrder: "5 Tons",
@@ -1127,9 +1129,13 @@ export const exportProducts = [
       "Consistent performance",
     ],
     images: [
-      "/images/products/coconut-shell-charcoal-hexagonal-1.jpeg",
-      "/images/products/coconut-shell-charcoal-hexagonal-2.jpeg",
-      "/images/products/coconut-shell-charcoal-hexagonal-3.jpeg",
+      "/images/products/coconut-shell-charcoal-hexagonal-export-1.jpeg",
+      "/images/products/coconut-shell-charcoal-hexagonal-export-2.jpeg",
+      "/images/products/coconut-shell-charcoal-hexagonal-export-3.jpeg",
+      "/images/products/coconut-shell-charcoal-hexagonal-export-4.jpeg",
+      "/images/products/coconut-shell-charcoal-hexagonal-export-5.jpeg",
+      "/images/products/coconut-shell-charcoal-hexagonal-export-6.jpeg",
+      "/images/products/coconut-shell-charcoal-hexagonal-export-7.jpeg",
       "/images/products/kitchen.jpeg",
     ],
   },
@@ -1140,7 +1146,7 @@ export const exportProducts = [
     shortDescription: "Premium coconut shell charcoal specifically designed for hookah and shisha use.",
     detailedDescription:
       "Specially crafted coconut shell charcoal cubes designed for hookah and shisha smoking. These premium charcoal pieces burn cleanly without affecting the flavor of tobacco, provide consistent heat, and produce minimal ash. Made from 100% natural coconut shells without any chemical additives.",
-    image: "/images/products/magic-coal-1.jpeg",
+    image: "/images/products/shisha-coal-export-1.jpeg",
     brochure: "/brochures/sheesha-coal.pdf",
     unit: "Boxes/Cartons",
     minOrder: "200 boxes",
@@ -1167,9 +1173,9 @@ export const exportProducts = [
       "Premium smoking experience",
     ],
     images: [
-      "/images/products/magic-coal-1.jpeg",
-      "/images/products/magic-coal-2.jpeg",
-      "/images/products/magic-coal-3.jpeg",
+      "/images/products/shisha-coal-export-1.jpeg",
+      "/images/products/shisha-coal-export-2.jpeg",
+      "/images/products/shisha-coal-export-3.jpeg",
     ],
   },
   {
@@ -1219,7 +1225,7 @@ export const exportProducts = [
     shortDescription: "Traditional wood charcoal for authentic cooking and heating applications.",
     detailedDescription:
       "Premium wood charcoal made from selected hardwood species through traditional carbonization processes. This natural charcoal provides authentic flavor for cooking, excellent heat output, and is perfect for traditional cooking methods, BBQ, and heating applications where natural wood flavor is desired.",
-    image: "/images/products/wood-coal-1.jpeg",
+    image: "/images/products/wood-coal-export-1.jpeg",
     brochure: "/brochures/wood-coal.pdf",
     unit: "Bags/Tons",
     minOrder: "1 ton",
@@ -1246,9 +1252,16 @@ export const exportProducts = [
       "Versatile applications",
     ],
     images: [
-      "/images/products/wood-coal-1.jpeg",
-      "/images/products/wood-coal-2.jpeg",
-      "/images/products/wood-coal-3.jpeg",
+      "/images/products/wood-coal-export-1.jpeg",
+      "/images/products/wood-coal-export-2.jpeg",
+      "/images/products/wood-coal-export-3.jpeg",
+      "/images/products/wood-coal-export-4.jpeg",
+      "/images/products/wood-coal-export-5.jpeg",
+      "/images/products/wood-coal-export-6.jpeg",
+      "/images/products/wood-coal-export-7.jpeg",
+      "/images/products/wood-coal-export-8.jpeg",
+      "/images/products/wood-coal-export-9.jpeg",
+      "/images/products/wood-coal-export-10.jpeg",
     ],
   },
   {
