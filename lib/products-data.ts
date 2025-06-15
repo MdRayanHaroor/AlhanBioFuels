@@ -275,7 +275,7 @@ export const products = [
     shortDescription: "Premium quality compressed cocopeat blocks for superior plant growth.",
     detailedDescription:
       "Our premium cocopeat is made from the finest coconut husks, processed and compressed into convenient 5kg blocks. This high-quality growing medium offers excellent water retention, aeration, and drainage properties, making it ideal for professional horticulture, hydroponics, and premium gardening applications.",
-    image: "/images/products/cocopeat-premium-5kg-1.jpeg",
+    image: "/images/products/cocopeat-premium-5kg-new-1.jpeg",
     brochure: "/brochures/cocopeat-premium-5kg.pdf",
     unit: "Tons",
     minOrder: "50 Tons",
@@ -312,10 +312,11 @@ export const products = [
       "Long-lasting growing medium",
     ],
     images: [
-      "/images/products/cocopeat-premium-5kg-1.jpeg",
-      "/images/products/cocopeat-premium-5kg-2.jpeg",
-      "/images/products/cocopeat-premium-5kg-3.jpeg",
-      "/images/products/cocopeat-premium-5kg-4.jpeg",
+      "/images/products/cocopeat-premium-5kg-new-1.jpeg",
+      "/images/products/cocopeat-premium-5kg-new-2.jpeg",
+      "/images/products/cocopeat-premium-5kg-new-3.jpeg",
+      "/images/products/cocopeat-premium-5kg-new-4.jpeg",
+      "/images/products/cocopeat-premium-5kg-new-5.jpeg",
     ],
   },
   {
@@ -806,6 +807,7 @@ export const products = [
       "/images/products/sheesha-coal-1.jpeg",
       "/images/products/sheesha-coal-2.jpeg",
       "/images/products/sheesha-coal-3.jpeg",
+      "/images/products/hookah.jpeg",
     ],
   },
   {
