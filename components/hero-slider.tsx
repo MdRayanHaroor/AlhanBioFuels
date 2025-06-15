@@ -23,7 +23,6 @@ const slides = [
     title: "Premium Biomass Briquettes",
     subtitle: "Sustainable Energy for Industrial Applications",
     description: "High-quality biomass briquettes in various sizes (6mm, 8mm, 70mm, 90mm) for all your energy needs",
-    //image: "/images/sliders/biomass-briquettes-slider.jpeg",
     image: "/images/products/biomass-briquettes-90mm.jpg",
     cta: "Explore Briquettes",
     icon: Leaf,
@@ -54,7 +53,6 @@ const slides = [
     title: "Premium Coal & Coke Products",
     subtitle: "High-Quality Industrial Fuel Solutions",
     description: "Superior coal and coke products for industrial applications with consistent quality and performance",
-    //image: "/images/sliders/coal-products-slider.jpeg",
     image: "/images/products/mine-coal-2.jpeg",
     cta: "Explore Coal Products",
     icon: Zap,
@@ -96,14 +94,12 @@ export function HeroSlider() {
 
   const handleCtaClick = (category: string, isWelcome: boolean) => {
     if (isWelcome) {
-      // Scroll to products section or navigate to products page
       router.push("/products")
       return
     }
 
     const element = document.getElementById(category?.toLowerCase().replace(/\s+/g, "-"))
     if (element) {
-      // Scroll with offset to show category title properly
       const elementPosition = element.offsetTop
       const offsetPosition = elementPosition - 100 // 100px offset from top
 
@@ -133,10 +129,8 @@ export function HeroSlider() {
           >
             <div className="relative h-full">
               {slide.isWelcome ? (
-                // Special welcome slide design
                 <div className="absolute inset-0 bg-gradient-to-br from-green-900 via-green-800 to-emerald-900">
                   <div className="absolute inset-0 bg-black bg-opacity-20" />
-                  {/* Animated background elements */}
                   <div className="absolute inset-0 overflow-hidden">
                     <div className="absolute top-20 left-20 w-32 h-32 bg-green-400 rounded-full opacity-10 animate-pulse"></div>
                     <div className="absolute bottom-32 right-32 w-24 h-24 bg-emerald-300 rounded-full opacity-15 animate-bounce"></div>
@@ -157,32 +151,21 @@ export function HeroSlider() {
               )}
 
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center text-white max-w-5xl px-4">
+                <div className="text-center text-white max-w-5xl px-4 mt-[-50px]">
                   {slide.isWelcome ? (
-                    // Welcome slide content
-                    <div className="space-y-8">
-                      {/* Logo */}
-                      {/*
-                      <div className="flex justify-center mb-8">
+                    <div>
+                      <div className="flex justify-center mb-4">
                         <div className="relative">
                           <Image
                             src="/images/logo/alhan-bio-fuels-logo-white.png"
                             alt="Alhan Bio Fuels Logo"
-                            width={200}
-                            height={80}
+                            width={400}
+                            height={160}
                             className="drop-shadow-2xl"
                           />
                         </div>
                       </div>
-                      */}
-
-                      {/* Company Name */}
-                      <div className="space-y-4">
-                        <h1 className="text-6xl md:text-8xl font-bold mb-4 bg-gradient-to-r from-white via-green-100 to-emerald-200 bg-clip-text text-transparent animate-pulse">
-                          {slide.title}
-                        </h1>
-
-                        {/* Slogan */}
+                      <div className="mb-4">
                         <div className="relative">
                           <h2 className="text-3xl md:text-4xl font-semibold mb-6 text-green-200 tracking-wide">
                             {slide.subtitle}
@@ -190,14 +173,10 @@ export function HeroSlider() {
                           <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-gradient-to-r from-green-400 to-emerald-400 rounded-full"></div>
                         </div>
                       </div>
-
-                      {/* Description */}
-                      <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto text-green-50 leading-relaxed">
+                      <p className="text-xl md:text-2xl mb-6 max-w-4xl mx-auto text-green-50 leading-relaxed">
                         {slide.description}
                       </p>
-
-                      {/* Features */}
-                      <div className="flex justify-center space-x-8 mb-8">
+                      <div className="flex justify-center space-x-8 mb-6">
                         <div className="flex items-center space-x-2">
                           <Building2 className="h-6 w-6 text-green-300" />
                           <span className="text-green-100">Industrial Solutions</span>
@@ -211,8 +190,6 @@ export function HeroSlider() {
                           <span className="text-green-100">Global Reach</span>
                         </div>
                       </div>
-
-                      {/* CTA Button */}
                       <Button
                         size="lg"
                         className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white text-xl px-12 py-4 rounded-full shadow-2xl transform hover:scale-105 transition-all duration-300"
@@ -223,7 +200,6 @@ export function HeroSlider() {
                       </Button>
                     </div>
                   ) : (
-                    // Regular product slides
                     <>
                       <div className="flex justify-center mb-4">
                         <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center">
@@ -249,7 +225,6 @@ export function HeroSlider() {
         )
       })}
 
-      {/* Navigation Arrows */}
       <button
         onClick={prevSlide}
         className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full transition-all backdrop-blur-sm"
@@ -263,7 +238,6 @@ export function HeroSlider() {
         <ChevronRight className="h-6 w-6" />
       </button>
 
-      {/* Slide Indicators */}
       <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-3">
         {slides.map((_, index) => (
           <button

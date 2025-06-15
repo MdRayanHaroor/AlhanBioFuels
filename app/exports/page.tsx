@@ -1,42 +1,26 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+"use client"
+
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import Image from "next/image"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
 import { Ship, Truck, Award, CheckCircle, Package, Globe, Star } from "lucide-react"
+import { exportProducts } from "@/lib/products-data"
 
 export default function ExportsPage() {
-  // Filter products for export - only specific products as requested
-  const exportProducts = [
-    {
-      category: "Charcoal Briquettes",
-      products: [
-        "Coconut Shell Charcoal Hexagonal",
-        "Coconut Shell Charcoal Pillow",
-        "Sheesha Coal",
-        "Magic Coal",
-        "Wood Coal",
-      ],
-      description: "Premium charcoal products for BBQ, grilling, and hookah markets worldwide",
-      image: "/images/exports/charcoal/charcoal-export-main.jpeg",
-      link: "/products?category=Charcoal%20Briquettes",
+  // Group export products by category
+  const productsByCategory = exportProducts.reduce(
+    (acc, product) => {
+      if (!acc[product.category]) acc[product.category] = []
+      acc[product.category].push(product)
+      return acc
     },
-    {
-      category: "Biomass Briquettes",
-      products: ["6mm Biomass Briquettes", "8mm Biomass Briquettes"],
-      description: "Small-diameter biomass briquettes for residential and commercial applications",
-      image: "/images/products/biomass-briquettes-6mm-1.jpeg",
-      link: "/products?category=Biomass%20Briquettes",
-    },
-    {
-      category: "Fire Starters",
-      products: ["Starter Cube"],
-      description: "Easy-ignition starter cubes for quick and convenient fire starting",
-      image: "/images/products/starter-cube-1.jpeg",
-      link: "/products?category=Others",
-    },
-  ]
+    {} as Record<string, typeof exportProducts>,
+  )
+
+  const categories = Object.keys(productsByCategory)
 
   const exportMarkets = [
     {
@@ -141,43 +125,55 @@ export default function ExportsPage() {
             sustainable fuel alternatives.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {exportProducts.map((category, index) => (
-              <Card key={index} className="hover:shadow-xl transition-all duration-300 cursor-pointer group">
-                <CardHeader className="p-0">
-                  <div className="relative h-48 w-full overflow-hidden rounded-t-lg">
-                    <Image
-                      src={category.image || "/placeholder.svg"}
-                      alt={category.category}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <Badge className="absolute top-2 right-2 bg-green-600">Export Ready</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <CardTitle className="text-xl mb-3 text-green-800 group-hover:text-green-600 transition-colors">
-                    {category.category}
-                  </CardTitle>
-                  <p className="text-gray-600 mb-4">{category.description}</p>
-                  <div className="space-y-2 mb-4">
-                    <h4 className="font-semibold text-gray-800">Available Products:</h4>
-                    {category.products.map((product, idx) => (
-                      <div key={idx} className="flex items-center gap-2">
-                        <CheckCircle className="h-4 w-4 text-green-600" />
-                        <span className="text-sm text-gray-700">{product}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <Link href={category.link}>
-                    <Button className="w-full bg-green-600 hover:bg-green-700 group-hover:bg-green-700 transition-colors">
-                      View Products
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          {/* Product Categories */}
+          {!Object.keys(productsByCategory).length ? (
+            <div className="text-center py-16">
+              <h3 className="text-2xl font-semibold text-gray-600 mb-4">No export products available</h3>
+              <p className="text-gray-500 mb-6">Please check back later for updates.</p>
+            </div>
+          ) : (
+            Object.entries(productsByCategory).map(([category, categoryProducts]) => (
+              <div key={category} id={category.toLowerCase().replace(/\s+/g, "-")} className="mb-20">
+                <div className="flex items-center justify-between mb-8">
+                  <h3 className="text-3xl font-bold text-green-800">{category}</h3>
+                  <Badge variant="outline" className="text-lg px-4 py-2">
+                    {categoryProducts.length} Product{categoryProducts.length !== 1 ? "s" : ""}
+                  </Badge>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {categoryProducts.map((product) => (
+                    <Card key={product.id} className="hover:shadow-lg transition-shadow duration-300">
+                      <CardHeader className="p-0">
+                        <div className="relative h-48 w-full">
+                          <Image
+                            src={product.images?.[0] || product.image || "/placeholder.svg"}
+                            alt={product.name}
+                            fill
+                            className="object-cover rounded-t-lg"
+                          />
+                          <Badge className="absolute top-2 right-2 bg-green-600">{product.category}</Badge>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="p-4">
+                        <CardTitle className="text-lg mb-2">{product.name}</CardTitle>
+                        <p className="text-gray-600 text-sm line-clamp-3 mb-3">{product.shortDescription}</p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-green-600 font-medium">Min: {product.minOrder}</span>
+                          <span className="text-sm text-gray-500">{product.unit}</span>
+                        </div>
+                      </CardContent>
+                      <CardFooter className="p-4 pt-0">
+                        <Link href={`/product/${product.id}`} className="w-full">
+                          <Button className="w-full bg-green-600 hover:bg-green-700">View Details & Enquire</Button>
+                        </Link>
+                      </CardFooter>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            ))
+          )}
         </div>
       </section>
 
