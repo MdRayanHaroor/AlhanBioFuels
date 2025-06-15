@@ -1,12 +1,11 @@
 "use client"
 
 import type React from "react"
-
-import { useState } from "react"
+import { useState, useRef } from "react"
 import Image from "next/image"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, ChevronRight, ZoomIn, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, X } from "lucide-react"
 
 interface ProductImage {
   src: string
@@ -21,9 +20,9 @@ interface ProductGalleryProps {
 export function ProductGallery({ images, productName }: ProductGalleryProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isOpen, setIsOpen] = useState(false)
-  const [zoomLevel, setZoomLevel] = useState(1)
-  const [position, setPosition] = useState({ x: 0, y: 0 })
-  const [isDragging, setIsDragging] = useState(false)
+  const [showZoom, setShowZoom] = useState(false)
+  const [zoomPosition, setZoomPosition] = useState({ x: 0, y: 0 })
+  const imageRef = useRef<HTMLDivElement>(null)
 
   // Use the first image as main if no images are provided
   const displayImages =
@@ -41,44 +40,42 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
     setCurrentIndex(index)
   }
 
-  const handleZoomIn = () => {
-    setZoomLevel((prev) => Math.min(prev + 0.5, 3))
-  }
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!imageRef.current) return;
 
-  const handleZoomOut = () => {
-    setZoomLevel((prev) => Math.max(prev - 0.5, 1))
-  }
+    const { left, top, width, height } = imageRef.current.getBoundingClientRect();
+    const x = e.clientX - left;
+    const y = e.clientY - top;
 
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if (zoomLevel > 1) {
-      setIsDragging(true)
-    }
-  }
+    // Calculate position for the zoom focus rectangle (150x200px)
+    const focusWidth = 150;
+    const focusHeight = 200;
+    let posX = x - focusWidth / 2;
+    let posY = y - focusHeight / 2;
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (isDragging && zoomLevel > 1) {
-      setPosition({
-        x: position.x + e.movementX,
-        y: position.y + e.movementY,
-      })
-    }
-  }
+    // Constrain the focus rectangle within the image bounds
+    posX = Math.max(0, Math.min(posX, width - focusWidth));
+    posY = Math.max(0, Math.min(posY, height - focusHeight));
 
-  const handleMouseUp = () => {
-    setIsDragging(false)
-  }
+    setZoomPosition({ x: posX, y: posY });
 
-  const handleReset = () => {
-    setZoomLevel(1)
-    setPosition({ x: 0, y: 0 })
-  }
+    // Show zoom effect
+    setShowZoom(true);
+  };
+
+  const handleMouseLeave = () => {
+    setShowZoom(false);
+  };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 relative">
       {/* Main Image */}
       <div
-        className="relative h-96 w-full rounded-lg overflow-hidden cursor-pointer group"
+        className="relative h-96 w-full rounded-lg overflow-hidden cursor-crosshair group"
         onClick={() => setIsOpen(true)}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        ref={imageRef}
       >
         <Image
           src={displayImages[currentIndex].src || "/placeholder.svg"}
@@ -86,9 +83,21 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           fill
           className="object-cover transition-all hover:scale-105"
         />
-        <div className="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-10 transition-all flex items-center justify-center">
-          <ZoomIn className="text-white opacity-0 hover:opacity-100 h-12 w-12" />
-        </div>
+        {/* Zoom Focus Rectangle */}
+        {showZoom && (
+          <div
+            className="absolute border-2 border-green-600 bg-black bg-opacity-20"
+            style={{
+              width: '150px',
+              height: '200px',
+              left: `${zoomPosition.x}px`,
+              top: `${zoomPosition.y}px`,
+              pointerEvents: 'none',
+              zIndex: 10,
+            }}
+          />
+        )}
+        <div className="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-10 transition-all flex items-center justify-center" />
         {/* Navigation Arrows for Main Display */}
         {displayImages.length > 1 && (
           <>
@@ -118,6 +127,19 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
         )}
       </div>
 
+      {/* Zoomed Perspective */}
+      {showZoom && (
+        <div
+          className="absolute top-[-2rem] left-[calc(100%+1rem)] w-[384px] h-[512px] rounded-lg overflow-hidden shadow-lg border-2 border-gray-300"
+          style={{
+            backgroundImage: `url(${displayImages[currentIndex].src || "/placeholder.svg"})`,
+            backgroundSize: `${960}px ${720}px`,
+            backgroundPosition: `-${zoomPosition.x * 2.5 + (150 * 2.5 - 384) / 2}px -${zoomPosition.y * 2.5 + (200 * 2.5 - 512) / 2}px`,
+            zIndex: 30,
+          }}
+        />
+      )}
+
       {/* Thumbnails */}
       <div className="grid grid-cols-5 gap-2">
         {displayImages.map((image, index) => (
@@ -138,34 +160,6 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
         ))}
       </div>
 
-      {/* Navigation Arrows for Main Display */}
-      {/* {displayImages.length > 1 && (
-        <>
-          <Button
-            variant="outline"
-            size="icon"
-            className="absolute top-1/2 left-4 transform -translate-y-1/2 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75 z-10"
-            onClick={(e) => {
-              e.stopPropagation()
-              handlePrevious()
-            }}
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="absolute top-1/2 right-4 transform -translate-y-1/2 rounded-full bg-white bg-opacity-50 hover:bg-opacity-75 z-10"
-            onClick={(e) => {
-              e.stopPropagation()
-              handleNext()
-            }}
-          >
-            <ChevronRight className="h-6 w-6" />
-          </Button>
-        </>
-      )} */}
-
       {/* Lightbox Modal */}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-5xl w-full h-[80vh] p-0 bg-black">
@@ -180,50 +174,9 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
               <X className="h-6 w-6" />
             </Button>
 
-            {/* Zoom controls */}
-            <div className="absolute top-2 left-2 z-50 flex gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-white hover:bg-black hover:bg-opacity-50"
-                onClick={handleZoomIn}
-              >
-                Zoom In
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-white hover:bg-black hover:bg-opacity-50"
-                onClick={handleZoomOut}
-              >
-                Zoom Out
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-white hover:bg-black hover:bg-opacity-50"
-                onClick={handleReset}
-              >
-                Reset
-              </Button>
-            </div>
-
-            {/* Zoomed image container */}
-            <div
-              className="flex-1 overflow-hidden"
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
-            >
-              <div
-                className="relative w-full h-full"
-                style={{
-                  transform: `scale(${zoomLevel}) translate(${position.x}px, ${position.y}px)`,
-                  transition: isDragging ? "none" : "transform 0.2s",
-                  cursor: zoomLevel > 1 ? (isDragging ? "grabbing" : "grab") : "default",
-                }}
-              >
+            {/* Image container */}
+            <div className="flex-1 overflow-hidden">
+              <div className="relative w-full h-full">
                 <Image
                   src={displayImages[currentIndex].src || "/placeholder.svg"}
                   alt={displayImages[currentIndex].alt}

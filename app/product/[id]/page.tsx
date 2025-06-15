@@ -14,6 +14,8 @@ import { EnquiryForm } from "@/components/enquiry-form"
 import { ProductGallery } from "@/components/product-gallery"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { ShareButton } from "@/components/share-button"
+import Image from "next/image"
+
 
 export default function ProductPage({ params }: { params: { id: string } }) {
   return (
@@ -106,8 +108,14 @@ function ProductPageContent({ params }: { params: { id: string } }) {
               <ArrowLeft className="h-5 w-5" />
               <span>Back to {source === "exports" ? "Exports" : "Products"}</span>
             </Link>
-            <div>
-              <h1 className="text-2xl font-bold text-green-800">Alhan Bio Fuels</h1>
+            <div className="relative h-16 w-40 flex-shrink-0 scale-[1.5]">
+              <Image
+                src="/images/logo/alhan-bio-fuels-logo-new.png"
+                alt="Alhan Bio Fuels Logo"
+                fill
+                className="object-contain"
+                priority
+              />
             </div>
           </div>
         </div>

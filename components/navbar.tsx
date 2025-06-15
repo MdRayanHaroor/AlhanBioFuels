@@ -100,28 +100,18 @@ export function Navbar() {
               onMouseEnter={handleDropdownEnter}
               onMouseLeave={handleDropdownLeave}
             >
-              <button className="flex items-center gap-1 font-medium text-gray-700 hover:text-green-600 transition-colors">
+              <Link
+                href="/products"
+                className="flex items-center gap-1 font-medium text-gray-700 hover:text-green-600 transition-colors"
+              >
                 Our Products
                 {/*<ChevronDown className="h-4 w-4" />*/}
-              </button>
+              </Link>
 
               {/* Dropdown Menu */}
               {isProductsDropdownOpen && (
                 <div className="absolute top-full left-0 mt-1 w-80 bg-white border border-gray-200 rounded-lg shadow-lg z-50 transition-opacity duration-300">
                   <div className="p-4">
-                    <div className="mb-4">
-                      <Link
-                        href="/products"
-                        className="block text-lg font-semibold text-green-800 hover:text-green-600 border-b border-gray-200 pb-2"
-                        onClick={() => {
-                          setIsProductsDropdownOpen(false)
-                          setExpandedCategory(null)
-                        }}
-                      >
-                        View All Products
-                      </Link>
-                    </div>
-
                     {Object.entries(productsByCategory).map(([category, categoryProducts]) => (
                       <div
                         key={category}
@@ -238,18 +228,6 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px]">
               <div className="flex flex-col space-y-6 mt-6">
-                {/*<Link href="/" className="flex items-center space-x-2 mb-6">
-                  <div className="fixed  h-8 w-32 flex-shrink-0">
-                    <Image
-                      src="/images/logo/alhan-bio-fuels-logo-new.png"
-                      alt="Alhan Bio Fuels Logo"
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                </Link>
-                */}
-
                 <Link
                   href="/"
                   className="font-medium text-lg text-gray-700 hover:text-green-600"
