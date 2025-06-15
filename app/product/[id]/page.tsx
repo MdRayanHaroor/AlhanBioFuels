@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
@@ -16,6 +16,14 @@ import { Breadcrumb } from "@/components/breadcrumb"
 import { ShareButton } from "@/components/share-button"
 
 export default function ProductPage({ params }: { params: { id: string } }) {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading product details...</div>}>
+      <ProductPageContent params={params} />
+    </Suspense>
+  )
+}
+
+function ProductPageContent({ params }: { params: { id: string } }) {
   const searchParams = useSearchParams()
   const source = searchParams.get("source")
 
