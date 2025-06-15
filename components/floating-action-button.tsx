@@ -34,7 +34,7 @@ export function FloatingActionButton() {
     {
       icon: Mail,
       label: "Email",
-      href: "mailto:alhanbiofuels@gmail.com",
+      href: "mailto:alhanbiofuels.finance@gmail.com",
       color: "bg-purple-600 hover:bg-purple-700",
       external: true,
     },
