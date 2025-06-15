@@ -191,7 +191,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="relative h-96 rounded-lg overflow-hidden">
-              <Image src="/placeholder.svg?height=400&width=600" alt="Global Exports" fill className="object-cover" />
+              <Image src="/about-2.jpeg?height=400&width=600" alt="Global Exports" fill className="object-cover" />
             </div>
           </div>
         </div>
@@ -348,7 +348,7 @@ export default function AboutPage() {
             </div>
             <div className="relative h-96 rounded-lg overflow-hidden">
               <Image
-                src="/placeholder.svg?height=400&width=600"
+                src="/about-3.jpeg?height=400&width=600"
                 alt="Manufacturing Facility"
                 fill
                 className="object-cover"
