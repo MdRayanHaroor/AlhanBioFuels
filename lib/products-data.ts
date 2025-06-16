@@ -36,6 +36,7 @@ export const products = [
       "/images/products/biomass-briquettes-90mm.jpg",
       "/images/products/biomass-briquettes-90mm-2.jpeg",
       "/images/products/biomass-briquettes-90mm-3.jpeg",
+      "/images/products/boiler-1.jpeg",
     ],
   },
   {
@@ -71,7 +72,7 @@ export const products = [
       "Renewable and sustainable",
       "Excellent heat output consistency",
     ],
-    images: ["/images/products/biomass-briquettes-70mm-1.jpeg", "/images/products/biomass-briquettes-70mm-2.jpeg"],
+    images: ["/images/products/biomass-briquettes-70mm-1.jpeg", "/images/products/biomass-briquettes-70mm-2.jpeg", "/images/products/boiler-2.jpeg",],
   },
   {
     id: "biomass-briquettes-6mm",
@@ -106,7 +107,7 @@ export const products = [
       "Eco-friendly cooking fuel",
       "Cost-effective heating solution",
     ],
-    images: ["/images/products/biomass-briquettes-6mm-1.jpeg", "/images/products/biomass-briquettes-6mm-2.jpeg"],
+    images: ["/images/products/biomass-briquettes-6mm-1.jpeg", "/images/products/biomass-briquettes-6mm-2.jpeg", "/images/products/boiler-3.jpeg"],
   },
   {
     id: "biomass-briquettes-8mm",
@@ -141,7 +142,7 @@ export const products = [
       "Low maintenance requirements",
       "Suitable for various applications",
     ],
-    images: ["/images/products/biomass-briquettes-8mm-1.jpeg", "/images/products/biomass-briquettes-8mm-2.jpeg"],
+    images: ["/images/products/biomass-briquettes-8mm-1.jpeg", "/images/products/biomass-briquettes-8mm-2.jpeg", "/images/products/boiler-4.jpeg"],
   },
   {
     id: "coconut-shell-charcoal-pillow",
@@ -503,6 +504,7 @@ export const products = [
       "/images/products/indonesian-coal-bulk-1.jpeg",
       "/images/products/indonesian-coal-bulk-2.jpeg",
       "/images/products/indonesian-coal-bulk-3.jpeg",
+      "/images/products/boiler-1.jpeg",
     ],
   },
   {
@@ -542,6 +544,7 @@ export const products = [
       "/images/products/indonesian-coal-crushed-1.jpeg",
       "/images/products/indonesian-coal-crushed-2.jpeg",
       "/images/products/indonesian-coal-crushed-3.jpeg",
+      "/images/products/boiler-2.jpeg",
     ],
   },
   {
@@ -577,7 +580,7 @@ export const products = [
       "Bulk availability",
       "Industrial grade quality",
     ],
-    images: ["/images/products/mine-coal-1.jpeg", "/images/products/mine-coal-2.jpeg"],
+    images: ["/images/products/mine-coal-1.jpeg", "/images/products/mine-coal-2.jpeg", "/images/products/boiler-3.jpeg"],
   },
   {
     id: "pet-coke",
@@ -1336,7 +1339,7 @@ export const exportProducts = [
       "Eco-friendly cooking fuel",
       "Cost-effective heating solution",
     ],
-    images: ["/images/products/biomass-briquettes-6mm-1.jpeg", "/images/products/biomass-briquettes-6mm-2.jpeg"],
+    images: ["/images/products/biomass-briquettes-6mm-1.jpeg", "/images/products/biomass-briquettes-6mm-2.jpeg", "/images/products/boiler-3.jpeg"],
   },
   {
     id: "biomass-briquettes-8mm",
@@ -1371,6 +1374,6 @@ export const exportProducts = [
       "Low maintenance requirements",
       "Suitable for various applications",
     ],
-    images: ["/images/products/biomass-briquettes-8mm-1.jpeg", "/images/products/biomass-briquettes-8mm-2.jpeg"],
+    images: ["/images/products/biomass-briquettes-8mm-1.jpeg", "/images/products/biomass-briquettes-8mm-2.jpeg", "/images/products/boiler-4.jpeg",],
   },
 ];
