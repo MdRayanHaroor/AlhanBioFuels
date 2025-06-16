@@ -318,6 +318,8 @@ export const products = [
       "/images/products/cocopeat-premium-5kg-new-3.jpeg",
       "/images/products/cocopeat-premium-5kg-new-4.jpeg",
       "/images/products/cocopeat-premium-5kg-new-5.jpeg",
+      "/images/products/cocopeat-purpose-2.jpeg",
+      "/images/products/cocopeat-purpose-3.jpeg",
     ],
   },
   {
@@ -366,6 +368,7 @@ export const products = [
       "/images/products/cocopeat-high-ec-5kg-1.jpeg",
       "/images/products/cocopeat-high-ec-5kg-2.jpeg",
       "/images/products/cocopeat-high-ec-5kg-3.jpeg",
+      "/images/products/cocopeat-purpose-1.jpeg",
     ],
   },
   {
@@ -415,6 +418,7 @@ export const products = [
       "/images/products/cocopeat-low-ec-5kg-1.jpeg",
       "/images/products/cocopeat-low-ec-5kg-2.jpeg",
       "/images/products/cocopeat-low-ec-5kg-3.jpeg",
+      "/images/products/cocopeat-purpose-4.jpeg",
     ],
   },
   {
@@ -693,7 +697,7 @@ export const products = [
       "Long service life",
       "Environmentally safe",
     ],
-    images: ["/images/products/activated-carbon-1.jpeg", "/images/products/activated-carbon-2.jpeg"],
+    images: ["/images/products/activated-carbon-1.jpeg", "/images/products/activated-carbon-2.jpeg", "/images/products/activated-carbon-3.jpeg", "/images/products/activated-carbon-4.jpeg",],
   },
   {
     id: "starter-cube",
@@ -904,6 +908,8 @@ export const exportProducts = [
       "/images/products/cocopeat-premium-5kg-new-3.jpeg",
       "/images/products/cocopeat-premium-5kg-new-4.jpeg",
       "/images/products/cocopeat-premium-5kg-new-5.jpeg",
+      "/images/products/cocopeat-purpose-2.jpeg",
+      "/images/products/cocopeat-purpose-3.jpeg",
     ],
   },
   {
@@ -953,6 +959,7 @@ export const exportProducts = [
       "/images/products/cocopeat-high-ec-5kg-export-2.jpeg",
       "/images/products/cocopeat-high-ec-5kg-export-3.jpeg",
       "/images/products/cocopeat-high-ec-5kg-export-4.jpeg",
+      "/images/products/cocopeat-purpose-1.jpeg",
     ],
   },
   {
@@ -1003,6 +1010,7 @@ export const exportProducts = [
       "/images/products/cocopeat-low-ec-5kg-export-2.jpeg",
       "/images/products/cocopeat-low-ec-5kg-export-3.jpeg",
       "/images/products/cocopeat-low-ec-5kg-export-4.jpeg",
+      "/images/products/cocopeat-purpose-4.jpeg",
     ],
   },
   {
