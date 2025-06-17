@@ -245,8 +245,8 @@ export function HeroSlider() {
         )
       })}
 
-      {/* Progress Bar and Navigation Arrows - Bottom Right */}
-      <div className="absolute bottom-8 flex items-center space-x-4" style={{ right: '6rem' }}>
+      {/* Desktop: Progress Bar and Navigation Arrows - Bottom Right */}
+      <div className="absolute bottom-8 hidden lg:flex items-center space-x-4" style={{ right: '6rem' }}>
         {/* Progress Bar - Left side */}
         <div className="w-32 h-1 bg-white/20 rounded-full overflow-hidden">
           <div 
@@ -270,6 +270,22 @@ export function HeroSlider() {
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
+      </div>
+
+      {/* Mobile: Navigation Arrows - Bottom Right (where progress bar was) */}
+      <div className="absolute bottom-16 right-4 flex space-x-2 lg:hidden">
+        <button
+          onClick={prevSlide}
+          className="bg-black/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          onClick={nextSlide}
+          className="bg-black/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
       </div>
 
       {/* Slide Indicators */}
