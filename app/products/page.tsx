@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo, useEffect } from "react"
+import { useState, useMemo, useEffect, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -13,7 +13,17 @@ import { Navbar } from "@/components/navbar"
 import { Search, X } from "lucide-react"
 import { useRouter } from "next/navigation"
 
-export default function ProductsPage() {
+// ✅ Wrapper component with Suspense
+export default function ProductsPageWrapper() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading products...</div>}>
+      <ProductsPage />
+    </Suspense>
+  )
+}
+
+// ✅ Main page component
+function ProductsPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [highlightedIndex, setHighlightedIndex] = useState(-1)
@@ -21,7 +31,6 @@ export default function ProductsPage() {
   const searchParams = useSearchParams()
   const categoryParam = searchParams.get("category")
 
-  // Scroll to category section if category parameter is present
   useEffect(() => {
     if (categoryParam) {
       const categoryId = categoryParam.toLowerCase().replace(/\s+/g, "-")
@@ -29,7 +38,7 @@ export default function ProductsPage() {
       if (element) {
         setTimeout(() => {
           const elementPosition = element.offsetTop
-          const offsetPosition = elementPosition - 100 // 100px offset from top
+          const offsetPosition = elementPosition - 100
           window.scrollTo({
             top: offsetPosition,
             behavior: "smooth",
@@ -37,7 +46,6 @@ export default function ProductsPage() {
         }, 100)
       }
     } else {
-      // Scroll to top if no category parameter
       window.scrollTo(0, 0)
     }
   }, [categoryParam])
@@ -49,7 +57,7 @@ export default function ProductsPage() {
       (product) =>
         product.name.toLowerCase().includes(query) ||
         product.category.toLowerCase().includes(query) ||
-        product.shortDescription.toLowerCase().includes(query),
+        product.shortDescription.toLowerCase().includes(query)
     )
   }, [searchQuery])
 
@@ -59,7 +67,7 @@ export default function ProductsPage() {
       acc[product.category].push(product)
       return acc
     },
-    {} as Record<string, typeof products>,
+    {} as Record<string, typeof products>
   )
 
   const categories = Object.keys(productsByCategory)
@@ -93,11 +101,9 @@ export default function ProductsPage() {
         <div className="container mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-6">Our Products</h1>
           <p className="text-xl mb-8 max-w-3xl mx-auto">
-            Discover our comprehensive range of premium biomass briquettes, charcoal products, cocopeat, and sustainable
-            fuel solutions
+            Discover our comprehensive range of premium biomass briquettes, charcoal products, cocopeat, and sustainable fuel solutions
           </p>
 
-          {/* Search Bar with Suggestions */}
           <div className="max-w-md mx-auto relative">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5 z-10" />
@@ -173,8 +179,7 @@ export default function ProductsPage() {
 
           {searchQuery && (
             <div className="mt-4 text-lg">
-              Found {filteredProducts.length} product{filteredProducts.length !== 1 ? "s" : ""}
-              {searchQuery && ` for "${searchQuery}"`}
+              Found {filteredProducts.length} product{filteredProducts.length !== 1 ? "s" : ""} for "{searchQuery}"
             </div>
           )}
         </div>
@@ -194,9 +199,7 @@ export default function ProductsPage() {
                     <p className="text-gray-600 mb-4">{productsByCategory[category].length} products available</p>
                     <div className="space-y-2">
                       {productsByCategory[category].slice(0, 3).map((product) => (
-                        <div key={product.id} className="text-sm text-gray-500">
-                          • {product.name}
-                        </div>
+                        <div key={product.id} className="text-sm text-gray-500">• {product.name}</div>
                       ))}
                       {productsByCategory[category].length > 3 && (
                         <div className="text-sm text-gray-500">
@@ -213,8 +216,7 @@ export default function ProductsPage() {
                         const element = document.getElementById(category.toLowerCase().replace(/\s+/g, "-"))
                         if (element) {
                           const elementPosition = element.offsetTop
-                          const offsetPosition = elementPosition - 100 // 100px offset from top
-
+                          const offsetPosition = elementPosition - 100
                           window.scrollTo({
                             top: offsetPosition,
                             behavior: "smooth",
@@ -238,9 +240,7 @@ export default function ProductsPage() {
             <div className="text-center py-16">
               <h3 className="text-2xl font-semibold text-gray-600 mb-4">No products found</h3>
               <p className="text-gray-500 mb-6">Try adjusting your search terms</p>
-              <Button onClick={clearSearch} variant="outline">
-                Clear Search
-              </Button>
+              <Button onClick={clearSearch} variant="outline">Clear Search</Button>
             </div>
           ) : (
             Object.entries(productsByCategory).map(([category, categoryProducts]) => (
@@ -285,31 +285,6 @@ export default function ProductsPage() {
               </div>
             ))
           )}
-        </div>
-      </section>
-
-      <section className="py-16 px-4 bg-green-600 text-white">
-        <div className="container mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Need Custom Solutions?</h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto">
-            We offer customized biomass and charcoal solutions tailored to your specific requirements
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact">
-              <Button size="lg" variant="secondary" className="bg-white text-green-600 hover:bg-gray-100">
-                Contact Our Experts
-              </Button>
-            </Link>
-            <a href="https://wa.me/919445993338" target="_blank" rel="noopener noreferrer">
-              <Button
-                size="lg"
-                variant="secondary"
-                className="bg-white text-green-600 hover:bg-gray-100"
-              >
-                WhatsApp Us
-              </Button>
-            </a>
-          </div>
         </div>
       </section>
     </div>

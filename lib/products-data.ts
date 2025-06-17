@@ -107,7 +107,7 @@ export const products = [
       "Eco-friendly cooking fuel",
       "Cost-effective heating solution",
     ],
-    images: ["/images/products/biomass-briquettes-6mm-1.jpeg", "/images/products/biomass-briquettes-6mm-2.jpeg", "/images/products/boiler-3.jpeg"],
+    images: ["/images/products/biomass-briquettes-6mm-1.jpeg", "/images/products/biomass-briquettes-6mm-2.jpeg", "/images/products/6mm-8mm-briquettes-purpose-1.jpeg",],
   },
   {
     id: "biomass-briquettes-8mm",
@@ -142,7 +142,7 @@ export const products = [
       "Low maintenance requirements",
       "Suitable for various applications",
     ],
-    images: ["/images/products/biomass-briquettes-8mm-1.jpeg", "/images/products/biomass-briquettes-8mm-2.jpeg", "/images/products/boiler-4.jpeg"],
+    images: ["/images/products/biomass-briquettes-8mm-1.jpeg", "/images/products/biomass-briquettes-8mm-2.jpeg", "/images/products/6mm-8mm-briquettes-purpose-2.jpeg",],
   },
   {
     id: "coconut-shell-charcoal-pillow",
@@ -1347,7 +1347,7 @@ export const exportProducts = [
       "Eco-friendly cooking fuel",
       "Cost-effective heating solution",
     ],
-    images: ["/images/products/biomass-briquettes-6mm-1.jpeg", "/images/products/biomass-briquettes-6mm-2.jpeg", "/images/products/boiler-3.jpeg"],
+    images: ["/images/products/biomass-briquettes-6mm-1.jpeg", "/images/products/biomass-briquettes-6mm-2.jpeg", "/images/products/6mm-8mm-briquettes-purpose-1.jpeg"],
   },
   {
     id: "biomass-briquettes-8mm",
@@ -1382,6 +1382,6 @@ export const exportProducts = [
       "Low maintenance requirements",
       "Suitable for various applications",
     ],
-    images: ["/images/products/biomass-briquettes-8mm-1.jpeg", "/images/products/biomass-briquettes-8mm-2.jpeg", "/images/products/boiler-4.jpeg",],
+    images: ["/images/products/biomass-briquettes-8mm-1.jpeg", "/images/products/biomass-briquettes-8mm-2.jpeg", "/images/products/6mm-8mm-briquettes-purpose-1.jpeg",],
   },
 ];

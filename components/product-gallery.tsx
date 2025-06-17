@@ -22,9 +22,10 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [showZoom, setShowZoom] = useState(false)
   const [zoomPosition, setZoomPosition] = useState({ x: 0, y: 0 })
+  const [imageSize, setImageSize] = useState({ width: 1, height: 1 })
+
   const imageRef = useRef<HTMLDivElement>(null)
 
-  // Use the first image as main if no images are provided
   const displayImages =
     images.length > 0 ? images : [{ src: "/placeholder.svg?height=400&width=400", alt: productName }]
 
@@ -41,31 +42,37 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   }
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!imageRef.current) return;
+    if (!imageRef.current) return
 
-    const { left, top, width, height } = imageRef.current.getBoundingClientRect();
-    const x = e.clientX - left;
-    const y = e.clientY - top;
+    const { left, top, width, height } = imageRef.current.getBoundingClientRect()
+    const x = e.clientX - left
+    const y = e.clientY - top
 
-    // Calculate position for the zoom focus rectangle (150x200px)
-    const focusWidth = 150;
-    const focusHeight = 200;
-    let posX = x - focusWidth / 2;
-    let posY = y - focusHeight / 2;
+    const focusWidth = 150
+    const focusHeight = 200
 
-    // Constrain the focus rectangle within the image bounds
-    posX = Math.max(0, Math.min(posX, width - focusWidth));
-    posY = Math.max(0, Math.min(posY, height - focusHeight));
+    let posX = x - focusWidth / 2
+    let posY = y - focusHeight / 2
 
-    setZoomPosition({ x: posX, y: posY });
+    posX = Math.max(0, Math.min(posX, width - focusWidth))
+    posY = Math.max(0, Math.min(posY, height - focusHeight))
 
-    // Show zoom effect
-    setShowZoom(true);
-  };
+    setZoomPosition({ x: posX, y: posY })
+    setImageSize({ width, height })
+    setShowZoom(true)
+  }
 
   const handleMouseLeave = () => {
-    setShowZoom(false);
-  };
+    setShowZoom(false)
+  }
+
+  // Zoom box config (proportional to focus box for 2x zoom)
+  const zoomBoxWidth = 300
+  const zoomBoxHeight = 400
+  const focusWidth = 150
+  const focusHeight = 200
+  const zoomScaleX = zoomBoxWidth / focusWidth // 2.0
+  const zoomScaleY = zoomBoxHeight / focusHeight // 2.0
 
   return (
     <div className="space-y-4 relative">
@@ -83,13 +90,14 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           fill
           className="object-cover transition-all hover:scale-105"
         />
-        {/* Zoom Focus Rectangle */}
+
+        {/* Focus Rectangle */}
         {showZoom && (
           <div
             className="absolute border-2 border-green-600 bg-black bg-opacity-20"
             style={{
-              width: '150px',
-              height: '200px',
+              width: `${focusWidth}px`,
+              height: `${focusHeight}px`,
               left: `${zoomPosition.x}px`,
               top: `${zoomPosition.y}px`,
               pointerEvents: 'none',
@@ -97,8 +105,8 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
             }}
           />
         )}
-        <div className="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-10 transition-all flex items-center justify-center" />
-        {/* Navigation Arrows for Main Display */}
+
+        {/* Arrows */}
         {displayImages.length > 1 && (
           <>
             <Button
@@ -127,14 +135,16 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
         )}
       </div>
 
-      {/* Zoomed Perspective */}
+      {/* Zoomed Preview Box */}
       {showZoom && (
         <div
-          className="absolute top-[-2rem] left-[calc(100%+1rem)] w-[384px] h-[512px] rounded-lg overflow-hidden shadow-lg border-2 border-gray-300"
+          className="absolute top-[-2rem] left-[calc(100%+1rem)] rounded-lg overflow-hidden shadow-lg border-2 border-gray-300"
           style={{
+            width: `${zoomBoxWidth}px`,
+            height: `${zoomBoxHeight}px`,
             backgroundImage: `url(${displayImages[currentIndex].src || "/placeholder.svg"})`,
-            backgroundSize: `${960}px ${720}px`,
-            backgroundPosition: `-${zoomPosition.x * 2.5 + (150 * 2.5 - 384) / 2}px -${zoomPosition.y * 2.5 + (200 * 2.5 - 512) / 2}px`,
+            backgroundSize: `${imageSize.width * zoomScaleX}px ${imageSize.height * zoomScaleY}px`,
+            backgroundPosition: `-${zoomPosition.x * zoomScaleX}px -${zoomPosition.y * zoomScaleY}px`,
             zIndex: 30,
           }}
         />
@@ -164,7 +174,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-5xl w-full h-[80vh] p-0 bg-black">
           <div className="relative w-full h-full flex flex-col">
-            {/* Close button */}
+            {/* Close Button */}
             <Button
               variant="ghost"
               size="icon"
@@ -174,7 +184,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
               <X className="h-6 w-6" />
             </Button>
 
-            {/* Image container */}
+            {/* Image */}
             <div className="flex-1 overflow-hidden">
               <div className="relative w-full h-full">
                 <Image
@@ -186,22 +196,21 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
               </div>
             </div>
 
-            {/* Navigation in lightbox */}
-            {displayImages.length > 1 && (
-              <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
-                {displayImages.map((_, index) => (
-                  <button
-                    key={index}
-                    className={`w-3 h-3 rounded-full ${index === currentIndex ? "bg-white" : "bg-white bg-opacity-50"}`}
-                    onClick={() => setCurrentIndex(index)}
-                  />
-                ))}
-              </div>
-            )}
-
-            {/* Navigation arrows in lightbox */}
+            {/* Lightbox Nav */}
             {displayImages.length > 1 && (
               <>
+                <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
+                  {displayImages.map((_, index) => (
+                    <button
+                      key={index}
+                      className={`w-3 h-3 rounded-full ${
+                        index === currentIndex ? "bg-white" : "bg-white bg-opacity-50"
+                      }`}
+                      onClick={() => setCurrentIndex(index)}
+                    />
+                  ))}
+                </div>
+
                 <Button
                   variant="ghost"
                   size="icon"
