@@ -69,7 +69,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   // Zoom box config (proportional to focus box for 2x zoom)
   const zoomBoxWidth = 300
   const zoomBoxHeight = 400
-  const focusWidth = 150
+  const focusWidth = 190
   const focusHeight = 200
   const zoomScaleX = zoomBoxWidth / focusWidth // 2.0
   const zoomScaleY = zoomBoxHeight / focusHeight // 2.0
@@ -158,7 +158,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
             className={`relative h-20 rounded-lg overflow-hidden cursor-pointer transition-all ${
               index === currentIndex ? "ring-2 ring-green-600" : "opacity-70 hover:opacity-100"
             }`}
-            onClick={() => handleThumbnailClick(index)}
+            onMouseEnter={() => handleThumbnailClick(index)}
           >
             <Image
               src={image.src || "/placeholder.svg"}
