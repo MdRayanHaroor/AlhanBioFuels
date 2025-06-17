@@ -12,7 +12,7 @@ const slides = [
     title: "ALHAN BIO FUELS",
     subtitle: "India's Leading Bio Fuel Solutions Provider",
     description: "Powering Industries with Sustainable Energy Solutions",
-    image: "/images/sliders/welcome-slide.jpeg",
+    image: "/images/sliders/welcome-slide-new.jpeg",
     cta: "Know More",
     icon: Sparkles,
     category: "Welcome",
