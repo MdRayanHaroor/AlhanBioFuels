@@ -26,7 +26,7 @@ const slides = [
     image: "/images/products/biomass-briquettes-90mm.jpg",
     cta: "Know More",
     icon: Leaf,
-    company: "Alhan Bio Fuels Ltd",
+    company: "Alhan Bio Fuels",
     category: "Biomass Briquettes",
   },
   {
@@ -37,7 +37,7 @@ const slides = [
     image: "/images/sliders/coconut-charcoal-slider.jpeg",
     cta: "Know More",
     icon: Zap,
-    company: "Alhan Bio Fuels Ltd",
+    company: "Alhan Bio Fuels",
     category: "Charcoal Briquettes",
   },
   {
@@ -48,7 +48,7 @@ const slides = [
     image: "/images/sliders/cocopeat-slider.jpeg",
     cta: "Know More",
     icon: Shield,
-    company: "Alhan Bio Fuels Ltd",
+    company: "Alhan Bio Fuels",
     category: "Cocopeat Products",
   },
   {
@@ -59,7 +59,7 @@ const slides = [
     image: "/images/products/mine-coal-2.jpeg",
     cta: "Know More",
     icon: Zap,
-    company: "Alhan Bio Fuels Ltd",
+    company: "Alhan Bio Fuels",
     category: "Coal Products",
   },
   {
@@ -70,7 +70,7 @@ const slides = [
     image: "/images/sliders/logistics-1.jpeg",
     cta: "Know More",
     icon: Globe,
-    company: "Alhan Bio Fuels Ltd",
+    company: "Alhan Bio Fuels",
     category: "Logistics",
   },
 ]
@@ -188,19 +188,34 @@ export function HeroSlider() {
                   <div className="max-w-4xl">
                     {slide.isWelcome ? (
                       <div className="text-white">
-                        <h1 className="text-6xl lg:text-8xl font-bold mb-6 leading-tight">
+                        <h1 className="text-6xl lg:text-6xl font-bold mb-6 leading-tight">
                           {slide.title.split(' ').map((word, i) => (
-                            <span key={i} className={i === slide.title.split(' ').length - 1 ? 'text-green-400' : ''}>
+                            <span key={i} className={i === slide.title.split(' ').length - 1 ? 'text-green-500' : ''}>
                               {word}{' '}
                             </span>
                           ))}
                         </h1>
-                        <h2 className="text-2xl lg:text-4xl font-light mb-8 text-gray-200">
+                        <h2 className="text-2xl lg:text-2xl font-light mb-8 text-gray-200">
                           {slide.subtitle}
                         </h2>
-                        <p className="text-xl lg:text-2xl mb-10 max-w-3xl leading-relaxed text-gray-300">
-                          {slide.description}
-                        </p>
+                        <p className="text-4xl lg:text-3xl font-bold mb-6 leading-snug text-white">
+  Powering Industries, <span className="text-green-500">Preserving Nature</span>
+</p>
+<p className="text-xl lg:text-2xl mb-8 max-w-3xl leading-relaxed text-gray-200">
+  Leading the sustainable energy revolution with premium bio fuel solutions for a greener tomorrow
+</p>
+<div className="flex flex-wrap gap-4 mb-10 text-white text-base lg:text-lg">
+  <div className="flex items-center gap-2">
+    <Building2 className="w-5 h-5 text-green-400" /> Industrial Solutions
+  </div>
+  <div className="flex items-center gap-2">
+    <Leaf className="w-5 h-5 text-green-400" /> Eco-Friendly
+  </div>
+  <div className="flex items-center gap-2">
+    <Globe className="w-5 h-5 text-green-400" /> Global Reach
+  </div>
+</div>
+
                         <Button
                           size="lg"
                           className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black text-lg px-10 py-6 transition-all duration-300"
@@ -213,7 +228,7 @@ export function HeroSlider() {
                       <div className="text-white">
                         <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
                           {slide.title.split(' ').slice(0, -1).join(' ')}{' '}
-                          <span className="text-blue-400">
+                          <span className="text-green-500">
                             {slide.title.split(' ').slice(-1)}
                           </span>
                         </h1>
@@ -221,7 +236,7 @@ export function HeroSlider() {
                           {slide.subtitle}
                         </h2>
                         {slide.company && (
-                          <p className="text-lg lg:text-xl mb-8 text-gray-400 font-light">
+                          <p className="text-lg lg:text-xl mb-8 text-gray-500 font-light">
                             {slide.company}
                           </p>
                         )}
@@ -250,7 +265,7 @@ export function HeroSlider() {
         {/* Progress Bar - Left side */}
         <div className="w-32 h-1 bg-white/20 rounded-full overflow-hidden">
           <div 
-            className="h-full bg-blue-500 transition-all duration-75 ease-linear"
+            className="h-full bg-green-500 transition-all duration-75 ease-linear"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -296,7 +311,7 @@ export function HeroSlider() {
             onClick={() => setCurrentSlide(index)}
             className={`w-3 h-3 rounded-full transition-all duration-300 ${
               index === currentSlide 
-                ? "bg-blue-500 scale-125" 
+                ? "bg-green-500 scale-125" 
                 : "bg-white/40 hover:bg-white/70"
             }`}
           />
