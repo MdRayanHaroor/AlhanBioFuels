@@ -10,10 +10,10 @@ const slides = [
   {
     id: 0,
     title: "ALHAN BIO FUELS",
-    subtitle: "Powering Industries, Preserving Nature",
-    description: "Leading the sustainable energy revolution with premium bio fuel solutions for a greener tomorrow",
+    subtitle: "India's Leading Bio Fuel Solutions Provider",
+    description: "Powering Industries with Sustainable Energy Solutions",
     image: "/images/sliders/welcome-slide.jpeg",
-    cta: "Explore Our Products",
+    cta: "Know More",
     icon: Sparkles,
     category: "Welcome",
     isWelcome: true,
@@ -21,51 +21,56 @@ const slides = [
   {
     id: 1,
     title: "Premium Biomass Briquettes",
-    subtitle: "Sustainable Energy for Industrial Applications",
-    description: "High-quality biomass briquettes in various sizes (6mm, 8mm, 70mm, 90mm) for all your energy needs",
+    subtitle: "India's Largest Biomass Briquette Manufacturing Company",
+    description: "High-quality biomass briquettes in various sizes for industrial applications",
     image: "/images/products/biomass-briquettes-90mm.jpg",
-    cta: "Explore Briquettes",
+    cta: "Know More",
     icon: Leaf,
+    company: "Alhan Bio Fuels Ltd",
     category: "Biomass Briquettes",
   },
   {
     id: 2,
     title: "Coconut Shell Charcoal",
-    subtitle: "Premium BBQ and Grilling Solutions",
-    description: "Long-burning, smokeless coconut shell charcoal briquettes in pillow and hexagonal shapes",
+    subtitle: "Leading Coconut Charcoal Manufacturing Company",
+    description: "Premium BBQ and grilling solutions with long-burning, smokeless charcoal",
     image: "/images/sliders/coconut-charcoal-slider.jpeg",
-    cta: "View Charcoal Products",
+    cta: "Know More",
     icon: Zap,
+    company: "Alhan Bio Fuels Ltd",
     category: "Charcoal Briquettes",
   },
   {
     id: 3,
     title: "Quality Cocopeat Products",
-    subtitle: "Premium Growing Medium Solutions",
-    description: "High-quality cocopeat blocks in premium, high EC, and low EC variants for all growing needs",
+    subtitle: "Premium Growing Medium Solutions Provider",
+    description: "High-quality cocopeat blocks for all agricultural and horticultural needs",
     image: "/images/sliders/cocopeat-slider.jpeg",
-    cta: "Discover Cocopeat",
+    cta: "Know More",
     icon: Shield,
+    company: "Alhan Bio Fuels Ltd",
     category: "Cocopeat Products",
   },
   {
     id: 4,
     title: "Premium Coal & Coke Products",
-    subtitle: "High-Quality Industrial Fuel Solutions",
-    description: "Superior coal and coke products for industrial applications with consistent quality and performance",
+    subtitle: "High-Quality Industrial Fuel Solutions Company",
+    description: "Superior coal and coke products for industrial applications worldwide",
     image: "/images/products/mine-coal-2.jpeg",
-    cta: "Explore Coal Products",
+    cta: "Know More",
     icon: Zap,
+    company: "Alhan Bio Fuels Ltd",
     category: "Coal Products",
   },
   {
     id: 5,
     title: "Global Logistics Services",
-    subtitle: "Reliable Worldwide Shipping Solutions",
-    description: "Efficient logistics and shipping services to deliver our products anywhere in the world",
+    subtitle: "Worldwide Shipping and Distribution Network",
+    description: "Reliable logistics solutions delivering sustainable energy products globally",
     image: "/images/sliders/logistics-1.jpeg",
-    cta: "Learn About Logistics",
+    cta: "Know More",
     icon: Globe,
+    company: "Alhan Bio Fuels Ltd",
     category: "Logistics",
   },
 ]
@@ -73,23 +78,33 @@ const slides = [
 export function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
+  const [progress, setProgress] = useState(0)
   const router = useRouter()
 
   useEffect(() => {
-    if (isPaused) return // Don't auto-advance when paused
+    if (isPaused) return
 
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length)
-    }, 6000) // Increased to 6 seconds for welcome slide
-    return () => clearInterval(timer)
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          setCurrentSlide((current) => (current + 1) % slides.length)
+          return 0
+        }
+        return prev + (100 / 360) // 360 frames over 6 seconds (60fps * 6)
+      })
+    }, 1000 / 60) // 60 FPS
+
+    return () => clearInterval(interval)
   }, [isPaused])
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length)
+    setProgress(0)
   }
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
+    setProgress(0)
   }
 
   const handleCtaClick = (category: string, isWelcome: boolean) => {
@@ -101,7 +116,7 @@ export function HeroSlider() {
     const element = document.getElementById(category?.toLowerCase().replace(/\s+/g, "-"))
     if (element) {
       const elementPosition = element.offsetTop
-      const offsetPosition = elementPosition - 100 // 100px offset from top
+      const offsetPosition = elementPosition - 100
 
       window.scrollTo({
         top: offsetPosition,
@@ -112,6 +127,11 @@ export function HeroSlider() {
     }
   }
 
+  const handleThumbnailClick = (slideIndex: number) => {
+    setCurrentSlide(slideIndex)
+    setProgress(0)
+  }
+
   return (
     <div
       className="relative h-[600px] overflow-hidden"
@@ -119,105 +139,105 @@ export function HeroSlider() {
       onMouseLeave={() => setIsPaused(false)}
     >
       {slides.map((slide, index) => {
-        const Icon = slide.icon
         return (
           <div
             key={slide.id}
-            className={`absolute inset-0 transition-transform duration-700 ease-in-out ${
+            className={`absolute inset-0 transition-transform duration-1000 ease-in-out ${
               index === currentSlide ? "translate-x-0" : index < currentSlide ? "-translate-x-full" : "translate-x-full"
             }`}
           >
             <div className="relative h-full">
-              {slide.isWelcome ? (
-                <div className="absolute inset-0 bg-gradient-to-br from-green-900 via-green-800 to-emerald-900">
-                  <div className="absolute inset-0 bg-black bg-opacity-20" />
-                  <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-20 left-20 w-32 h-32 bg-green-400 rounded-full opacity-10 animate-pulse"></div>
-                    <div className="absolute bottom-32 right-32 w-24 h-24 bg-emerald-300 rounded-full opacity-15 animate-bounce"></div>
-                    <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-green-300 rounded-full opacity-20 animate-ping"></div>
-                  </div>
-                </div>
-              ) : (
-                <>
-                  <Image
-                    src={slide.image || "/placeholder.svg"}
-                    alt={slide.title}
-                    fill
-                    className="object-cover"
-                    priority={index === 0}
-                  />
-                  <div className="absolute inset-0 bg-black bg-opacity-40" />
-                </>
-              )}
-
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center text-white max-w-5xl px-4 mt-[-50px]">
-                  {slide.isWelcome ? (
-                    <div>
-                      <div className="flex justify-center mb-4">
-                        <div className="relative">
-                          <Image
-                            src="/images/logo/alhan-bio-fuels-logo-white.png"
-                            alt="Alhan Bio Fuels Logo"
-                            width={400}
-                            height={160}
-                            className="drop-shadow-2xl"
-                          />
-                        </div>
-                      </div>
-                      <div className="mb-4">
-                        <div className="relative">
-                          <h2 className="text-3xl md:text-4xl font-semibold mb-6 text-green-200 tracking-wide">
-                            {slide.subtitle}
-                          </h2>
-                          <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-gradient-to-r from-green-400 to-emerald-400 rounded-full"></div>
-                        </div>
-                      </div>
-                      <p className="text-xl md:text-2xl mb-6 max-w-4xl mx-auto text-green-50 leading-relaxed">
-                        {slide.description}
-                      </p>
-                      <div className="flex justify-center space-x-8 mb-6">
-                        <div className="flex items-center space-x-2">
-                          <Building2 className="h-6 w-6 text-green-300" />
-                          <span className="text-green-100">Industrial Solutions</span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Leaf className="h-6 w-6 text-green-300" />
-                          <span className="text-green-100">Eco-Friendly</span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Globe className="h-6 w-6 text-green-300" />
-                          <span className="text-green-100">Global Reach</span>
-                        </div>
-                      </div>
-                      <Button
-                        size="lg"
-                        className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white text-xl px-12 py-4 rounded-full shadow-2xl transform hover:scale-105 transition-all duration-300"
-                        onClick={() => handleCtaClick(slide.category, slide.isWelcome)}
-                      >
-                        <Sparkles className="mr-2 h-5 w-5" />
-                        {slide.cta}
-                      </Button>
+              {/* Background Image */}
+              <Image
+                src={slide.image || "/placeholder.svg"}
+                alt={slide.title}
+                fill
+                className="object-cover"
+                priority={index === 0}
+              />
+              
+              {/* Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
+              
+              {/* Thumbnail Grid - Bottom Right Horizontal */}
+              <div className="absolute bottom-24 right-8 hidden lg:flex space-x-3">
+                {Array.from({ length: 3 }, (_, i) => {
+                  const nextSlideIndex = (currentSlide + i + 1) % slides.length;
+                  const nextSlide = slides[nextSlideIndex];
+                  return (
+                    <div
+                      key={`${nextSlide.id}-${currentSlide}`}
+                      className="w-32 h-20 relative overflow-hidden cursor-pointer transition-all duration-500 opacity-80 hover:opacity-100 hover:scale-105 border-2 border-white/20 rounded-lg"
+                      onClick={() => handleThumbnailClick(nextSlideIndex)}
+                    >
+                      <Image
+                        src={nextSlide.image || "/placeholder.svg"}
+                        alt={nextSlide.title}
+                        fill
+                        className="object-cover rounded-md"
+                      />
+                      <div className="absolute inset-0 bg-black/20 rounded-md" />
                     </div>
-                  ) : (
-                    <>
-                      <div className="flex justify-center mb-4">
-                        <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center">
-                          <Icon className="h-8 w-8" />
-                        </div>
+                  );
+                })}
+              </div>
+
+              {/* Content */}
+              <div className="absolute inset-0 flex items-center">
+                <div className="max-w-7xl mx-auto px-8 lg:px-16">
+                  <div className="max-w-4xl">
+                    {slide.isWelcome ? (
+                      <div className="text-white">
+                        <h1 className="text-6xl lg:text-8xl font-bold mb-6 leading-tight">
+                          {slide.title.split(' ').map((word, i) => (
+                            <span key={i} className={i === slide.title.split(' ').length - 1 ? 'text-green-400' : ''}>
+                              {word}{' '}
+                            </span>
+                          ))}
+                        </h1>
+                        <h2 className="text-2xl lg:text-4xl font-light mb-8 text-gray-200">
+                          {slide.subtitle}
+                        </h2>
+                        <p className="text-xl lg:text-2xl mb-10 max-w-3xl leading-relaxed text-gray-300">
+                          {slide.description}
+                        </p>
+                        <Button
+                          size="lg"
+                          className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black text-lg px-10 py-6 transition-all duration-300"
+                          onClick={() => handleCtaClick(slide.category, slide.isWelcome)}
+                        >
+                          {slide.cta}
+                        </Button>
                       </div>
-                      <h1 className="text-5xl md:text-7xl font-bold mb-4">{slide.title}</h1>
-                      <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-green-300">{slide.subtitle}</h2>
-                      <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">{slide.description}</p>
-                      <Button
-                        size="lg"
-                        className="bg-green-600 hover:bg-green-700 text-lg px-8 py-3"
-                        onClick={() => handleCtaClick(slide.category, slide.isWelcome)}
-                      >
-                        {slide.cta}
-                      </Button>
-                    </>
-                  )}
+                    ) : (
+                      <div className="text-white">
+                        <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                          {slide.title.split(' ').slice(0, -1).join(' ')}{' '}
+                          <span className="text-blue-400">
+                            {slide.title.split(' ').slice(-1)}
+                          </span>
+                        </h1>
+                        <h2 className="text-xl lg:text-3xl font-light mb-6 text-gray-200 max-w-3xl">
+                          {slide.subtitle}
+                        </h2>
+                        {slide.company && (
+                          <p className="text-lg lg:text-xl mb-8 text-gray-400 font-light">
+                            {slide.company}
+                          </p>
+                        )}
+                        <p className="text-lg lg:text-xl mb-10 max-w-2xl leading-relaxed text-gray-300">
+                          {slide.description}
+                        </p>
+                        <Button
+                          size="lg"
+                          className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black text-lg px-10 py-6 transition-all duration-300"
+                          onClick={() => handleCtaClick(slide.category, slide.isWelcome)}
+                        >
+                          {slide.cta}
+                        </Button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -225,26 +245,43 @@ export function HeroSlider() {
         )
       })}
 
-      <button
-        onClick={prevSlide}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full transition-all backdrop-blur-sm"
-      >
-        <ChevronLeft className="h-6 w-6" />
-      </button>
-      <button
-        onClick={nextSlide}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full transition-all backdrop-blur-sm"
-      >
-        <ChevronRight className="h-6 w-6" />
-      </button>
+      {/* Progress Bar and Navigation Arrows - Bottom Right */}
+      <div className="absolute bottom-8 flex items-center space-x-4" style={{ right: '6rem' }}>
+        {/* Progress Bar - Left side */}
+        <div className="w-32 h-1 bg-white/20 rounded-full overflow-hidden">
+          <div 
+            className="h-full bg-blue-500 transition-all duration-75 ease-linear"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+        
+        {/* Navigation Arrows - Right side */}
+        <div className="flex space-x-2">
+          <button
+            onClick={prevSlide}
+            className="bg-black/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            onClick={nextSlide}
+            className="bg-black/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
 
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-3">
+      {/* Slide Indicators */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3">
         {slides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
             className={`w-3 h-3 rounded-full transition-all duration-300 ${
-              index === currentSlide ? "bg-white scale-125" : "bg-white bg-opacity-50 hover:bg-opacity-75"
+              index === currentSlide 
+                ? "bg-blue-500 scale-125" 
+                : "bg-white/40 hover:bg-white/70"
             }`}
           />
         ))}
