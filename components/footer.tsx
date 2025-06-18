@@ -58,10 +58,10 @@ export function Footer() {
               </a>
               <span>Landline: +91 4341 202 600</span>
               <a href="mailto:alhanbiofuels@gmail.com" className="hover:text-green-400 block">
-                alhanbiofuels@gmail.com
+                Email: alhanbiofuels@gmail.com
               </a>
-              <a href="mailto:alhanbiofuels@gmail.com" className="hover:text-green-400 block">
-                alhanbiofuels.finance@gmail.com
+              <a href="mailto:alhanbiofuels.finance@gmail.com" className="hover:text-green-400 block">
+                Email: alhanbiofuels.finance@gmail.com
               </a>
               <a href="https://wa.me/919445993338" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 block">
                 WhatsApp: +91 94459 93338
@@ -77,7 +77,7 @@ export function Footer() {
                 className="hover:text-green-400 block leading-snug"
               >
                 No.110, 4th Cross Road, SIPCOT Industrial Park,<br />
-                Parandapalli, Pochampalli,<br />
+                Parandampalli, Pochampalli,<br />
                 Krishnagiri District, Tamil Nadu,<br />
                 635 206, India
               </a>

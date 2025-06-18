@@ -177,7 +177,7 @@ export default function ContactPage() {
                   <p className="text-gray-600">
                     No.110, 4th Cross Road, Pochampalli SIPCOT,
                     <br />
-                    Parandapalli, Pochampalli Taluk,
+                    Parandampalli, Pochampalli Taluk,
                     <br />
                     Krishnagiri District, Tamil Nadu,
                     <br />
