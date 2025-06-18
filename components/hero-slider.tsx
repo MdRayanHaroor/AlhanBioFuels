@@ -12,7 +12,7 @@ const slides = [
     title: "ALHAN BIO FUELS",
     subtitle: "India's Leading Bio Fuel Solutions Provider",
     description: "Powering Industries with Sustainable Energy Solutions",
-    image: "/images/sliders/welcome-slide-new.jpeg",
+    image: "/images/sliders/welcome-slide-new-1.jpeg",
     cta: "Know More",
     icon: Sparkles,
     category: "Welcome",
@@ -134,7 +134,7 @@ export function HeroSlider() {
 
   return (
     <div
-      className="relative h-[600px] overflow-hidden"
+      className="relative h-[600px] overflow-hidden pt-[80px] lg:pt-[96px]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -152,7 +152,7 @@ export function HeroSlider() {
                 src={slide.image || "/placeholder.svg"}
                 alt={slide.title}
                 fill
-                className="object-cover"
+                className="object-cover object-top object-left"
                 priority={index === 0}
               />
               
@@ -188,7 +188,7 @@ export function HeroSlider() {
                   <div className="max-w-4xl">
                     {slide.isWelcome ? (
                       <div className="text-white">
-                        <h1 className="text-6xl lg:text-6xl font-bold mb-6 leading-tight">
+                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 leading-tight">
                           {slide.title.split(' ').map((word, i) => (
                             <span key={i} className={i === slide.title.split(' ').length - 1 ? 'text-green-500' : ''}>
                               {word}{' '}
@@ -198,13 +198,14 @@ export function HeroSlider() {
                         <h2 className="text-2xl lg:text-2xl font-light mb-8 text-gray-200">
                           {slide.subtitle}
                         </h2>
-                        <p className="text-4xl lg:text-3xl font-bold mb-6 leading-snug text-white">
+                        <p className="text-xl sm:text-2xl lg:text-3xl font-bold mb-4 sm:mb-6 leading-snug text-white">
   Powering Industries, <span className="text-green-500">Preserving Nature</span>
 </p>
-<p className="text-xl lg:text-2xl mb-8 max-w-3xl leading-relaxed text-gray-200">
+<p className="text-base sm:text-lg md:text-xl lg:text-2xl mb-6 sm:mb-8 max-w-xl sm:max-w-2xl leading-relaxed text-gray-200">
   Leading the sustainable energy revolution with premium bio fuel solutions for a greener tomorrow
 </p>
-<div className="flex flex-wrap gap-4 mb-10 text-white text-base lg:text-lg">
+
+<div className="flex flex-col sm:flex-row flex-wrap gap-4 mb-6 sm:mb-10 text-white text-sm sm:text-base lg:text-lg">
   <div className="flex items-center gap-2">
     <Building2 className="w-5 h-5 text-green-400" /> Industrial Solutions
   </div>
