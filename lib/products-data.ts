@@ -744,7 +744,7 @@ export const products = [
     "/images/products/Bio-Char-1.jpeg",
     "/images/products/Bio-Char-2.jpeg",
   ],
-}
+},
 
   {
     id: "starter-cube",
