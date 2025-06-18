@@ -700,6 +700,53 @@ export const products = [
     images: ["/images/products/activated-carbon-1.jpeg", "/images/products/activated-carbon-2.jpeg", "/images/products/activated-carbon-3.jpeg", "/images/products/activated-carbon-4.jpeg",],
   },
   {
+  id: "bio-charcoal",
+  name: "Bio Charcoal (Biochar)",
+  category: "Carbon Products",
+  shortDescription: "Organic soil amendment for boosting fertility, moisture retention, and carbon sequestration.",
+  detailedDescription:
+    "Bio Charcoal, also known as Biochar, is a carbon-rich organic amendment made from biomass waste (like coconut shells or wood chips) pyrolyzed at high temperatures in the absence of oxygen. It improves soil fertility, retains moisture, enhances microbial life, and sequesters carbon for over a century. Ideal for sustainable agriculture, horticulture, and degraded land restoration.",
+  image: "/images/products/Bio-Char-1.jpeg",
+  brochure: "/brochures/bio-charcoal.pdf",
+  unit: "Bags/Tons",
+  minOrder: "5 Tons",
+  specifications: [
+    { name: "Material", value: "Biomass Waste (e.g. Coconut Shell)" },
+    { name: "Fixed Carbon", value: "60–80%" },
+    { name: "Moisture Content", value: "< 10%" },
+    { name: "pH Level", value: "7–9" },
+    { name: "Ash Content", value: "3–8%" },
+    { name: "Bulk Density", value: "300–500 kg/m³" },
+    { name: "Particle Size", value: "1–10 mm / Powder" },
+    { name: "Structure", value: "Porous Carbon Matrix" },
+  ],
+  applications: [
+    "Agricultural Farms (Organic & Conventional)",
+    "Soil Reclamation Projects",
+    "Home & Urban Gardens",
+    "Horticulture & Floriculture",
+    "Compost & Vermicompost Mixes",
+    "Greenhouse Soil Substrate",
+    "Dry/Arid Lands for Water Retention",
+    "Carbon Farming Initiatives"
+  ],
+  benefits: [
+    "Increases soil organic carbon",
+    "Improves water-holding capacity",
+    "Boosts microbial activity",
+    "Enhances nutrient retention",
+    "Reduces soil acidity",
+    "Prevents nutrient leaching",
+    "Locks atmospheric carbon for 100+ years",
+    "Reduces greenhouse gas emissions from soil"
+  ],
+  images: [
+    "/images/products/Bio-Char-1.jpeg",
+    "/images/products/Bio-Char-2.jpeg",
+  ],
+}
+
+  {
     id: "starter-cube",
     name: "Starter Cube",
     category: "Others",
