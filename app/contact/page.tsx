@@ -175,7 +175,7 @@ export default function ContactPage() {
                 <div className="space-y-2">
                   <p className="font-semibold text-gray-800">Production Facility</p>
                   <p className="text-gray-600">
-                    No.110, 4th Cross Road, Pochampalli SIPCOT,
+                    No.110, 4th Cross Road, SIPCOT Industrial Park,
                     <br />
                     Parandampalli, Pochampalli Taluk,
                     <br />
@@ -188,7 +188,7 @@ export default function ContactPage() {
                     variant="outline"
                     onClick={() =>
                       window.open(
-                        "https://maps.google.com/?q=No.110, Pochampalli SIPCOT, Parandapalli, Pochampalli Taluk, Krishnagiri District, Tamil Nadu, 635 206, India",
+                        "https://maps.google.com/?q=No.110, 4th Cross Road, SIPCOT Industrial Park, Parandampalli, Pochampalli Taluk, Krishnagiri District, Tamil Nadu, 635 206, India",
                         "_blank",
                       )
                     }
@@ -316,9 +316,9 @@ export default function ContactPage() {
                   <div className="mt-4 text-sm text-gray-600">
                     <p className="font-semibold mb-2">Manufacturing Unit Address:</p>
                     <p>
-                      No.110, 4th Cross Road, Pochampalli SIPCOT,
+                      No.110, 4th Cross Road, SIPCOT Industrial Park,
                       <br />
-                      Parandapalli, Pochampalli Taluk,
+                      Parandampalli, Pochampalli Taluk,
                       <br />
                       Krishnagiri District, Tamil Nadu,
                       <br />
