@@ -7,7 +7,7 @@ export const products = [
     detailedDescription:
       "Our 90mm biomass briquettes are manufactured from agricultural waste and forestry residues using high-pressure compression technology. These large-diameter briquettes are ideal for industrial boilers, power plants, and large-scale heating applications. They offer consistent burning characteristics, high calorific value, and minimal ash content, making them an excellent eco-friendly alternative to fossil fuels.",
     image: "/images/products/biomass-briquettes-90mm.jpg",
-    brochure: "/brochures/biomass-briquettes-90mm.pdf",
+    brochure: "/brochures/70MM&90MM.pdf",
     unit: "Tons/Bags",
     minOrder: "20 tons",
     specifications: [
