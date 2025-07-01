@@ -69,7 +69,7 @@ export function Navbar() {
   return (
     <nav className="bg-white shadow-lg border-b-2 border-green-100 sticky top-0 z-50">
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center py-3">
+        <div className="flex justify-between items-center py-1.5">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3">
             <div className="relative h-16 w-40 flex-shrink-0 scale-[1.5]">
