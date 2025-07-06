@@ -36,7 +36,7 @@ export default function InvestorsPage() {
 
   const handleDownloadInvestorForm = () => {
     const link = document.createElement("a")
-    link.href = "/investor-form/investor-application.pdf"
+    link.href = "/investor-application.pdf"
     link.download = "Investor-Interest-Form.pdf"
     link.target = "_blank"
     document.body.appendChild(link)
