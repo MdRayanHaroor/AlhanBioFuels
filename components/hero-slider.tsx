@@ -134,7 +134,7 @@ export function HeroSlider() {
 
   return (
     <div
-      className="relative h-[600px] overflow-hidden pt-[80px] lg:pt-[96px]"
+      className="relative h-[630px] overflow-hidden pt-[80px] lg:pt-[96px]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >

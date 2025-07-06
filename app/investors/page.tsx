@@ -34,6 +34,16 @@ export default function InvestorsPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { toast } = useToast()
 
+  const handleDownloadInvestorForm = () => {
+    const link = document.createElement("a")
+    link.href = "/investor-form/investor-application.pdf"
+    link.download = "Investor-Interest-Form.pdf"
+    link.target = "_blank"
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+
   const financialHighlights = [
     {
       title: "Annual Revenue Growth",
@@ -171,8 +181,13 @@ export default function InvestorsPage() {
                     Investment Inquiry
                   </Button>
                 </Link>
-                <Button size="lg" variant="secondary" className="bg-white text-green-600 hover:bg-gray-100">
-                  Download Investor Deck
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  className="bg-white text-green-600 hover:bg-gray-100"
+                  onClick={handleDownloadInvestorForm}
+                >
+                  Download Investor Interest Form
                 </Button>
               </div>
             </div>
@@ -545,8 +560,13 @@ export default function InvestorsPage() {
                 Schedule Meeting
               </Button>
             </Link>
-            <Button size="lg" variant="outline" className="bg-white text-green-600 hover:bg-gray-100">
-              Download Investor Deck
+            <Button
+                  size="lg"
+                  variant="secondary"
+                  className="bg-white text-green-600 hover:bg-gray-100"
+                  onClick={handleDownloadInvestorForm}
+                >
+                  Download Investor Interest Form
             </Button>
           </div>
         </div>
