@@ -1,11 +1,12 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
 import { Info, X, MessageSquare, Phone, Mail, FileText } from "lucide-react"
 
 export function FloatingActionButton() {
   const [isOpen, setIsOpen] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   const toggleMenu = () => setIsOpen(!isOpen)
 
@@ -38,8 +39,31 @@ export function FloatingActionButton() {
     },
   ]
 
+  // 👇 Close menu on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false)
+      }
+    }
+
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+    }
+  }, [isOpen])
+
   return (
-    <div className="fixed bottom-6 right-6 z-50 hidden md:flex flex-col items-end space-y-3">
+    <div
+      ref={containerRef}
+      className="fixed bottom-6 right-6 z-50 hidden md:flex flex-col items-end space-y-3"
+    >
       {/* Action Buttons */}
       {isOpen && (
         <div className="flex flex-col items-end space-y-3 mb-2">
