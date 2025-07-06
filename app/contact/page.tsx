@@ -30,6 +30,7 @@ export default function ContactPage() {
         toast({
           title: "Message Sent Successfully!",
           description: "We'll get back to you within 24 hours.",
+          duration: 5000,
         })
         // Reset form
         const form = e.target as HTMLFormElement
@@ -235,9 +236,18 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <Label htmlFor="phone">Phone Number *</Label>
-                    <Input id="phone" name="phone" type="tel" required className="mt-1" />
+                    <Label htmlFor="contactNumber">Contact Number *</Label>
+                    <Input
+                      id="contactNumber"
+                      name="contactNumber"
+                      type="tel"
+                      pattern="^(\+?\d{1,3}[\s-]?)?\d{10}$"
+                      required
+                      className="mt-1"
+                      placeholder="Enter 10-digit Indian mobile number"
+                    />
                   </div>
+
 
                   <div>
                     <Label htmlFor="company">Company Name</Label>

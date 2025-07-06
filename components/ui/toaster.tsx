@@ -5,7 +5,7 @@ import { X } from "lucide-react"
 import { useEffect, useState } from "react"
 
 export function Toaster() {
-  const { toasts } = useToast()
+  const { toasts, dismiss } = useToast()
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -19,9 +19,9 @@ export function Toaster() {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-80 data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full mt-4 ${
+          className={`group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all mt-4 ${
             toast.variant === "destructive"
-              ? "destructive border-destructive bg-destructive text-destructive-foreground"
+              ? "border-destructive bg-destructive text-destructive-foreground"
               : "border bg-background text-foreground"
           }`}
         >
@@ -29,7 +29,10 @@ export function Toaster() {
             {toast.title && <div className="text-sm font-semibold">{toast.title}</div>}
             {toast.description && <div className="text-sm opacity-90">{toast.description}</div>}
           </div>
-          <button className="absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none group-hover:opacity-100">
+          <button
+            onClick={() => dismiss(toast.id)} // ✅ This is what was missing
+            className="absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none group-hover:opacity-100"
+          >
             <X className="h-4 w-4" />
           </button>
         </div>

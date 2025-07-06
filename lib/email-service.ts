@@ -19,7 +19,7 @@ export async function sendEmailWithResend(emailData: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: process.env.SMTP_FROM || "noreply@alhanbiofuels.com",
+        from: `Alhan Bio Fuels <${process.env.SMTP_FROM}>`,
         to: emailData.to,
         subject: emailData.subject,
         html: emailData.html,
@@ -28,6 +28,8 @@ export async function sendEmailWithResend(emailData: {
     })
 
     if (!response.ok) {
+      const errorText = await response.text()
+      console.error("Resend response error:", errorText) // 👈 See real cause
       throw new Error(`Email API error: ${response.status}`)
     }
 

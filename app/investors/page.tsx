@@ -128,8 +128,12 @@ export default function InvestorsPage() {
     "International investor engagements",
   ]
 
-  async function handleInvestorRegistration(formData: FormData) {
+  const handleInvestorRegistration = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
     setIsSubmitting(true)
+
+    const form = e.currentTarget
+    const formData = new FormData(form)
 
     try {
       const result = await sendInvestorRegistration(formData)
@@ -140,9 +144,7 @@ export default function InvestorsPage() {
           description: "Thank you for your interest. We'll get back to you shortly.",
         })
         setIsRegistrationOpen(false)
-        // Reset form
-        const form = document.getElementById("investor-registration-form") as HTMLFormElement
-        form?.reset()
+        form.reset()
       } else {
         toast({
           title: "Registration Failed",
@@ -301,8 +303,10 @@ export default function InvestorsPage() {
                               name="aadhaarNumber"
                               required
                               className="mt-1"
-                              placeholder="XXXX-XXXX-XXXX"
-                              maxLength={14}
+                              placeholder="XXXX XXXX XXXX"
+                              pattern="\d{12}"
+                              maxLength={12}
+                              inputMode="numeric"
                             />
                           </div>
                           <div>
@@ -313,6 +317,7 @@ export default function InvestorsPage() {
                               required
                               className="mt-1"
                               placeholder="ABCDE1234F"
+                              pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}"
                               maxLength={10}
                               style={{ textTransform: "uppercase" }}
                             />
@@ -357,7 +362,8 @@ export default function InvestorsPage() {
                               type="tel"
                               required
                               className="mt-1"
-                              placeholder="+91 XXXXX XXXXX"
+                              placeholder="+91 9876543210"
+                              pattern="^(\+?\d{1,3}[\s-]?)?\d{10}$"
                             />
                           </div>
                           <div>
@@ -388,10 +394,29 @@ export default function InvestorsPage() {
                           </Button>
                           <Button
                             type="submit"
-                            className="flex-1 bg-blue-600 hover:bg-blue-700"
+                            className="flex-1 bg-blue-600 hover:bg-blue-700 flex items-center justify-center gap-2"
                             disabled={isSubmitting}
                           >
-                            {isSubmitting ? "Submitting..." : "Register Interest"}
+                            {isSubmitting ? (
+                              <>
+                                <svg
+                                  className="animate-spin h-5 w-5 text-white"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  fill="none"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                  <path
+                                    className="opacity-75"
+                                    fill="currentColor"
+                                    d="M4 12a8 8 0 018-8v4l3-3-3-3v4a10 10 0 00-9 9h4z"
+                                  />
+                                </svg>
+                                Registering...
+                              </>
+                            ) : (
+                              "Register Interest"
+                            )}
                           </Button>
                         </div>
                       </form>
@@ -561,12 +586,12 @@ export default function InvestorsPage() {
               </Button>
             </Link>
             <Button
-                  size="lg"
-                  variant="secondary"
-                  className="bg-white text-green-600 hover:bg-gray-100"
-                  onClick={handleDownloadInvestorForm}
-                >
-                  Download Investor Interest Form
+              size="lg"
+              variant="secondary"
+              className="bg-white text-green-600 hover:bg-gray-100"
+              onClick={handleDownloadInvestorForm}
+            >
+              Download Investor Interest Form
             </Button>
           </div>
         </div>

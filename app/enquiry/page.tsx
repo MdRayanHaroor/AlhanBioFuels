@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -30,8 +30,39 @@ export default function EnquiryPage() {
     {} as Record<string, typeof products>,
   )
 
+  // Function to extract numeric value from minOrder (e.g., "20 tons" -> 20)
+  const getMinOrderValue = (minOrder: string): number => {
+    const match = minOrder.match(/^\d+(\.\d+)?/) // Extract number (including decimals)
+    return match ? parseFloat(match[0]) : 0
+  }
+
+  // Debugging: Log selected product changes
+  useEffect(() => {
+    console.log("Selected product ID:", selectedProduct)
+    const details = products.find((p) => p.id === selectedProduct)
+    console.log("Selected product details:", details)
+  }, [selectedProduct])
+
   async function handleSubmit(formData: FormData) {
     setIsSubmitting(true)
+
+    const productId = formData.get("productId") as string
+    const quantity = parseFloat(formData.get("quantity") as string)
+    const selectedProductDetails = products.find((p) => p.id === productId)
+
+    // Validate quantity against minOrder
+    if (selectedProductDetails) {
+      const minOrderValue = getMinOrderValue(selectedProductDetails.minOrder)
+      if (isNaN(quantity) || quantity < minOrderValue) {
+        toast({
+          title: "Invalid Quantity",
+          description: `The quantity must be at least ${selectedProductDetails.minOrder} for ${selectedProductDetails.name}.`,
+          variant: "destructive",
+        })
+        setIsSubmitting(false)
+        return
+      }
+    }
 
     try {
       const result = await sendGeneralEnquiry(formData)
@@ -103,28 +134,36 @@ export default function EnquiryPage() {
                   </h3>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <Label htmlFor="product">Select Product *</Label>
-                      <Select name="productId" value={selectedProduct} onValueChange={setSelectedProduct} required>
-                        <SelectTrigger className="mt-1">
-                          <SelectValue placeholder="Choose a product" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Object.entries(productsByCategory).map(([category, categoryProducts]) => (
-                            <div key={category}>
-                              <div className="px-2 py-1 text-sm font-semibold text-gray-500 bg-gray-100">
-                                {category}
-                              </div>
-                              {categoryProducts.map((product) => (
-                                <SelectItem key={product.id} value={product.id}>
-                                  {product.name}
-                                </SelectItem>
-                              ))}
-                            </div>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
+                  <div>
+  <Label htmlFor="product">Select Product *</Label>
+  <Select
+    name="productId"
+    value={selectedProduct}
+    onValueChange={setSelectedProduct} // Simplified
+    required
+  >
+    <SelectTrigger className="mt-1">
+      <SelectValue placeholder="Choose a product">
+        {selectedProduct 
+          ? `${products.find(p => p.id === selectedProduct)?.name} (${products.find(p => p.id === selectedProduct)?.category})`
+          : "Choose a product"
+        }
+      </SelectValue>
+    </SelectTrigger>
+    <SelectContent>
+      {Object.entries(productsByCategory).map(([category, categoryProducts]) => (
+        <div key={category}>
+          <div className="px-4 py-2 text-sm text-gray-500 font-medium">{category}</div>
+          {categoryProducts.map((product) => (
+            <SelectItem key={product.id} value={product.id}>
+              {product.name} ({product.category})
+            </SelectItem>
+          ))}
+        </div>
+      ))}
+    </SelectContent>
+  </Select>
+</div>
 
                     <div>
                       <Label htmlFor="quantity">Required Quantity *</Label>
@@ -137,6 +176,8 @@ export default function EnquiryPage() {
                         placeholder={
                           selectedProductDetails ? `Min: ${selectedProductDetails.minOrder}` : "Enter quantity"
                         }
+                        min={selectedProductDetails ? getMinOrderValue(selectedProductDetails.minOrder) : 0}
+                        step="0.1"
                       />
                     </div>
                   </div>
@@ -175,12 +216,18 @@ export default function EnquiryPage() {
 
                     <div>
                       <Label htmlFor="phone">Phone Number *</Label>
-                      <Input id="phone" name="phone" type="tel" required className="mt-1" />
+                      <Input id="phone" name="phone" type="tel" required className="mt-1" 
+                      placeholder="+91 9876543210"
+                      pattern="^(\+?\d{1,3}[\s-]?)?\d{10}$"
+                      />
                     </div>
 
                     <div>
                       <Label htmlFor="whatsapp">WhatsApp Number</Label>
-                      <Input id="whatsapp" name="whatsapp" type="tel" className="mt-1" />
+                      <Input id="whatsapp" name="whatsapp" type="tel" className="mt-1" 
+                      placeholder="+91 9876543210"
+                      pattern="^(\+?\d{1,3}[\s-]?)?\d{10}$"
+                      />
                     </div>
                   </div>
                 </div>
@@ -345,7 +392,7 @@ export default function EnquiryPage() {
             </a>
 
             <a
-              href="mailto:info@alhanbiofuels.com"
+              href="mailto:alhanbiofuels@gmail.com"
               className="flex flex-col items-center gap-3 p-6 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors"
             >
               <Mail className="h-12 w-12 text-purple-600" />
