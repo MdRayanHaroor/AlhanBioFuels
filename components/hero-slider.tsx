@@ -23,7 +23,7 @@ const slides = [
     title: "Premium Biomass Briquettes",
     subtitle: "India's Largest Biomass Briquette Manufacturing Company",
     description: "High-quality biomass briquettes in various sizes for industrial applications",
-    image: "/images/sliders/welcome-slide-new-3.jpg",
+    image: "/images/products/biomass-briquettes-90mm.jpg",
     cta: "Know More",
     icon: Leaf,
     company: "Alhan Bio Fuels",
@@ -150,9 +150,10 @@ export function HeroSlider() {
               {/* Background Image */}
               <Image
                 src={slide.image || "/placeholder.svg"}
-                alt={slide.title}
+                alt={nextSlide.title}
                 fill
-                className="object-cover object-top object-left"
+                className="object-cover w-full h-full"
+                sizes="100vw"
                 priority={index === 0}
               />
               
@@ -171,16 +172,18 @@ export function HeroSlider() {
                       onClick={() => handleThumbnailClick(nextSlideIndex)}
                     >
                       <Image
-                        src={nextSlide.image || "/placeholder.svg"}
+                        src={nextSlide.image || "/placeholder.svg"}  // ✅ CORRECT
                         alt={nextSlide.title}
                         fill
-                        className="object-cover rounded-md"
+                        sizes="100vw"
+                        className="object-cover w-full h-full"
                       />
                       <div className="absolute inset-0 bg-black/20 rounded-md" />
                     </div>
                   );
                 })}
               </div>
+
 
               {/* Content */}
               <div className="absolute inset-0 flex items-center">
