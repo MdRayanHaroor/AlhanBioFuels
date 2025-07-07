@@ -69,7 +69,8 @@ export async function sendGeneralEnquiry(formData: FormData) {
 
     // 1. Send email to admin
     const result = await sendEmailWithResend({
-      to: process.env.ENQUIRY_EMAIL || "mohammedrayan977@gmail.com",
+      //to: process.env.ENQUIRY_EMAIL || "mohammedrayan977@gmail.com",
+      to: "mohammedrayan977@gmail.com",
       subject: "New Product Enquiry Received",
       html: htmlToAdmin,
       replyTo: "noreply@alhanbiofuels.com",

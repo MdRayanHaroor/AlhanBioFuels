@@ -27,7 +27,7 @@ export default function EnquiryPage() {
       acc[product.category].push(product)
       return acc
     },
-    {} as Record<string, typeof products>,
+    {} as Record<string, typeof products>
   )
 
   // Function to extract numeric value from minOrder (e.g., "20 tons" -> 20)
@@ -74,8 +74,10 @@ export default function EnquiryPage() {
         })
         // Reset form
         const form = document.getElementById("general-enquiry-form") as HTMLFormElement
-        form?.reset()
-        setSelectedProduct("")
+        setSelectedProduct("") // reset the selected state first
+setTimeout(() => {
+  form?.reset()
+}, 0)
       } else {
         toast({
           title: "Error",
@@ -125,7 +127,11 @@ export default function EnquiryPage() {
               </p>
             </CardHeader>
             <CardContent className="p-8">
-              <form id="general-enquiry-form" action={handleSubmit} className="space-y-8">
+            <form id="general-enquiry-form" onSubmit={(e) => {
+  e.preventDefault();
+  handleSubmit(new FormData(e.currentTarget));
+}} className="space-y-8">
+
                 {/* Product Selection */}
                 <div className="bg-green-50 p-6 rounded-lg border border-green-200">
                   <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
@@ -135,34 +141,24 @@ export default function EnquiryPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-  <Label htmlFor="product">Select Product *</Label>
-  <Select
-    name="productId"
-    value={selectedProduct}
-    onValueChange={setSelectedProduct} // Simplified
-    required
-  >
-    <SelectTrigger className="mt-1">
-      <SelectValue placeholder="Choose a product">
-        {selectedProduct 
-          ? `${products.find(p => p.id === selectedProduct)?.name} (${products.find(p => p.id === selectedProduct)?.category})`
-          : "Choose a product"
-        }
-      </SelectValue>
-    </SelectTrigger>
-    <SelectContent>
-      {Object.entries(productsByCategory).map(([category, categoryProducts]) => (
-        <div key={category}>
-          <div className="px-4 py-2 text-sm text-gray-500 font-medium">{category}</div>
-          {categoryProducts.map((product) => (
-            <SelectItem key={product.id} value={product.id}>
-              {product.name} ({product.category})
-            </SelectItem>
-          ))}
-        </div>
-      ))}
-    </SelectContent>
-  </Select>
+                  <Label htmlFor="product">Select Product *</Label>
+                  <Label htmlFor="product">Select Product *</Label>
+<select
+  id="product"
+  name="productId"
+  required
+  value={selectedProduct}
+  onChange={(e) => setSelectedProduct(e.target.value)}
+  className="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+>
+  <option value="">Choose a product</option>
+  {products.map((product) => (
+    <option key={product.id} value={product.id}>
+      {product.name} ({product.category})
+    </option>
+  ))}
+</select>
+
 </div>
 
                     <div>
