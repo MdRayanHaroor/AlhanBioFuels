@@ -30,7 +30,7 @@ export default function ContactPage() {
         toast({
           title: "Message Sent Successfully!",
           description: "We'll get back to you within 24 hours.",
-          duration: 5000,
+          duration: 1000,
         })
         // Reset form
         const form = e.target as HTMLFormElement
