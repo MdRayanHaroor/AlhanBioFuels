@@ -109,8 +109,20 @@ export function Footer() {
         </div>
 
         <div className="border-t border-gray-700 mt-12 pt-6 text-center text-gray-300 text-sm">
-          &copy; 2025 Alhan Bio Fuels. All rights reserved.
-        </div>
+  &copy; 2025 Alhan Bio Fuels. All rights reserved. <br />
+  <span className="text-gray-400">
+    Developed by{" "}
+    <a
+      href=""
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-green-400 hover:underline"
+    >
+      Urooj Tech Solutions
+    </a>
+  </span>
+</div>
+
       </div>
     </footer>
   )
