@@ -1,13 +1,13 @@
 "use server"
 import { sendEmailWithResend } from "./email-service"
 
+// Send enquiry to admin and user
 export async function sendEnquiry(formData: FormData) {
   try {
     // Log the form data for now
     console.log("Enquiry form data:", Object.fromEntries(formData.entries()))
 
     // In a real implementation, you would send an email here
-    // For now, we'll just return success
     return { success: true }
   } catch (error) {
     console.error("Error sending enquiry:", error)
@@ -15,24 +15,25 @@ export async function sendEnquiry(formData: FormData) {
   }
 }
 
+// Send general enquiry email
 export async function sendGeneralEnquiry(formData: FormData) {
   try {
-    const data = Object.fromEntries(formData.entries());
-    console.log("General enquiry form data:", data);
+    const data = Object.fromEntries(formData.entries())
+    console.log("General enquiry form data:", data)
 
-    const product = data.productId || "N/A";
-    const quantity = data.quantity || "N/A";
-    const name = data.name || "N/A";
-    const email = data.email || "N/A";
-    const phone = data.phone || "N/A";
-    const whatsapp = data.whatsapp || "N/A";
-    const company = data.company || "N/A";
-    const industry = data.industry || "N/A";
-    const location = data.location || "N/A";
-    const urgency = data.urgency || "N/A";
-    const budget = data.budget || "N/A";
-    const frequency = data.frequency || "N/A";
-    const message = data.message || "N/A";
+    const product = data.productId || "N/A"
+    const quantity = data.quantity || "N/A"
+    const name = data.name || "N/A"
+    const email = data.email || "N/A"
+    const phone = data.phone || "N/A"
+    const whatsapp = data.whatsapp || "N/A"
+    const company = data.company || "N/A"
+    const industry = data.industry || "N/A"
+    const location = data.location || "N/A"
+    const urgency = data.urgency || "N/A"
+    const budget = data.budget || "N/A"
+    const frequency = data.frequency || "N/A"
+    const message = data.message || "N/A"
 
     const htmlToAdmin = `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #ccc;padding:20px;border-radius:8px;">
@@ -55,7 +56,7 @@ export async function sendGeneralEnquiry(formData: FormData) {
         <p><strong>Additional Message:</strong></p>
         <div style="background:#f9f9f9;padding:10px;border-radius:5px;">${message}</div>
       </div>
-    `;
+    `
 
     const htmlToUser = `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #ccc;padding:20px;border-radius:8px;">
@@ -65,39 +66,40 @@ export async function sendGeneralEnquiry(formData: FormData) {
         <br/>
         <p>Warm regards,<br/>Team Alhan Bio Fuels</p>
       </div>
-    `;
+    `
 
     // 1. Send email to admin
     const result = await sendEmailWithResend({
-      //to: process.env.ENQUIRY_EMAIL || "mohammedrayan977@gmail.com",
-      to: "mohammedrayan977@gmail.com",
+      from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
+      to: "alhanbiofuels@gmail.com",
       subject: "New Product Enquiry Received",
       html: htmlToAdmin,
       replyTo: "noreply@alhanbiofuels.com",
-    });
+    })
 
     // 2. Send confirmation to the user
     await sendEmailWithResend({
+      from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
       to: email.toString(),
       subject: "Thanks for Your Product Enquiry",
       html: htmlToUser,
       replyTo: "noreply@alhanbiofuels.com",
-    });
+    })
 
-    return result;
+    return result
   } catch (error) {
-    console.error("Error sending general enquiry:", error);
-    return { success: false, error: "Failed to send enquiry" };
+    console.error("Error sending general enquiry:", error)
+    return { success: false, error: "Failed to send enquiry" }
   }
 }
 
-
+// Send contact message form
 export async function sendContactMessage(formData: FormData) {
   try {
-    const data = Object.fromEntries(formData.entries());
-    console.log("Contact form data:", data);
+    const data = Object.fromEntries(formData.entries())
+    console.log("Contact form data:", data)
 
-    const { firstName, lastName, email, contactNumber, company, subject, message } = data;
+    const { firstName, lastName, email, contactNumber, company, subject, message } = data
 
     const htmlToAdmin = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #ccc; padding: 20px; border-radius: 8px;">
@@ -110,7 +112,7 @@ export async function sendContactMessage(formData: FormData) {
         <p><strong>Message:</strong></p>
         <div style="background: #f9f9f9; padding: 10px; border-radius: 5px;">${message}</div>
       </div>
-    `;
+    `
 
     const htmlToUser = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #ccc; padding: 20px; border-radius: 8px;">
@@ -120,58 +122,58 @@ export async function sendContactMessage(formData: FormData) {
         <br />
         <p>Warm regards,<br/>Team Alhan Bio Fuels</p>
       </div>
-    `;
+    `
 
     // 1. Send email to admin
     const result = await sendEmailWithResend({
-      to: "mohammedrayan977@gmail.com",
+      from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
+      to: "alhanbiofuels@gmail.com",
       subject: `Website Contact from ${firstName} ${lastName}`,
       html: htmlToAdmin,
       replyTo: "noreply@alhanbiofuels.com",
-    });
+    })
 
     // 2. Confirmation email to user
     await sendEmailWithResend({
+      from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
       to: email.toString(),
       subject: "Thanks for Contacting Alhan Bio Fuels",
       html: htmlToUser,
       replyTo: "noreply@alhanbiofuels.com",
-    });
+    })
 
-    return result;
+    return result
   } catch (error) {
-    console.error("Error sending contact message:", error);
-    return { success: false, error: "Failed to send message" };
+    console.error("Error sending contact message:", error)
+    return { success: false, error: "Failed to send message" }
   }
 }
 
-
-
+// Send investor registration email
 export async function sendInvestorRegistration(formData: FormData) {
   try {
     const data = Object.fromEntries(formData.entries())
     console.log("Investor registration form data:", data)
 
     const html = `
-  <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #ccc;padding:20px;border-radius:8px;">
-    <h2 style="color:#047857;">💼 New Investor Registration</h2>
-    <p><strong>Name:</strong> ${data.investorName}</p>
-    <p><strong>Gender:</strong> ${data.gender}</p>
-    <p><strong>Aadhaar:</strong> ${data.aadhaarNumber}</p>
-    <p><strong>PAN:</strong> ${data.panNumber}</p>
-    <p><strong>Investment Interest:</strong> ${data.investmentInterest}</p>
-    <p><strong>Address:</strong> ${data.address}</p>
-    <p><strong>Contact:</strong> ${data.contactNumber}</p>
-    <p><strong>Email:</strong> ${data.emailId}</p>
-    <p><strong>Additional Info:</strong></p>
-    <div style="background:#f9f9f9;padding:10px;border-radius:5px;">${data.additionalInfo}</div>
-  </div>
-`
-
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #ccc;padding:20px;border-radius:8px;">
+        <h2 style="color:#047857;">💼 New Investor Registration</h2>
+        <p><strong>Name:</strong> ${data.investorName}</p>
+        <p><strong>Gender:</strong> ${data.gender}</p>
+        <p><strong>Aadhaar:</strong> ${data.aadhaarNumber}</p>
+        <p><strong>PAN:</strong> ${data.panNumber}</p>
+        <p><strong>Investment Interest:</strong> ${data.investmentInterest}</p>
+        <p><strong>Address:</strong> ${data.address}</p>
+        <p><strong>Contact:</strong> ${data.contactNumber}</p>
+        <p><strong>Email:</strong> ${data.emailId}</p>
+        <p><strong>Additional Info:</strong></p>
+        <div style="background:#f9f9f9;padding:10px;border-radius:5px;">${data.additionalInfo}</div>
+      </div>
+    `
 
     const result = await sendEmailWithResend({
-      //to: process.env.ENQUIRY_EMAIL || "mohammedrayan977@gmail.com",
-      to: "mohammedrayan977@gmail.com",
+      from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
+      to: "alhanbiofuels@gmail.com",
       subject: "New Investor Registration",
       html: html,
       replyTo: data.emailId?.toString(),
@@ -179,6 +181,7 @@ export async function sendInvestorRegistration(formData: FormData) {
 
     try {
       await sendEmailWithResend({
+                from: "Alhan Bio Fuels <noreply@alhanbiofuels.com>",
         to: data.emailId?.toString(),
         subject: "Thank You for Registering as an Investor",
         html: `
@@ -196,10 +199,10 @@ export async function sendInvestorRegistration(formData: FormData) {
       console.warn("Confirmation email failed:", confirmationError)
     }
 
-
     return result
   } catch (error) {
     console.error("Error processing investor registration:", error)
     return { success: false, error: "Registration processing failed" }
   }
 }
+
