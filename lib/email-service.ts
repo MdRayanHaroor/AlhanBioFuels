@@ -5,39 +5,54 @@
 // 3. Add RESEND_API_KEY to your environment variables
 
 export async function sendEmailWithResend(emailData: {
-  to: string
-  subject: string
-  html: string
-  replyTo?: string
+  from: string; // Add from to the expected parameters
+  to: string;
+  subject: string;
+  html: string;
+  replyTo?: string;
 }) {
   try {
-    // Using fetch to call Resend API directly
+    // Validate API key
+    if (!process.env.RESEND_API_KEY) {
+      throw new Error("RESEND_API_KEY is not set in environment variables");
+    }
+
+    // Validate from address
+    // if (!emailData.from.includes("@alhanbiofuels.com")) {
+    //   throw new Error("Invalid from address: must use verified alhanbiofuels.com domain");
+    // }
+
+    // Log the API request payload for debugging
+    const requestPayload = {
+      from: emailData.from,
+      to: emailData.to,
+      subject: emailData.subject,
+      html: emailData.html,
+      reply_to: emailData.replyTo,
+    };
+    console.log("Resend API request payload:", JSON.stringify(requestPayload, null, 2));
+
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        from: `Alhan Bio Fuels <${process.env.SMTP_FROM}>`,
-        to: emailData.to,
-        subject: emailData.subject,
-        html: emailData.html,
-        reply_to: emailData.replyTo,
-      }),
-    })
+      body: JSON.stringify(requestPayload),
+    });
 
     if (!response.ok) {
-      const errorText = await response.text()
-      console.error("Resend response error:", errorText) // 👈 See real cause
-      throw new Error(`Email API error: ${response.status}`)
+      const errorText = await response.text();
+      console.error("Resend response error:", errorText);
+      throw new Error(`Email API error: ${response.status} - ${errorText}`);
     }
 
-    const result = await response.json()
-    return { success: true, data: result }
+    const result = await response.json();
+    console.log("Resend API success response:", JSON.stringify(result, null, 2));
+    return { success: true, data: result };
   } catch (error) {
-    console.error("Email sending error:", error)
-    return { success: false, error: error instanceof Error ? error.message : "Unknown error" }
+    console.error("Email sending error:", error);
+    return { success: false, error: error instanceof Error ? error.message : "Unknown error" };
   }
 }
 
