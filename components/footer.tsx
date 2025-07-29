@@ -113,7 +113,7 @@ export function Footer() {
   <span className="text-gray-400">
     Developed by{" "}
     <a
-      href=""
+      href="https://urooj-tech-solutions-kyp6f22.public.builtwithrocket.new/"
       target="_blank"
       rel="noopener noreferrer"
       className="text-green-400 hover:underline"
