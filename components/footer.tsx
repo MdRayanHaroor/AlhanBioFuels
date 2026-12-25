@@ -9,15 +9,13 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-10 items-start">
           {/* Logo Section */}
           <div className="flex flex-col items-start md:col-span-1">
-            <div className="relative w-full h-36 md:h-48 mb-4">
-              <Image
-                src="/images/logo/alhan-bio-fuels-logo-white.png"
-                alt="Alhan Bio Fuels"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
+            <Image
+              src="/images/logo/alhan-bio-fuels-logo-white-trimmed.png"
+              alt="Alhan Bio Fuels"
+              width={900}
+              height={255}
+              className="mb-5 h-auto w-64 md:w-full lg:w-4/5"
+            />
             <p className="text-gray-300 text-sm leading-relaxed mb-3">
               Leading manufacturer and supplier of premium biomass briquettes, charcoal products, and sustainable fuel solutions.
             </p>
@@ -113,7 +111,7 @@ export function Footer() {
   <span className="text-gray-400">
     Developed by{" "}
     <a
-      href="https://wa.me/917829751480"
+      href="https://uroojtechsolutions.com"
       target="_blank"
       rel="noopener noreferrer"
       className="text-green-400 hover:underline"
