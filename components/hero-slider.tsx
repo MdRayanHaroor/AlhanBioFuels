@@ -2,259 +2,141 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, ChevronRight, Leaf, Zap, Shield, Globe, Building2, Sparkles } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
-import { useRouter } from "next/navigation"
+import Link from "next/link"
 
+const SLIDE_DURATION_MS = 6000
+
+// `highlight` is the part of the title shown in green.
+// `href` starting with "#" scrolls to that product category on the homepage.
 const slides = [
   {
-    id: 0,
-    title: "ALHAN BIO FUELS",
-    subtitle: "India's Leading Bio Fuel Solutions Provider",
-    description: "Powering Industries with Sustainable Energy Solutions",
+    title: "Powering Industries,",
+    highlight: "Preserving Nature",
+    description: "Biomass briquettes, charcoal, cocopeat and coal products for industry in India and worldwide.",
     image: "/images/sliders/welcome-slide.webp",
-    cta: "Know More",
-    icon: Sparkles,
-    category: "Welcome",
-    isWelcome: true,
+    cta: "View Products",
+    href: "/products",
   },
   {
-    id: 1,
-    title: "Premium Biomass Briquettes",
-    subtitle: "India's Largest Biomass Briquette Manufacturing Company",
-    description: "High-quality biomass briquettes in various sizes for industrial applications",
+    title: "Premium Biomass",
+    highlight: "Briquettes",
+    description: "High-quality biomass briquettes in various sizes for industrial applications.",
     image: "/images/products/biomass-briquettes-90mm.jpg",
-    cta: "Know More",
-    icon: Leaf,
-    company: "Alhan Bio Fuels",
-    category: "Biomass Briquettes",
+    cta: "View Briquettes",
+    href: "#biomass-briquettes",
   },
   {
-    id: 2,
-    title: "Coconut Shell Charcoal",
-    subtitle: "Leading Coconut Charcoal Manufacturing Company",
-    description: "Premium BBQ and grilling solutions with long-burning, smokeless charcoal",
+    title: "Coconut Shell",
+    highlight: "Charcoal",
+    description: "Premium BBQ and grilling solutions with long-burning, smokeless charcoal.",
     image: "/images/sliders/coconut-charcoal-slider.jpeg",
-    cta: "Know More",
-    icon: Zap,
-    company: "Alhan Bio Fuels",
-    category: "Charcoal Briquettes",
+    cta: "View Charcoal",
+    href: "#charcoal-briquettes",
   },
   {
-    id: 3,
-    title: "Quality Cocopeat Products",
-    subtitle: "Premium Growing Medium Solutions Provider",
-    description: "High-quality cocopeat blocks for all agricultural and horticultural needs",
-    image: "/images/sliders/cocopeat-slider.jpeg",
-    cta: "Know More",
-    icon: Shield,
-    company: "Alhan Bio Fuels",
-    category: "Cocopeat Products",
+    title: "Quality Cocopeat",
+    highlight: "Products",
+    description: "High-quality cocopeat blocks for all agricultural and horticultural needs.",
+    image: "/images/products/cocopeat-purpose-4.jpeg",
+    cta: "View Cocopeat",
+    href: "#cocopeat",
   },
   {
-    id: 4,
-    title: "Premium Coal & Coke Products",
-    subtitle: "High-Quality Industrial Fuel Solutions Company",
-    description: "Superior coal and coke products for industrial applications worldwide",
+    title: "Premium Coal & Coke",
+    highlight: "Products",
+    description: "Superior coal and coke products for industrial applications worldwide.",
     image: "/images/products/mine-coal-2.jpeg",
-    cta: "Know More",
-    icon: Zap,
-    company: "Alhan Bio Fuels",
-    category: "Coal Products",
+    cta: "View Coal Products",
+    href: "#coal-products",
   },
   {
-    id: 5,
-    title: "Global Logistics Services",
-    subtitle: "Worldwide Shipping and Distribution Network",
-    description: "Reliable logistics solutions delivering sustainable energy products globally",
+    title: "Global Logistics",
+    highlight: "Services",
+    description: "Reliable logistics solutions delivering sustainable energy products globally.",
     image: "/images/sliders/logistics-slide.webp",
-    cta: "Know More",
-    icon: Globe,
-    company: "Alhan Bio Fuels",
-    category: "Logistics",
+    cta: "View Export Products",
+    href: "/exports",
   },
 ]
+
+const secondaryButtonClass =
+  "h-12 border-white/70 bg-black/20 px-7 text-base text-white hover:bg-white hover:text-gray-900"
 
 export function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
-  const [progress, setProgress] = useState(0)
-  const router = useRouter()
 
   useEffect(() => {
     if (isPaused) return
 
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          setCurrentSlide((current) => (current + 1) % slides.length)
-          return 0
-        }
-        return prev + (100 / 360) // 360 frames over 6 seconds (60fps * 6)
-      })
-    }, 1000 / 60) // 60 FPS
+    const timer = setTimeout(() => {
+      setCurrentSlide((current) => (current + 1) % slides.length)
+    }, SLIDE_DURATION_MS)
 
-    return () => clearInterval(interval)
-  }, [isPaused])
+    return () => clearTimeout(timer)
+  }, [currentSlide, isPaused])
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length)
-    setProgress(0)
-  }
+  const goTo = (index: number) => setCurrentSlide((index + slides.length) % slides.length)
 
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
-    setProgress(0)
-  }
-
-  const handleCtaClick = (category: string, isWelcome: boolean) => {
-    if (isWelcome) {
-      router.push("/products")
-      return
-    }
-
-    const element = document.getElementById(category?.toLowerCase().replace(/\s+/g, "-"))
+  const scrollToCategory = (id: string) => {
+    const element = document.getElementById(id)
     if (element) {
-      const elementPosition = element.offsetTop
-      const offsetPosition = elementPosition - 100
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      })
-    } else {
-      console.log(`Element with id ${category} not found`)
+      window.scrollTo({ top: element.offsetTop - 100, behavior: "smooth" })
     }
-  }
-
-  const handleThumbnailClick = (slideIndex: number) => {
-    setCurrentSlide(slideIndex)
-    setProgress(0)
   }
 
   return (
-    <div
-      className="relative h-[630px] overflow-hidden pt-[80px] lg:pt-[96px]"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+    // 66px is the navbar height, so the navbar and hero together fill exactly one screen.
+    <section
+      aria-label="Featured products"
+      className="relative h-[calc(100svh-66px)] min-h-[440px] max-h-[860px] overflow-hidden bg-gray-900"
+      // Pause for a real mouse or keyboard focus only: a tap must not leave the slider stuck.
+      onPointerEnter={(event) => event.pointerType === "mouse" && setIsPaused(true)}
+      onPointerLeave={() => setIsPaused(false)}
+      onFocus={(event) => event.target.matches(":focus-visible") && setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
     >
       {slides.map((slide, index) => {
+        const isActive = index === currentSlide
+        const Heading = index === 0 ? "h1" : "h2"
+
         return (
           <div
-            key={slide.id}
-            className={`absolute inset-0 transition-transform duration-1000 ease-in-out ${
-              index === currentSlide ? "translate-x-0" : index < currentSlide ? "-translate-x-full" : "translate-x-full"
+            key={slide.image}
+            aria-hidden={!isActive}
+            className={`absolute inset-0 transition-[opacity,visibility] duration-700 motion-reduce:transition-none ${
+              isActive ? "visible opacity-100" : "invisible opacity-0"
             }`}
           >
-            <div className="relative h-full">
-              {/* Background Image */}
-              <Image
-                src={slide.image || "/placeholder.svg"}
-                alt={nextSlide.title}
-                fill
-                className="object-cover w-full h-full"
-                sizes="100vw"
-                priority={index === 0}
-              />
-              
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
-              
-              {/* Thumbnail Grid - Bottom Right Horizontal */}
-              <div className="absolute bottom-24 right-8 hidden lg:flex space-x-3">
-                {Array.from({ length: 3 }, (_, i) => {
-                  const nextSlideIndex = (currentSlide + i + 1) % slides.length;
-                  const nextSlide = slides[nextSlideIndex];
-                  return (
-                    <div
-                      key={`${nextSlide.id}-${currentSlide}`}
-                      className="w-32 h-20 relative overflow-hidden cursor-pointer transition-all duration-500 opacity-80 hover:opacity-100 hover:scale-105 border-2 border-white/20 rounded-lg"
-                      onClick={() => handleThumbnailClick(nextSlideIndex)}
-                    >
-                      <Image
-                        src={nextSlide.image || "/placeholder.svg"}  // ✅ CORRECT
-                        alt={nextSlide.title}
-                        fill
-                        sizes="100vw"
-                        className="object-cover w-full h-full"
-                      />
-                      <div className="absolute inset-0 bg-black/20 rounded-md" />
-                    </div>
-                  );
-                })}
-              </div>
+            <Image src={slide.image} alt="" fill className="object-cover" sizes="100vw" priority={index === 0} />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/20" />
 
-
-              {/* Content */}
-              <div className="absolute inset-0 flex items-center">
-                <div className="max-w-7xl mx-auto px-8 lg:px-16">
-                  <div className="max-w-4xl">
-                    {slide.isWelcome ? (
-                      <div className="text-white">
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 leading-tight">
-                          {slide.title.split(' ').map((word, i) => (
-                            <span key={i} className={i === slide.title.split(' ').length - 1 ? 'text-green-500' : ''}>
-                              {word}{' '}
-                            </span>
-                          ))}
-                        </h1>
-                        <h2 className="text-2xl lg:text-2xl font-light mb-8 text-gray-200">
-                          {slide.subtitle}
-                        </h2>
-                        <p className="text-xl sm:text-2xl lg:text-3xl font-bold mb-4 sm:mb-6 leading-snug text-white">
-  Powering Industries, <span className="text-green-500">Preserving Nature</span>
-</p>
-<p className="text-base sm:text-lg md:text-xl lg:text-2xl mb-6 sm:mb-8 max-w-xl sm:max-w-2xl leading-relaxed text-gray-200">
-  Leading the sustainable energy revolution with premium bio fuel solutions for a greener tomorrow
-</p>
-
-<div className="flex flex-col sm:flex-row flex-wrap gap-4 mb-6 sm:mb-10 text-white text-sm sm:text-base lg:text-lg">
-  <div className="flex items-center gap-2">
-    <Building2 className="w-5 h-5 text-green-400" /> Industrial Solutions
-  </div>
-  <div className="flex items-center gap-2">
-    <Leaf className="w-5 h-5 text-green-400" /> Eco-Friendly
-  </div>
-  <div className="flex items-center gap-2">
-    <Globe className="w-5 h-5 text-green-400" /> Global Reach
-  </div>
-</div>
-
-                        <Button
-                          size="lg"
-                          className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black text-lg px-10 py-6 transition-all duration-300"
-                          onClick={() => handleCtaClick(slide.category, slide.isWelcome)}
-                        >
-                          {slide.cta}
-                        </Button>
-                      </div>
+            <div className="absolute inset-0 flex items-center pb-16">
+              <div className="container mx-auto px-4">
+                <div className="max-w-2xl text-white">
+                  <Heading className="mb-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                    {slide.title} <span className="text-green-400">{slide.highlight}</span>
+                  </Heading>
+                  <p className="mb-8 max-w-xl text-lg leading-relaxed text-gray-100 lg:text-xl">{slide.description}</p>
+                  <div className="flex flex-wrap gap-3">
+                    <Button asChild size="lg" className="h-12 bg-green-600 px-7 text-base text-white hover:bg-green-700">
+                      <Link href="/enquiry">Get a Quote</Link>
+                    </Button>
+                    {slide.href.startsWith("#") ? (
+                      <Button
+                        size="lg"
+                        variant="outline"
+                        className={secondaryButtonClass}
+                        onClick={() => scrollToCategory(slide.href.slice(1))}
+                      >
+                        {slide.cta}
+                      </Button>
                     ) : (
-                      <div className="text-white">
-                        <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-                          {slide.title.split(' ').slice(0, -1).join(' ')}{' '}
-                          <span className="text-green-500">
-                            {slide.title.split(' ').slice(-1)}
-                          </span>
-                        </h1>
-                        <h2 className="text-xl lg:text-3xl font-light mb-6 text-gray-200 max-w-3xl">
-                          {slide.subtitle}
-                        </h2>
-                        {slide.company && (
-                          <p className="text-lg lg:text-xl mb-8 text-gray-500 font-light">
-                            {slide.company}
-                          </p>
-                        )}
-                        <p className="text-lg lg:text-xl mb-10 max-w-2xl leading-relaxed text-gray-300">
-                          {slide.description}
-                        </p>
-                        <Button
-                          size="lg"
-                          className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black text-lg px-10 py-6 transition-all duration-300"
-                          onClick={() => handleCtaClick(slide.category, slide.isWelcome)}
-                        >
-                          {slide.cta}
-                        </Button>
-                      </div>
+                      <Button asChild size="lg" variant="outline" className={secondaryButtonClass}>
+                        <Link href={slide.href}>{slide.cta}</Link>
+                      </Button>
                     )}
                   </div>
                 </div>
@@ -264,63 +146,45 @@ export function HeroSlider() {
         )
       })}
 
-      {/* Desktop: Progress Bar and Navigation Arrows - Bottom Right */}
-      <div className="absolute bottom-8 hidden lg:flex items-center space-x-4" style={{ right: '6rem' }}>
-        {/* Progress Bar - Left side */}
-        <div className="w-32 h-1 bg-white/20 rounded-full overflow-hidden">
-          <div 
-            className="h-full bg-green-500 transition-all duration-75 ease-linear"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-        
-        {/* Navigation Arrows - Right side */}
-        <div className="flex space-x-2">
+      {/* Slide controls: kept on the left so the floating button never covers them */}
+      <div className="absolute inset-x-0 bottom-6">
+        <div className="container mx-auto flex items-center gap-3 px-4">
           <button
-            onClick={prevSlide}
-            className="bg-black/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
+            type="button"
+            aria-label="Previous slide"
+            onClick={() => goTo(currentSlide - 1)}
+            className="rounded-full border border-white/40 bg-black/30 p-2.5 text-white transition-colors hover:bg-white/20"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
           <button
-            onClick={nextSlide}
-            className="bg-black/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
+            type="button"
+            aria-label="Next slide"
+            onClick={() => goTo(currentSlide + 1)}
+            className="rounded-full border border-white/40 bg-black/30 p-2.5 text-white transition-colors hover:bg-white/20"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
+          <div className="ml-2 flex items-center">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.image}
+                type="button"
+                aria-label={`Show slide ${index + 1}: ${slide.title} ${slide.highlight}`}
+                aria-current={index === currentSlide}
+                onClick={() => goTo(index)}
+                className="group px-1 py-3"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-300 ${
+                    index === currentSlide ? "w-7 bg-green-400" : "w-2 bg-white/60 group-hover:bg-white"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
-
-      {/* Mobile: Navigation Arrows - Bottom Right (where progress bar was) */}
-      <div className="absolute bottom-16 right-4 flex space-x-2 lg:hidden">
-        <button
-          onClick={prevSlide}
-          className="bg-black/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <button
-          onClick={nextSlide}
-          className="bg-black/10 hover:bg-white/20 text-white p-3 rounded-full transition-all backdrop-blur-sm border border-white/20"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-      </div>
-
-      {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${
-              index === currentSlide 
-                ? "bg-green-500 scale-125" 
-                : "bg-white/40 hover:bg-white/70"
-            }`}
-          />
-        ))}
-      </div>
-    </div>
+    </section>
   )
 }
