@@ -314,7 +314,8 @@ export default function ContactPage() {
                 <CardContent>
                   <div className="relative h-64 bg-gray-200 rounded-lg overflow-hidden">
                     <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3906.7!2d78.2!3d12.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDMwJzAwLjAiTiA3OMKwMTInMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                      title="Map showing the Alhan Bio Fuels factory"
+                      src="https://www.google.com/maps?q=SIPCOT%20Industrial%20Park%2C%20Parandampalli%2C%20Pochampalli%2C%20Krishnagiri%2C%20Tamil%20Nadu%20635206&output=embed"
                       width="100%"
                       height="100%"
                       style={{ border: 0 }}

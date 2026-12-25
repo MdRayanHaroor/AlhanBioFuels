@@ -151,11 +151,12 @@ export function EnquiryForm({ product }: EnquiryFormProps) {
                 <SelectValue placeholder="Select budget range" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="under-10k">Under $10,000</SelectItem>
-                <SelectItem value="10k-50k">$10,000 - $50,000</SelectItem>
-                <SelectItem value="50k-100k">$50,000 - $100,000</SelectItem>
-                <SelectItem value="100k-500k">$100,000 - $500,000</SelectItem>
-                <SelectItem value="over-500k">Over $500,000</SelectItem>
+                <SelectItem value="under-50k">Under ₹50,000</SelectItem>
+                <SelectItem value="50k-2l">₹50,000 - ₹2,00,000</SelectItem>
+                <SelectItem value="2l-5l">₹2,00,000 - ₹5,00,000</SelectItem>
+                <SelectItem value="5l-10l">₹5,00,000 - ₹10,00,000</SelectItem>
+                <SelectItem value="10l-25l">₹10,00,000 - ₹25,00,000</SelectItem>
+                <SelectItem value="over-25l">Over ₹25,00,000</SelectItem>
               </SelectContent>
             </Select>
           </div>
