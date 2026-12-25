@@ -22,7 +22,6 @@ export async function sendEmailWithResend(emailData: {
     //   throw new Error("Invalid from address: must use verified alhanbiofuels.com domain");
     // }
 
-    // Log the API request payload for debugging
     const requestPayload = {
       from: emailData.from,
       to: emailData.to,
@@ -30,7 +29,6 @@ export async function sendEmailWithResend(emailData: {
       html: emailData.html,
       reply_to: emailData.replyTo,
     };
-    console.log("Resend API request payload:", JSON.stringify(requestPayload, null, 2));
 
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -43,12 +41,10 @@ export async function sendEmailWithResend(emailData: {
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error("Resend response error:", errorText);
       throw new Error(`Email API error: ${response.status} - ${errorText}`);
     }
 
     const result = await response.json();
-    console.log("Resend API success response:", JSON.stringify(result, null, 2));
     return { success: true, data: result };
   } catch (error) {
     console.error("Email sending error:", error);
@@ -72,7 +68,6 @@ From: ${emailData.name} (${emailData.email})
 ${emailData.message}
     `)}`
 
-    console.log("Email would be sent via:", mailtoLink)
     return { success: true, mailtoLink }
   } catch (error) {
     console.error("Error creating email:", error)
